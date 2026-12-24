@@ -40,10 +40,12 @@
 .mt svg{flex:1;min-height:0;width:84%;margin-top:7%}.mt b{font:400 clamp(16px,4.700vw,20px)/1 Capra,serif;padding:3px 0 12%}.mt.l b{font-size:clamp(19px,5.600vw,25px);padding-bottom:9%}
 .mt em{position:absolute;right:-7px;top:-9px;min-width:26px;height:26px;border-radius:13px;padding:0 9px;background:var(--teal);color:#2b1722;font:650 13.500px/26px Jost,sans-serif;box-shadow:0 2px 4px #0005;animation:beat 1.300s ease-in-out infinite alternate}@keyframes beat{to{transform:scale(1.12)}}
 
-#p-main .mt svg{overflow:visible}#p-main .gear{animation:spin 9s linear infinite}#p-main .gear~.gear,#p-main g:last-child>.gear{animation-direction:reverse;animation-duration:7.200s}@keyframes spin{to{transform:rotate(360deg)}}
-#p-main [data-go=solo] svg{transform-origin:55% 92%;animation:bob 3.400s ease-in-out infinite}@keyframes bob{0%,72%,100%{transform:none}78%{transform:translateY(-5%) rotate(-5deg)}84%{transform:rotate(3deg)}90%{transform:translateY(-2.500%) rotate(-2deg)}}
-#p-main [data-go=multi] svg>*{animation:chat 3.400s ease-in-out 1.500s infinite}#p-main [data-go=multi] svg>use{transform-origin:30px 74px}@keyframes chat{0%,80%,100%{translate:0 0}85%{translate:0 -4px}92%{translate:0 0}}
-#p-main [data-go=cards] svg>*{transition:none}
+/* Now and then one of them comes to life (.act): the bird hops, the gears turn, tooth by tooth */
+.mt svg{overflow:visible}.act .gear{animation:spin 1.500s cubic-bezier(.5,0,.3,1)}.act g:last-child>.gear{animation-name:nips}@keyframes spin{to{transform:rotate(144deg)}}@keyframes nips{to{transform:rotate(-180deg)}}
+.act[data-go=solo] svg{transform-origin:55% 92%;animation:bob 1.100s ease-in-out}@keyframes bob{0%,100%{transform:none}22%{transform:translateY(-7%) rotate(-6deg)}48%{transform:rotate(4deg)}70%{transform:translateY(-3%) rotate(-3deg)}}
+.act[data-go=multi] svg>*{animation:chat .500s ease-in-out}.act[data-go=multi] svg>:last-child{animation-delay:.420s}@keyframes chat{0%,100%{translate:0 0}40%{translate:0 -6px}75%{translate:0 1px}}
+.act[data-go=cards] svg>*{transform-box:view-box;transform-origin:36px 62px;animation:fanl .900s cubic-bezier(.4,0,.3,1.200)}.act[data-go=cards] svg>:nth-child(2){animation-name:fanr}.act[data-go=cards] svg>:last-child{animation:none}@keyframes fanl{0%,100%{rotate:0deg}35%,60%{rotate:-15deg}}@keyframes fanr{0%,100%{rotate:0deg}35%,60%{rotate:15deg}}
+.act[data-go=looks] svg{animation:dab .900s ease-in-out}@keyframes dab{0%,100%{transform:none}25%{transform:rotate(-9deg) scale(1.050)}55%{transform:rotate(7deg) scale(1.050)}80%{transform:rotate(-2deg)}}
 :root[data-calm=yes] #home *{animation:none!important}
 
 /* A screen behind a tile */

@@ -47,6 +47,7 @@ const App = (() => {
   /* ---------- What this phone says ---------- */
   let mine = null, no = 0, echo = 0, sentAt = 0, soon = 0, more = 0, answered = 0, hosted = '', room = ''; // echo: the last message a relay sent back to us. room: the code whose room we talk in
   const tables = new Map();            // id of a table -> code of the phone that runs it
+  const left = c => typeof c.x === 'string'; // the word that someone leaves or closes a table. In the card of a table in play, x is something else
   const sits = (c, d) => Array.isArray(c.t.s) && c.t.s.some(x => x && x[1] === d);
   const partners = () => mine.t ? mine.t.s.filter(x => x && x[1] !== mine.d).map(x => x[1]) : [...peers.values()].filter(p => p.c && p.c.t && p.c.t.id === mine.j).map(p => p.c.d); // a guest talks to whoever runs the table
   function say(c) {
@@ -56,25 +57,25 @@ const App = (() => {
   /* Over Wi-Fi everything goes out right away. Through the relay it does when someone needs it there. Otherwise a table
      only gives a sign of life there now and then, so that a friend far away can still find it. */
   function send(beat) {
-    clearTimeout(soon); clearTimeout(more); soon = 0; sentAt = Date.now(); const c = mine, over = !c || c.x, text = JSON.stringify({ v: 1, i: me, s: no, c, f: over ? undefined : own });
+    clearTimeout(soon); clearTimeout(more); soon = 0; sentAt = Date.now(); const c = mine, over = !c || left(c), text = JSON.stringify({ v: 1, i: me, s: no, c, f: over ? undefined : own });
     if (phone) phone.say(text);
     if (c) room = c.t || c.x === hosted ? own : tables.get(c.j || c.x) || '';
     const needed = over || c.t && !c.t.on || !partners().every(near) || c.j && !partners().length; if (!room || !needed && !(c.t && beat === true)) return;
     whisper(room, text); const at = no, to = room; if (needed) more = setTimeout(() => { if (echo < at) whisper(to, text); }, TWICE); // no relay has it yet: once more
   }
-  function hear(text, way) {
+  function hear(text, way, code) { // code: the room it was said in
     let e; try { e = JSON.parse(text); } catch { return; }
     const now = Date.now(); if (!e || e.v !== 1 || typeof e.i !== 'string' || !e.i || e.i.length > 24) return; if (e.i === me) { echo = Math.max(echo, +e.s || 0); return; }
     if (e.hi) { if (mine && now - answered > 600) { answered = now; send(true); } return; } // someone has just started to listen
     const s = +e.s, was = peers.get(e.i), p = was || { s: -1, wifi: 0, net: 0 }; if (!(s >= p.s) || !was && peers.size > 40) return;
     const news = s > p.s; p.s = s; p[way] = now; peers.set(e.i, p); if (!news) return;
-    const c = p.c = e.c && typeof e.c === 'object' ? e.c : null; p.f = clean(e.f);
+    const c = p.c = e.c && typeof e.c === 'object' ? e.c : null; p.f = clean(e.f) || c && c.t && code || ''; // a table is always run from its own room
     if (c && c.t && p.f) { const first = !tables.has(c.t.id); tables.set(c.t.id, p.f); if (first && mine && mine.j === c.t.id) setTimeout(send, 0); }
     learn(); show();
   }
   /* Whoever sits at the same table is remembered, on both phones */
   function learn() {
-    if (!mine || mine.x) return;
+    if (!mine || left(mine)) return;
     for (const { c, f } of [...peers.values()]) if (c && f && (mine.t ? sits(mine, c.d) : c.t && c.t.id === mine.j && sits(c, mine.d))) know(f, short(c.n));
   }
 
@@ -94,7 +95,7 @@ const App = (() => {
   }
   async function overhear(topic, b) {
     const code = codeOf.get(topic); if (!code || b.length < 29) return; const { key } = await enter(code);
-    try { hear(new TextDecoder().decode(await sub.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12))), 'net'); } catch { /* not from one of us */ }
+    try { hear(new TextDecoder().decode(await sub.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12))), 'net', code); } catch { /* not from one of us */ }
   }
   const HI = JSON.stringify({ v: 1, i: me, hi: 1 }), rooms = () => sub ? [...new Set([...people.map(p => p.code), ...(mine && mine.t ? [own] : []), ...(room ? [room] : [])])] : [];
 
@@ -152,7 +153,7 @@ const App = (() => {
     if (slept > 5000) for (const p of peers.values()) { p.wifi += slept; p.net += slept; } // it was this phone that was gone, not the others
     let left = false; for (const [i, p] of peers) if (now - Math.max(p.wifi, p.net) > GONE) { peers.delete(i); left = true; } if (left) show();
     if (mine && now - sentAt > BEAT - 500) send(true); tend();
-    const was = [online, slow].join(); online = phone ? ask('online') !== false : navigator.onLine; slow = !!seeking && now - seeking > 8000; if (was !== [online, slow].join()) settle();
+    const was = [online, slow].join(), off = !online; online = phone ? ask('online') !== false : navigator.onLine; slow = !!seeking && now - seeking > 8000; if (was !== [online, slow].join()) settle(); if (off && online) rouse(); // the internet is back: no need to wait for the next try
   }, 1000);
   const rouse = () => { if (document.hidden || !onUp) return; for (const l of links) l.rouse(); if (mine) send(true); tend(); };
   document.addEventListener('visibilitychange', rouse); addEventListener('online', rouse);

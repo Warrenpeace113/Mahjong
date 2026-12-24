@@ -94,7 +94,7 @@
 
   /* ---------- The main menu ---------- */
   const gear = (x, y, r, n, c) => `<g transform="translate(${x} ${y})"><g class="gear">${Array.from({ length: n }, (_, i) => `<rect x="${-r * .17}" y="${-r * 1.24}" width="${r * .34}" height="${r * .5}" rx="${r * .09}" fill="${c}" transform="rotate(${360 / n * i})"/>`).join('')}<circle r="${r}" fill="${c}"/></g><circle r="${r * .66}" fill="var(--face)"/><circle r="${r * .38}" fill="${c}"/></g>`;
-  const sheet = (a, c, rows) => `<g transform="rotate(${a} 30 66)"><rect x="13" y="8" width="34" height="50" rx="4" fill="${c}"/><rect x="15.500" y="10.500" width="29" height="45" rx="2.500" fill="#fffdf8"/>${rows.map((r, i) => r.map(([x, w, k]) => `<rect x="${x}" y="${16 + i * 7.600}" width="${w}" height="3.600" rx="1.300" fill="${k}"/>`).join('')).join('')}</g>`;
+  const sheet = (a, c, rows) => `<g><g transform="rotate(${a} 30 66)"><rect x="13" y="8" width="34" height="50" rx="4" fill="${c}"/><rect x="15.500" y="10.500" width="29" height="45" rx="2.500" fill="#fffdf8"/>${rows.map((r, i) => r.map(([x, w, k]) => `<rect x="${x}" y="${16 + i * 7.600}" width="${w}" height="3.600" rx="1.300" fill="${k}"/>`).join('')).join('')}</g></g>`;
   const [ka, kb, kc] = ['#b84d08', '#6a3fa0', '#0b7780'], ROWS = [[[19, 6, '#2b1722'], [27, 6, ka], [35, 6, kb]], [[19, 9, kc], [30, 11, ka]], [[19, 5, ka], [26, 5, kb], [33, 8, kc]], [[19, 10, kb], [31, 10, '#2b1722']], [[19, 7, kc], [28, 13, ka]]];
   const MT = [
     ['solo', 'Single player', ' l', '<svg viewBox="0 2 62 76" aria-hidden="true"><use href="#bird" width="60" height="80"/></svg>'],
@@ -108,6 +108,9 @@
     const m = pg('main'); if (!m.firstChild) m.innerHTML = `<header><button class="mine-b" id="bMe" data-go="me"></button><button class="ic" data-open="dHelp" aria-label="How to play">?</button></header><h1 aria-label="American Mahjong"><span>American</span><span>Mahjong</span></h1><div id="bans"><button class="ban" id="bGoOn" hidden></button><button class="ban" id="knock" hidden></button></div><nav id="mts">${MT.map(([id, t, c, art]) => `<button class="mt${c}" data-go="${id}">${art}<b>${t}</b></button>`).join('')}</nav>`;
     homeState();
   }
+  /* Now and then one of the tiles comes to life */
+  let livelyOne = 0;
+  setInterval(() => { if (at !== 'main' || turning || pile.length || document.hidden || $('home').hidden || still()) return; const l = pg('main').querySelectorAll('.mt'); livelyOne = (livelyOne + 1 + Math.floor(Math.random() * (l.length - 1))) % l.length; const e = l[livelyOne]; e.classList.add('act'); setTimeout(() => e.classList.remove('act'), 1600); }, 2100);
   /* What changes on the menus while they are open: your picture, the match you left, other tables, the cards */
   function homeState() {
     const m = pg('main'); if (m.firstChild) {
