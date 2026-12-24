@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   phone:
     runs-on: ubuntu-latest
@@ -75,6 +79,7 @@ jobs:
         run: |
           mkdir -p out /tmp/s
           (cd game && npm ci --no-audit --no-fund && python3 build.py)
+          node check/probe.js 4 2>&1 | tee out/probe.txt
           node check/relay.js 2>&1 | tee out/relays.txt
           cd game
           (REAL=1 timeout 200 node test/app.js codes || true) 2>&1 | tee ../out/codes.txt
