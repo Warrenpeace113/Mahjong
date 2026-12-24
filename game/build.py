@@ -11,6 +11,7 @@ def page(kind, more):
     h, other = r('src/page.html'), {'claude': 'app', 'app': 'claude'}[kind]
     h = re.sub(r'<!--\[%s\]-->.*?<!--\[/%s\]-->' % (other, other), '', h, flags=re.S).replace('<!--[%s]-->' % kind, '').replace('<!--[/%s]-->' % kind, '')
     for k, v in {**parts, **more}.items(): h = h.replace('%%' + k + '%%', v.strip())
+    h = h.replace('Wi-Fi', 'Wi-\u2060Fi') # never at the end of one line and the start of the next
     if '%%CSP%%' in h:
         script = re.search(r'<script>(.*?)</script>', h, re.S).group(1)
         h = h.replace('%%CSP%%', '<meta http-equiv="Content-Security-Policy" content="' + rules % (base64.b64encode(hashlib.sha256(script.encode()).digest()).decode(), ' '.join(re.findall(r"wss://[\w.:]+", more['APP']))) + '">')
