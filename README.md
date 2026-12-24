@@ -15,7 +15,7 @@ Everyone who plays along on their own phone needs the app too. Send them the APK
 ## How phones find each other
 
 - **On the same Wi-Fi** (or on one phone's hotspot) they talk to each other directly. Nothing to set up, and it works without internet.
-- **From different places** they meet through free public relays on the internet: broker.emqx.io, broker.hivemq.com and test.mosquitto.org. Each phone connects to two of the three. One player gives the other a code once. Everything is locked with a key made from that code, so the relays can't read it. They are run for testing by other people and come without any promise, so now and then one may be down.
+- **From different places** they meet through free public relays on the internet: broker.emqx.io, public.cloud.shiftr.io and broker.hivemq.com. Each phone uses two of the three, so any two phones have one in common. One player gives the other a code once. Everything is locked with a key made from that code, so the relays can't read it. The relays belong to companies that offer them for trying things out. They come without any promise, so now and then one may be down.
 - Phones that sat at a table together remember each other's code. You can remove them under **Play with people → A phone each → Playing from different places**.
 
 ## Your data
@@ -27,5 +27,6 @@ Cards, record, settings and the match you're in are kept on the phone, and in it
 - `game/` is the game itself. `python3 game/build.py` puts it together as one page, `game/dist/app.html` (and `index.html`, the version that runs inside Claude).
 - `app/src/main/assets/index.html` is that page inside the app. The build makes it fresh each time.
 - `MainActivity.java` shows the page on the whole screen. `Lan.java` connects phones on the same Wi-Fi. `Keep.java` saves the game's files. The relays are in `game/src/app.js`.
+- `game/icon/draw.js` draws the icon from the game's own joker.
 - `app/mahjong.keystore` signs every build with the same key so updates install over each other. Keep this repo private.
 - **Actions → Try it out** runs the app on Android emulators and plays over the real relays. Pictures and notes end up in branches named `results-…`.

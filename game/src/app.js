@@ -102,12 +102,12 @@ const App = (() => {
   const packet = (head, ...parts) => { const body = parts.flatMap(p => [...p]), n = []; let l = body.length; do { n.push(l % 128 + (l > 127 ? 128 : 0)); l = Math.floor(l / 128); } while (l); return Uint8Array.from([head, ...n, ...body]); };
   const str = t => { const b = bytes(t); return [b.length >> 8, b.length & 255, ...b]; };
   function relay([url, name, pass]) {
-    let ws = null, buf = new Uint8Array(0), heard = 0, began = 0, fails = 0, rest = 0, due = 0, n = 0, topics = new Set(); // due: when an answer has to be here
+    let ws = null, buf = new Uint8Array(0), heard = 0, began = 0, fails = 0, rest = 0, due = 0, spoke = 0, n = 0, topics = new Set(); // due: when an answer has to be here. spoke: since when we've been talking without hearing ourselves
     const put = b => { if (ws && ws.readyState === 1) ws.send(b); }, nth = () => { n = n % 65535 + 1; return [n >> 8, n & 255]; };
     const l = {
       up: false, busy: () => !!ws && !l.up && Date.now() - began < 5000, idle: () => !ws && Date.now() >= rest,
       start() {
-        const w = ws = new WebSocket(url, 'mqtt'); w.binaryType = 'arraybuffer'; began = heard = Date.now(); buf = new Uint8Array(0); topics = new Set(); due = began + 25000; // some take their time to let you in
+        const w = ws = new WebSocket(url, 'mqtt'); w.binaryType = 'arraybuffer'; began = heard = Date.now(); buf = new Uint8Array(0); topics = new Set(); spoke = 0; due = began + 25000; // some take their time to let you in
         w.onopen = () => put(packet(0x10, str('MQTT'), [4, name ? 0xC2 : 2, 0, 50], str('amj' + hex(some(8))), name ? [...str(name), ...str(pass)] : []));
         w.onmessage = e => { if (w !== ws || !(e.data instanceof ArrayBuffer)) return; heard = Date.now(); if (l.up) due = 0; const b = new Uint8Array(buf.length + e.data.byteLength); b.set(buf); b.set(new Uint8Array(e.data), buf.length); buf = b; read(); };
         w.onclose = w.onerror = () => { if (w === ws) l.stop(true); };
@@ -117,7 +117,7 @@ const App = (() => {
         if (w) w.close(); if (was) settle();
       },
       ping(ms) { if (l.up && !due) { due = Date.now() + ms; put(Uint8Array.of(0xC0, 0)); } },
-      check() { const now = Date.now(); if (due && now > due) return l.stop(true); if (now - heard > 20000) l.ping(8000); if (l.up && now - began > 20000) fails = 0; },
+      check() { const now = Date.now(); if (due && now > due || spoke && now - spoke > 12000) return l.stop(true); if (now - heard > 20000) l.ping(8000); if (l.up && now - began > 20000) fails = 0; },
       rouse() { rest = 0; fails = 0; if (Date.now() - heard > 3000) l.ping(4000); for (const t of topics) whisper(codeOf.get(t), HI, l); },
       async join() { // the right rooms, and a word to whoever is there
         if (!l.up) return; let came = false; const w = ws, now = new Set((await Promise.all(rooms().map(enter))).map(r => r.topic)); if (w !== ws || !l.up) return;
@@ -125,7 +125,7 @@ const App = (() => {
         for (const t of now) if (!topics.has(t)) { topics.add(t); put(packet(0x82, nth(), str(t), [0])); whisper(codeOf.get(t), HI, l); came = true; }
         if (came && mine) send(true);
       },
-      publish(topic, b) { if (l.up && ws.bufferedAmount < 2e5) put(packet(0x30, str(topic), b)); },
+      publish(topic, b) { if (l.up && ws.bufferedAmount < 2e5) { put(packet(0x30, str(topic), b)); if (topics.has(topic)) spoke = spoke || Date.now(); } }, // a relay sends back what we say, too. One that doesn't isn't working
     };
     function read() {
       while (ws) {
@@ -133,7 +133,7 @@ const App = (() => {
         if (size > 1e6) return l.stop(true); if (buf.length < at + size) return;
         const type = buf[0] >> 4, b = buf.slice(at, at + size); buf = buf.slice(at + size);
         if (type === 2) { if (b[1] !== 0) return l.stop(true); l.up = true; due = 0; l.join(); settle(); }
-        if (type === 3) { const k = b[0] * 256 + b[1]; overhear(new TextDecoder().decode(b.slice(2, 2 + k)), b.slice(2 + k)); }
+        if (type === 3) { spoke = 0; const k = b[0] * 256 + b[1]; overhear(new TextDecoder().decode(b.slice(2, 2 + k)), b.slice(2 + k)); }
       }
     }
     return l;

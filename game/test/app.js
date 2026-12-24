@@ -34,6 +34,10 @@ const PARTS = {
     const a = await person('Ana', { wifi: false }), b = await person('Bob', { wifi: false }); const only = (p, not) => { const add = p.me.socks.add; p.me.socks.add = k => { add.call(p.me.socks, k); if (k.relay === not) setTimeout(() => k.terminate(), 0); return p.me.socks; }; }; only(a, 0); only(b, 1);
     await openTable(a); await far(b, await code(a)); await b.until(s => /Ana’s table/.test(s.who), 25000, 'a relay in common'); console.log('ok  two phones always have a relay in common');
   },
+  async mute() { // two relays that let you in but pass nothing on
+    bus.mute.add(0); bus.mute.add(1); const a = await person('Ana', { wifi: false }), b = await person('Bob', { wifi: false }), t = Date.now(); await openTable(a); await far(b, await code(a)); await b.until(s => /Ana’s table/.test(s.who), 40000, 'the relay that works'); console.log(`ok  relays that pass nothing on are left behind after ${Math.round((Date.now() - t) / 1000)} s`);
+    await b.tap('[data-sit]'); await a.until(s => /Bob/.test(s.who), 9000); await wait(15000); assert(/Bob/.test((await a.look()).who) && /You’re in/.test((await b.look()).who), 'still there');
+  },
   async phone() { // the back button, the bars, the edge of the screen, staying awake
     const p = await person('Ana', { prefs: { table: 'midnight' } }), back = () => p.evaluate(() => window.__back()), bars = async () => (await did(p, 'look')).pop(); await wait(200);
     assert.deepStrictEqual(await bars(), ['#2b3767', '#2b3767']); assert.strictEqual(await back(), false, 'leaves the app'); await p.tap('[data-open=dHelp]'); await wait(300); assert.strictEqual((await bars())[1], '#fffdf8'); assert(/Mahjong app/.test(await p.textContent('#help'))); assert.strictEqual(await back(), true); await wait(100); assert.strictEqual(await p.locator('dialog[open]').count(), 0); assert.deepStrictEqual(await bars(), ['#2b3767', '#2b3767']);

@@ -10,6 +10,6 @@ printf 'hw.cpu.ncore=%s\nhw.ramSize=4096\nhw.keyboard=no\ndisk.dataPartition.siz
 emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -camera-back none -camera-front none > "$OUT/emulator.txt" 2>&1 &
 timeout 120 adb wait-for-device
 for i in $(seq 1 200); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done
-[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] || { echo "Android $API did not start" | tee "$OUT/notes.txt"; adb logcat -d | tail -300 > "$OUT/log.txt"; exit 1; }
+[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] || { echo "Android $API did not start" | tee "$OUT/notes.txt"; timeout 20 adb logcat -d 2>&1 | tail -300 > "$OUT/log.txt"; exit 1; }
 node check/device.js "$OUT"; R=$?
 adb emu kill > /dev/null 2>&1; exit $R

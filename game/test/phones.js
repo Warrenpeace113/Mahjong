@@ -17,11 +17,11 @@ const INIT = o => {
   };
 };
 class Phones {
-  constructor(lag = 0) { this.lag = lag; this.phones = []; this.log = []; this.errs = []; this.wire = []; this.down = new Set(); }
+  constructor(lag = 0) { this.lag = lag; this.phones = []; this.log = []; this.errs = []; this.wire = []; this.down = new Set(); this.mute = new Set(); } // relays that are down, and relays that take messages but pass nothing on
   async open() {
     const { key, cert: c, pin } = REAL ? {} : cert(); this.brokers = await Promise.all(REAL ? [] : NAMES.map(() => Aedes.createBroker())); this.servers = [];
     const ports = await Promise.all(this.brokers.map((b, i) => new Promise(done => {
-      const s = https.createServer({ key, cert: c }), w = new WebSocketServer({ server: s, handleProtocols: set => set.has('mqtt') ? 'mqtt' : false }); this.servers.push(s); b.authenticate = (c, name, pass, ok) => ok(null, i !== 1 || name === 'public' && String(pass) === 'public'); b.on('publish', p => { if (/^amjong/.test(p.topic)) this.wire.push({ relay: i, topic: p.topic, size: p.payload.length, data: p.payload }); });
+      const s = https.createServer({ key, cert: c }), w = new WebSocketServer({ server: s, handleProtocols: set => set.has('mqtt') ? 'mqtt' : false }); this.servers.push(s); b.authenticate = (c, name, pass, ok) => ok(null, i !== 1 || name === 'public' && String(pass) === 'public'); b.authorizeForward = (c, p) => this.mute.has(i) ? null : p; b.on('publish', p => { if (/^amjong/.test(p.topic)) this.wire.push({ relay: i, topic: p.topic, size: p.payload.length, data: p.payload }); });
       s.on('upgrade', () => {}); w.on('connection', (k, req) => { const me = this.phones.find(x => (req.headers['user-agent'] || '').endsWith('/' + x.name)); if (!me || !me.net || this.down.has(i) || k.protocol !== 'mqtt') return k.terminate(); me.socks.add(k); k.relay = i; k.on('close', () => me.socks.delete(k)); const st = createWebSocketStream(k); st.on('error', () => {}); b.handle(st, req); });
       s.listen(0, '127.0.0.1', () => done(s.address().port));
     })));
