@@ -12,6 +12,10 @@ Every push to `main` builds a new APK with GitHub Actions and attaches it to the
 
 Everyone who plays along on their own phone needs the app too. Send them the APK, for example with Quick Share.
 
+## Tiles
+
+There are two sets, Classic and Christmas. Tap the tiles on the start screen to change them, or use **Menu → Tiles** during a match. Each phone keeps its own choice, so two people at one table can have different tiles.
+
 ## How phones find each other
 
 - **On the same Wi-Fi** (or on one phone's hotspot) they talk to each other directly. Nothing to set up, and it works without internet.
@@ -27,6 +31,7 @@ Cards, record, settings and the match you're in are kept on the phone, and in it
 - `game/` is the game itself. `python3 game/build.py` puts it together as one page, `game/dist/app.html` (and `index.html`, the version that runs inside Claude).
 - `app/src/main/assets/index.html` is that page inside the app. The build makes it fresh each time.
 - `MainActivity.java` shows the page on the whole screen. `Lan.java` connects phones on the same Wi-Fi. `Keep.java` saves the game's files. The relays are in `game/src/app.js`.
+- `game/src/art.js` draws the Classic tiles and `game/src/christmas.js` the Christmas ones. The colors of the tiles' edges and backs are at the top of `game/src/page.html`.
 - `game/icon/draw.js` draws the icon from the game's own joker.
 - `app/mahjong.keystore` signs every build with the same key so updates install over each other. Keep this repo private.
 - **Actions → Try it out** runs the app on Android emulators and plays over the real relays. Pictures and notes end up in branches named `results-…`.

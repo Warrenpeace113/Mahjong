@@ -5,7 +5,7 @@
   const BOTS = ['', 'Pearl', 'Gus', 'Bea'], KEY = 'american-mahjong-1', FULL = [0, 1, 2, 3];
   /* Milliseconds: to draw a tile, to leave a thrown tile open for a call, to move on. k stretches every other pause. */
   const PACE = { slow: { draw: 900, open: 3300, on: 200, k: 2.8 }, normal: { draw: 520, open: 1650, on: 150, k: 1.7 }, fast: { draw: 320, open: 950, on: 80, k: 1 } };
-  const prefs = { card: 'house', level: 'normal', speed: 'normal', coach: true, hints: true, stop: false, askAll: false, big: false, sound: true, buzz: true, table: 'cranberry', party: 'phone', duel: false, fill: 'bots', folk: [], name: '', met: false };
+  const prefs = { card: 'house', level: 'normal', speed: 'normal', coach: true, hints: true, stop: false, askAll: false, big: false, sound: true, buzz: true, table: 'cranberry', tiles: 'classic', party: 'phone', duel: false, fill: 'bots', folk: [], name: '', met: false };
   const stats = { hands: 0, wins: 0, streak: 0, longest: 0, best: 0, bestName: '', won: {} };
   /* Who is playing. G is the whole game (engine.js) on the device that runs it, or null when another phone does.
      g is what this screen may show of it (table.js): seat 0 at the bottom, blanks for the tiles it can't see. It is
@@ -961,6 +961,7 @@ ${prefs.stop && kind !== 'phone' ? flip('askAll', 'Stop for every legal call', '
 ${away ? `<div class="opt"><b>${host}’s table</b><small>${host}’s phone runs the table, so the card, the computer players and the speed are set there.</small></div>` : `<div class="opt"><b>Card</b><div class="seg">${seg('card', prefs.card, kinds())}</div><small>${playable() ? 'Changes start with the next hand.' : `This card needs at least ${MIN} hands. Until then the game uses the House card.`}</small><button class="btn soft" id="bCards">${prefs.card === 'house' ? 'See the House card' : prefs.card === 'national' ? Library.lines(Library.NATIONAL).length ? 'Edit the National card' : 'Add your National card' : 'Custom cards'}</button></div>
 <div class="opt"><b>Computer players</b><div class="seg">${seg('level', prefs.level, LEVELS)}</div><small>They know a few hands, some of the card, or all of it.</small></div>
 <div class="opt"><b>Speed</b><div class="seg">${seg('speed', prefs.speed, [['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast']])}</div></div>`}
+<div class="opt"><b>Tiles</b><div class="seg">${seg('tiles', prefs.tiles, TILES)}</div></div>
 ${flip('big', 'Large print tiles', 'Big numbers instead of the traditional pictures.')}
 ${flip('sound', 'Sound', 'Tile clacks and chimes.')}
 ${flip('buzz', 'Vibration', 'A nudge when something needs you.')}
@@ -980,7 +981,11 @@ ${flip('buzz', 'Vibration', 'A nudge when something needs you.')}
     if (e.target.id === 'bQuit' && twice(e.target, `Tap again to ${kind === 'guest' ? 'leave' : kind === 'host' ? 'close it' : 'quit'}`)) quit();
   });
   function quit() { if (T && (kind === 'host' || kind === 'guest')) return leaveTable(); if (kind === 'solo') parked = null; unpark(); }
-  const apply = () => { document.documentElement.dataset.table = prefs.table; for (const r of document.querySelectorAll('#homeLevel input')) r.checked = r.value === prefs.level; for (const r of document.querySelectorAll('#homeCard input')) r.checked = r.value === prefs.card; homeState(); dress(); };
+  const TILES = [['classic', 'Classic'], ['christmas', 'Christmas']]; let faces = 'classic'; // the sets of tiles, and the one on the screen
+  $('fan').onclick = () => {          // the fan on the start screen closes and opens again with the next set
+    const f = $('fan'); if (f.className) return; prefs.tiles = TILES[(TILES.findIndex(x => x[0] === prefs.tiles) + 1) % TILES.length][0]; f.className = 'turn'; Snd.clack(); setTimeout(() => { apply(); save(); }, 230); setTimeout(() => f.className = '', 480);
+  };
+  const apply = () => { const root = document.documentElement.dataset; root.table = prefs.table; if (faces !== prefs.tiles) { root.faces = faces = prefs.tiles; $('defs').innerHTML = Art.defs(faces); } $('fan').setAttribute('aria-label', (TILES.find(x => x[0] === faces) || TILES[0])[1] + ' tiles. Tap to change'); for (const r of document.querySelectorAll('#homeLevel input')) r.checked = r.value === prefs.level; for (const r of document.querySelectorAll('#homeCard input')) r.checked = r.value === prefs.card; homeState(); dress(); };
   const plus = n => n > 0 ? '+' + n : n < 0 ? '−' + -n : '0';
   const whoCell = p => `<td><div class="who">${isYou(p) ? '<span>You</span>' : faceOf(p)}${isYou(p) ? '' : `<b>${H(p)}</b>`}</div></td>`;
   const seated = () => FULL.filter(p => g.in.includes(p)), rowOf = (p, tds) => `<tr class="${isYou(p) ? 'me' : ''}">${whoCell(p)}${tds}</tr>`;

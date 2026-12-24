@@ -82,8 +82,11 @@ const Art = (() => {
   const miniFlower = b => `<g transform="translate(30 31) scale(1.450)">${b}</g><path d="M30 76c-12 0-17-5-19-13 11 0 18 4 19 13zM30 76c12 0 17-5 19-13-11 0-18 4-19 13z" fill="${G}"/>`;
 
   const sym = (id, body) => `<symbol id="${id}" viewBox="0 0 60 80">${body}</symbol>`;
-  const defs = () => full.map((b, k) => k === 34 ? BLOOMS.map((x, i) => sym('f34' + 'abcd'[i], flower(x))).join('') : sym('f' + k, b)).join('') +
-    mini.map((b, k) => k === 34 ? BLOOMS.map((x, i) => sym('m34' + 'abcd'[i], miniFlower(x))).join('') : sym('m' + k, b)).join('') + sym('cap', CAP);
+  const SETS = { classic: { full, mini, BLOOMS, flower, miniFlower, CAP } }, set = n => SETS[n] || (n === 'christmas' ? SETS.christmas = Christmas({ glyph, text, around, mid, small }) : SETS.classic);
+  /* Every face of a set, under the same names, so that putting in another set changes the tiles on the screen too */
+  const defs = name => { const { full, mini, BLOOMS, flower, miniFlower, CAP } = set(name);
+    return full.map((b, k) => k === 34 ? BLOOMS.map((x, i) => sym('f34' + 'abcd'[i], flower(x))).join('') : sym('f' + k, b)).join('') +
+      mini.map((b, k) => k === 34 ? BLOOMS.map((x, i) => sym('m34' + 'abcd'[i], miniFlower(x))).join('') : sym('m' + k, b)).join('') + sym('cap', CAP); };
   const ref = (kind, mini, id = 0) => '#' + (mini ? 'm' : 'f') + kind + (kind === 34 ? 'abcd'[id % 4] : '');
 
   /* The three other players */
