@@ -58,6 +58,7 @@ final class Lan {
 
     synchronized void start(String id) {
         stop();
+        last = "";
         me = id;
         final int r = round;
         run("door", () -> door(r));

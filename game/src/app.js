@@ -44,7 +44,7 @@ const App = (() => {
   function settle() { const up = wifi || links.some(l => l.up) || online && !rooms().length; if (onUp && up !== wasUp) onUp(wasUp = up); changed(); }
 
   /* ---------- What this phone says ---------- */
-  let mine = null, no = 0, sentAt = 0, soon = 0, more = 0, answered = 0, hosted = '', room = ''; // room: the code whose room we talk in
+  let mine = null, no = 0, echo = 0, sentAt = 0, soon = 0, more = 0, answered = 0, hosted = '', room = ''; // echo: the last message a relay sent back to us. room: the code whose room we talk in
   const tables = new Map();            // id of a table -> code of the phone that runs it
   const sits = (c, d) => Array.isArray(c.t.s) && c.t.s.some(x => x && x[1] === d);
   const partners = () => mine.t ? mine.t.s.filter(x => x && x[1] !== mine.d).map(x => x[1]) : [...peers.values()].filter(p => p.c && p.c.t && p.c.t.id === mine.j).map(p => p.c.d); // a guest talks to whoever runs the table
@@ -59,11 +59,11 @@ const App = (() => {
     if (phone) phone.say(text);
     if (c) room = c.t || c.x === hosted ? own : tables.get(c.j || c.x) || '';
     const needed = over || c.t && !c.t.on || !partners().every(near) || c.j && !partners().length; if (!room || !needed && !(c.t && beat === true)) return;
-    whisper(room, text); if (needed && beat !== true) more = setTimeout(whisper, TWICE, room, text); // relays do lose a message now and then
+    whisper(room, text); const at = no, to = room; if (needed) more = setTimeout(() => { if (echo < at) whisper(to, text); }, TWICE); // no relay has it yet: once more
   }
   function hear(text, way) {
     let e; try { e = JSON.parse(text); } catch { return; }
-    const now = Date.now(); if (!e || e.v !== 1 || typeof e.i !== 'string' || !e.i || e.i === me || e.i.length > 24) return;
+    const now = Date.now(); if (!e || e.v !== 1 || typeof e.i !== 'string' || !e.i || e.i.length > 24) return; if (e.i === me) { echo = Math.max(echo, +e.s || 0); return; }
     if (e.hi) { if (mine && now - answered > 600) { answered = now; send(true); } return; } // someone has just started to listen
     const s = +e.s, was = peers.get(e.i), p = was || { s: -1, wifi: 0, net: 0 }; if (!(s >= p.s) || !was && peers.size > 40) return;
     const news = s > p.s; p.s = s; p[way] = now; peers.set(e.i, p); if (!news) return;

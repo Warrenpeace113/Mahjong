@@ -1053,7 +1053,7 @@ ${App ? farAway() : '<details><summary>How others get in</summary><p>Invite them
   const codeBox = () => `<div class="code"><span>Your code<b>${App.code()}</b></span><button class="btn soft" data-tb="send">Send it</button></div>`;
   function farAway() {
     const l = App.people(), w = App.ways();
-    return `<details id="far"${far ? ' open' : ''}><summary>Playing from different places</summary><p>Phones on the same Wi-Fi find each other on their own. Anywhere else, one of you needs the other’s code, once. Whoever has your code can find your open tables and sit down.</p>${codeBox()}
+    return `<details id="far"${far ? ' open' : ''}><summary>Playing from different places</summary><p>Phones on the same Wi-Fi find each other on their own. Anywhere else, one of you needs the other’s code, once. Whoever has your code can find your open tables and sit down.</p>${codeBox()}<div class="row small"><button data-tb="renew">Get a new code</button></div>
 <label class="fld" for="fkCode">Their code<span><input id="fkCode" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(codeIn)}" placeholder="Eight letters and numbers"><button class="btn soft" data-tb="code">Add</button></span></label><p role="status">${esc(codeSaid)}</p>
 ${l.length ? `<b>You can find</b>${l.map(p => `<div class="known"><span>${p.name ? `<b>${esc(p.name)}</b>, ` : ''}${p.code}</span><button data-forget="${p.code}">Remove</button></div>`).join('')}` : ''}
 <p>${!w.net ? 'The relay on the internet can’t be reached right now. The game keeps trying.' : 'The game then goes through a free public relay on the internet. It’s locked, so only your table can read it. Once in a while the relay may be down.'}</p></details>`;
@@ -1075,6 +1075,7 @@ ${l.length ? `<b>You can find</b>${l.map(p => `<div class="known"><span>${p.name
     if (d.forget) { if (twice(b, 'Tap again')) App.forget(d.forget); return; }
     if (what === 'send') return App.share(`Let’s play mahjong! In the Mahjong app, tap Play with people, then A phone each, then Playing from different places. My code is ${App.code()}`);
     if (what === 'code') return addCode();
+    if (what === 'renew') { if (twice(b, 'Tap again. The old code stops working.')) App.renew(); return; }
     if (what === 'more') { prefs.folk = [...names(), '']; drawTable(); return $('fk' + (names().length - 1)).focus(); }
     if (what === 'solo') return startSolo();
     if (what === 'phone') return startPhone();
@@ -1297,10 +1298,12 @@ ${l.length ? `<b>You can find</b>${l.map(p => `<div class="known"><span>${p.name
 
   /* ---------- The phone around the app ---------- */
   const pile = [];                     // open sheets, the top one last
+  let dressing = 0;
   /* The bars at the top and bottom of the screen take the color of what they touch, and a swipe that starts on the
      tiles at the edge moves a tile instead of going back. */
-  function dress() {
-    if (!App) return; const css = getComputedStyle(document.documentElement), hex = n => css.getPropertyValue(n).trim(), r = $('r0').getBoundingClientRect(), play = started && !pile.length && $('home').hidden;
+  const dress = () => { if (App && !dressing) dressing = requestAnimationFrame(() => { dressing = 0; dressUp(); }); }; // once, after everything has moved
+  function dressUp() {
+    const css = getComputedStyle(document.documentElement), hex = n => css.getPropertyValue(n).trim(), r = $('r0').getBoundingClientRect(), play = started && !pile.length && $('home').hidden;
     let c = [1, 3, 5].map(i => parseInt(hex($('home').hidden ? '--deep' : '--table').slice(i, i + 2), 16)); for (const _ of pile) c = c.map((v, i) => v + ([29, 7, 17][i] - v) * .659);
     const top = '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join(''); App.look(top, pile.length && innerWidth < 720 ? hex('--paper') : top); App.guard(play ? Math.round(r.top * devicePixelRatio) : 0, play ? Math.round(r.bottom * devicePixelRatio) : 0);
   }
