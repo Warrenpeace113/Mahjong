@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.warrenpeace113.mahjong'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.warrenpeace113.mahjong'
+        minSdk 26
+        targetSdk 34
+        // Each GitHub build gets a higher number so new APKs install as updates.
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer)
+        versionName "1.0.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+    }
+
+    // A fixed key so every build can update the app already on your phone.
+    signingConfigs {
+        release {
+            storeFile file('mahjong.keystore')
+            storePassword 'mahjong-key'
+            keyAlias 'mahjong'
+            keyPassword 'mahjong-key'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        // Two copies that can sit beside the app on one phone and be driven by a test (see .github/workflows/check.yml)
+        debug {
+            applicationIdSuffix '.one'
+            signingConfig signingConfigs.release
+        }
+        twin {
+            initWith debug
+            applicationIdSuffix '.two'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

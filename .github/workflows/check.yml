@@ -1,0 +1,89 @@
+name: Try it out
+
+# Runs the app on Android emulators and plays over the real relays. Start it by hand under Actions, or push to "check".
+# Pictures and notes end up in branches named results-…
+on:
+  workflow_dispatch:
+  push:
+    branches: [check]
+
+permissions:
+  contents: write
+
+jobs:
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 36]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build
+        run: |
+          python3 game/build.py
+          cp game/dist/app.html app/src/main/assets/index.html
+          gradle assembleRelease assembleDebug assembleTwin --no-daemon --stacktrace
+          (cd game && npm ci --no-audit --no-fund)
+      - name: Let the emulator use the processor directly
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 3
+          ram-size: 4096M
+          script: node check/device.js out
+      - name: Keep the pictures and notes
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out && cp app/build/outputs/apk/release/app-release.apk out/Mahjong.apk || true
+          cd out && git init -q -b results && git add -A && git -c user.name=check -c user.email=check@localhost commit -qm "${{ github.sha }}" --allow-empty
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/results-api${{ matrix.api }}
+
+  relays:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Try the relays
+        run: |
+          mkdir -p out /tmp/s
+          (cd game && npm ci --no-audit --no-fund && python3 build.py)
+          node check/relay.js 2>&1 | tee out/relays.txt
+          cd game
+          (REAL=1 timeout 200 node test/app.js codes || true) 2>&1 | tee ../out/codes.txt
+          (REAL=1 APP=net timeout 600 node test/online.js duel || true) 2>&1 | tee ../out/duel.txt
+          cp /tmp/s/*.png ../out/ || true
+      - name: Keep the notes
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out && git init -q -b results && git add -A && git -c user.name=check -c user.email=check@localhost commit -qm "${{ github.sha }}" --allow-empty
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/results-relays
