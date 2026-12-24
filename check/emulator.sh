@@ -4,6 +4,7 @@ API=$1; OUT=$2; mkdir -p "$OUT"
 export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p "$ANDROID_AVD_HOME"
 export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
 IMAGE="system-images;android-$API;google_apis;x86_64"
+[ -n "$CI" ] && sudo rm -rf "$ANDROID_HOME/ndk" /usr/share/dotnet /opt/ghc # room for the phone's storage on GitHub's machine
 yes | sdkmanager --licenses > /dev/null 2>&1
 sdkmanager --install emulator platform-tools "$IMAGE" > "$OUT/sdk.txt" 2>&1 || { sdkmanager --list 2>/dev/null | grep "system-images;android-3[4-9]" > "$OUT/images.txt"; echo "no image for API $API" | tee "$OUT/notes.txt"; exit 1; }
 echo no | avdmanager create avd --force -n phone -k "$IMAGE" -d pixel_6 >> "$OUT/sdk.txt" 2>&1
