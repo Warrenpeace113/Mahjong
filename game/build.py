@@ -1,16 +1,17 @@
-# Puts the pieces in src/ into one page. dist/index.html is the game inside Claude, dist/app.html the one in the phone app.
-import base64, hashlib, os, re
+# Puts the pieces in src/ into one page: dist/app.html is the game in the phone app, dist/index.html the test version, which runs on claude.ai.
+import base64, datetime, hashlib, os, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 r = lambda f: open(f, encoding='utf8').read()
 b = lambda f: base64.b64encode(open(f, 'rb').read()).decode()
 strip = lambda s: '\n'.join(l for l in s.split('\n') if not l.startswith("if (typeof module !=="))
-parts = {'CAPRA': b('fonts/capra.woff2'), 'JOST': b('fonts/jost.woff2'), 'GLYPHS': r('glyphs.json'), 'CARD': r('src/card.js'), 'ENGINE': strip(r('src/engine.js')), 'CARDS': strip(r('src/cards.js')), 'TABLE': strip(r('src/table.js')), 'STORE': r('src/store.js'), 'LIBRARY': r('src/library.js'), 'NET': r('src/net.js'), 'PHOTO': r('src/photo.js'), 'ART': r('src/christmas.js') + '\n' + r('src/art.js'), 'UI': r('src/ui.js')}
+parts = {'CAPRA': b('fonts/capra.woff2'), 'JOST': b('fonts/jost.woff2'), 'GLYPHS': r('glyphs.json'), 'CARD': r('src/card.js'), 'ENGINE': strip(r('src/engine.js')), 'CARDS': strip(r('src/cards.js')), 'TABLE': strip(r('src/table.js')), 'STORE': r('src/store.js'), 'LIBRARY': r('src/library.js'), 'NET': r('src/net.js'), 'PHOTO': r('src/photo.js'), 'FACES': r('src/faces.js'), 'ART': r('src/christmas.js') + '\n' + r('src/art.js'), 'UI': r('src/ui.js'), 'MENUS': r('src/menus.js'), 'MENUCSS': r('src/menus.css'), 'DAY': datetime.date.today().strftime('%-d %B %Y')}
 # The app runs only this one script and talks only to the relays
 rules = "default-src 'none'; script-src 'sha256-%s'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src %s; base-uri 'none'; form-action 'none'"
 def page(kind, more):
     h, other = r('src/page.html'), {'claude': 'app', 'app': 'claude'}[kind]
-    h = re.sub(r'<!--\[%s\]-->.*?<!--\[/%s\]-->' % (other, other), '', h, flags=re.S).replace('<!--[%s]-->' % kind, '').replace('<!--[/%s]-->' % kind, '')
-    for k, v in {**parts, **more}.items(): h = h.replace('%%' + k + '%%', v.strip())
+    for k, v in {**parts, **more}.items(): h = h.replace('%%' + k + '%%', v.strip('\n') if k == 'MENUS' else v.strip())
+    for a, b in (('<!--', '-->'), ('/*', '*/')): # what is only for one of the two: <!--[app]-->...<!--[/app]--> in the page, /*[app]*/.../*[/app]*/ in the script
+        q = lambda w: re.escape(a + '[' + w + ']' + b); h = re.sub(q(other) + '.*?' + q('/' + other), '', h, flags=re.S); h = re.sub(q(kind) + '|' + q('/' + kind), '', h)
     h = h.replace('Wi-Fi', 'Wi-\u2060Fi') # never at the end of one line and the start of the next
     if '%%CSP%%' in h:
         script = re.search(r'<script>(.*?)</script>', h, re.S).group(1)

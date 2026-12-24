@@ -94,5 +94,5 @@ const Christmas = ({ glyph, text, around, mid, small }) => {
   mini.push(`<g transform="translate(-3.300 3.500) scale(1.110 1.150)">${TREE}${star(30, 8, 7.500)}</g>`, glyph('中', 30, 46, 52, BERRY) + flat(30, 17, 1.250, GOLD, '#b8791a'), `<rect x="10" y="12" width="40" height="56" rx="6" fill="${FROST}" stroke="${ICE}" stroke-width="7"/><g transform="translate(30 40)">${flake(14, 3.400, ICE)}</g>`);
   mini.push('', `<rect width="60" height="80" fill="#ffe08a"/><g transform="translate(3 -2) scale(.9)">${CAP}</g>` + text('J', 30, 76, 28, INK, mid));
   const F = '#b47a12', flower = b => `<g transform="translate(32 45) scale(1.120)">${b}</g>` + index('F', F), miniFlower = b => `<g transform="translate(30 40) scale(1.200)">${b}</g>`;
-  return { full, mini, BLOOMS, flower, miniFlower, CAP };
+  return { full, mini, BLOOMS, flower, miniFlower, CAP, BIRD };
 };

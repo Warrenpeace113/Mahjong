@@ -9,11 +9,14 @@
 @font-face{font-family:Capra;src:url(data:font/woff2;base64,%%CAPRA%%) format('woff2')}
 @font-face{font-family:Jost;font-weight:100 900;src:url(data:font/woff2;base64,%%JOST%%) format('woff2')}
 /* One palette in both themes: a cranberry vinyl card table and butterscotch Bakelite */
-:root{color-scheme:only light;--table:#8c2147;--deep:#651431;--well:#4b0d24;--cream:#fff6df;--ink:#2b1722;--butter:#f3b34c;--edge:#b8741a;--teal:#7fd8cf;--paper:#fffdf8;--rule:#e7dccb;--dim:#6b5560;--a:#b84d08;--b:#6a3fa0;--c:#0b7780;--face:#fff6df;--rim:#dd9a35;--back:linear-gradient(135deg,#f6bd5c,#dd9128 60%,#eaa53a);--lining:#f8ecd0;--gloss:#ffe3a94d;--hair:#0000}
-:root[data-faces=christmas]{--face:#fbfcf8;--rim:#17693f;--back:linear-gradient(90deg,#0000 39%,#d92b3a 0 61%,#0000 0),linear-gradient(#0000 41%,#d92b3a 0 59%,#0000 0),linear-gradient(135deg,#2a8a58,#17693f 60%,#1f7a4b);--lining:#fbfcf8;--gloss:#ffffff2e;--hair:#17693f33}
+:root{color-scheme:only light;--table:#8c2147;--deep:#651431;--well:#4b0d24;--cream:#fff6df;--ink:#2b1722;--butter:#f3b34c;--edge:#b8741a;--teal:#7fd8cf;--paper:#fffdf8;--rule:#e7dccb;--dim:#6b5560;--a:#b84d08;--b:#6a3fa0;--c:#0b7780}
+:root,[data-faces=classic]{--face:#fff6df;--rim:#dd9a35;--back:linear-gradient(135deg,#f6bd5c,#dd9128 60%,#eaa53a);--lining:#f8ecd0;--gloss:#ffe3a94d;--hair:#0000}
+[data-faces=christmas]{--face:#fbfcf8;--rim:#17693f;--back:linear-gradient(90deg,#0000 39%,#d92b3a 0 61%,#0000 0),linear-gradient(#0000 41%,#d92b3a 0 59%,#0000 0),linear-gradient(135deg,#2a8a58,#17693f 60%,#1f7a4b);--lining:#fbfcf8;--gloss:#ffffff2e;--hair:#17693f33}
 :root[data-table=turquoise]{--table:#14686f;--deep:#0b4a51;--well:#07353b;--teal:#ffc9b8}
 :root[data-table=midnight]{--table:#2b3767;--deep:#1c254b;--well:#131a37}
 :root[data-table=walnut]{--table:#6b4430;--deep:#4a2d1e;--well:#331d12}
+:root[data-table=evergreen]{--table:#1f5b41;--deep:#123b2a;--well:#0b281c}
+:root[data-table=plum]{--table:#5b3271;--deep:#3b1d4c;--well:#291235}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--deep);color:var(--cream);font:500 16px/1.45 Jost,Futura,"Century Gothic",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
@@ -63,7 +66,8 @@ text{font-family:Capra,"Cooper Black",serif;font-weight:400}text.tn{font-family:
 #sign h2{font-size:clamp(26px,8vw,38px)}#sign p{max-width:30ch;font-size:16px;line-height:1.35}
 #sign .arrow{width:clamp(48px,17vw,84px);fill:none;stroke:var(--butter);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 #sign ol{list-style:none;display:flex;gap:7px;margin:4px 0 0;padding:0}#sign li{width:24px;height:24px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center}#sign li svg{width:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#sign li.now{background:var(--butter);color:var(--ink)}#sign li.done{opacity:.45}#sign li:nth-child(4){margin-left:12px}
-#msg{position:absolute;left:12px;right:12px;height:48px;display:flex;align-items:center}#msg span{font-weight:600;font-size:16px;line-height:1.22;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#s0{left:5px;width:60px}#s0 span{width:32px;height:32px}#s0 em{right:-8px}
+#msg{position:absolute;left:71px;right:12px;height:48px;display:flex;align-items:center}#msg.long span{font-size:14.500px;line-height:1.1;-webkit-line-clamp:3}#msg span{font-weight:600;font-size:16px;line-height:1.22;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #call{position:absolute;right:8px;width:104px;height:46px;border-radius:23px;font:400 23px/1 Capra,serif;background:#ffffff1a;color:#fff6df75;overflow:hidden}#call span{position:relative}#call:disabled{cursor:default}
 #call.open,#call.wait{background:var(--teal);color:#2b1722;box-shadow:0 3px 0 #0005}#call.open::before{content:"";position:absolute;inset:0;background:#ffffff8c;transform-origin:0 50%;animation:drain var(--open) linear forwards}@keyframes drain{to{transform:scaleX(0)}}
 .btn.fuse{position:relative;overflow:hidden}.fuse span{position:relative}.fuse::before{content:"";position:absolute;inset:0;background:#ffffff33;transform-origin:0 50%;animation:drain var(--open) linear forwards}#call.wait{overflow:visible}#call.wait::after{content:"";position:absolute;inset:-5px;border-radius:28px;border:3px solid var(--teal);animation:go .7s ease-in-out infinite alternate}#call.said{background:var(--butter);color:#2b1722}#call:active:not(:disabled){transform:translateY(2px)}
@@ -89,7 +93,7 @@ text{font-family:Capra,"Cooper Black",serif;font-weight:400}text.tn{font-family:
 @media(max-height:480px) and (min-width:600px){ /* phone on its side: controls move to the right */
 #app{display:grid;grid-template-columns:minmax(0,1fr) 184px;grid-template-rows:auto minmax(0,1fr)}#stage{grid-column:1;grid-row:1/3}#bar{grid-column:2;grid-row:1;flex-wrap:wrap;justify-content:space-between}#slip{order:3;flex:1 0 100%;row-gap:1px}#slip .pat{grid-column:1/3}#slip b{grid-row:2;font-size:13px}#slip b i{display:inline;font-size:16px;margin-right:3px}#left{width:auto}
 #dock{grid-column:2;grid-row:2;flex-wrap:wrap;align-content:flex-end;padding:0 8px 10px}#dock>.btn{flex:1;min-height:46px}#acts{flex:1 0 100%;flex-direction:column}#acts .btn{flex:none;min-height:50px}
-.flat .seat{font-size:0}#sign{gap:4px;padding:8px}.flat #sign .arrow{display:none}.flat #sign h2{font-size:27px}.flat #sign p{font-size:15px;max-width:46ch}}#acts .wait{flex:1;text-align:center;font-weight:600;color:#fff6dfd0}
+.flat .seat{font-size:0}#s0{top:auto}.flat #msg{left:56px}.flat #s0{width:44px}#sign{gap:4px;padding:8px}.flat #sign .arrow{display:none}.flat #sign h2{font-size:27px}.flat #sign p{font-size:15px;max-width:46ch}}#acts .wait{flex:1;text-align:center;font-weight:600;color:#fff6dfd0}
 .btn.mahj{background:var(--teal);box-shadow:0 3px 0 #2c8f87;font:400 21px/1 Capra,serif;position:relative}.btn.mahj::after{content:"";position:absolute;inset:-5px;border-radius:19px;border:3px solid var(--teal);animation:go .7s ease-in-out infinite alternate}@keyframes go{to{opacity:.15}}
 </style>
 <div id="app" inert>
@@ -101,7 +105,7 @@ text{font-family:Capra,"Cooper Black",serif;font-weight:400}text.tn{font-family:
   <main id="stage">
     <button id="mat" aria-label="Count the tiles still out" data-open="dSeen"></button>
     <div class="rack" id="r0"></div><div class="rack" id="r1"></div><div class="rack" id="r2"></div><div class="rack" id="r3"></div>
-    <div class="seat" id="s1"></div><div class="seat" id="s2"></div><div class="seat" id="s3"></div>
+    <div class="seat col" id="s0"></div><div class="seat" id="s1"></div><div class="seat" id="s2"></div><div class="seat" id="s3"></div>
     <div id="sign"></div>
     <div id="tiles"></div>
     <p id="msg" role="status"><span></span></p>
@@ -117,39 +121,16 @@ text{font-family:Capra,"Cooper Black",serif;font-weight:400}text.tn{font-family:
 </div>
 
 <style>
-#home{position:fixed;inset:0;z-index:20;overflow:auto;background:var(--table);display:grid;padding:max(18px,env(safe-area-inset-top,0px)) 20px max(20px,env(safe-area-inset-bottom,0px))}
-#home[hidden]{display:none}
-#home>div{margin:auto;width:min(100%,430px);display:grid;gap:clamp(11px,2.1vh,20px);position:relative}#homeCard{margin-bottom:-4px}
-#home h1{font-size:clamp(50px,15.6vw,76px);line-height:.95;text-align:center}
-#fan{height:clamp(120px,min(44vw,21.5vh),210px);position:relative;--w:clamp(66px,min(22.5vw,11.6vh),108px)}
-#fan .tt{position:absolute;left:calc(50% - var(--w)/2);top:14px;transform-origin:50% 205%;transform:rotate(calc(var(--i)*18deg));z-index:calc(3 - var(--i)*var(--i))}
-#fan.turn .tt{animation:turn .46s ease-in-out}@keyframes turn{50%{transform:rotate(0deg) scaleX(.02)}}
-#crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-size:14px;line-height:1.2}#crew .face{width:58px;margin:0 auto 7px}#crew b{display:block;font:400 19px/1.15 Capra,serif}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-radius:13px;background:#00000038;padding:4px;border:0;margin:0}
-.seg label{position:relative;text-align:center;font-weight:600}.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-.seg span{display:block;padding:10px 4px;border-radius:10px;line-height:1.35}.seg small{display:block;font-size:13px;font-weight:500;line-height:1.2;padding:0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#home .seg:has(small) span,.opt .seg:has(small) span,#which span{padding:7px 2px 8px}.seg input:checked+span{background:var(--cream);color:var(--ink)}.seg input:focus-visible+span{outline:3px solid var(--teal)}
-#home .go{min-height:60px;font:400 25px/1 Capra,serif}#home nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}#home nav>:first-child{grid-column:1/3}#crew.one{grid-template-columns:minmax(0,1fr)}
-#knock{display:block;width:100%;border-radius:14px;background:var(--teal);color:#2b1722;padding:10px 16px;text-align:left;font-size:15px;line-height:1.3}#knock[hidden]{display:none}#knock b{display:block;font-size:17px;font-weight:650}#knock:disabled{background:#ffffff1f;color:var(--cream);cursor:default}
-@media(min-width:820px) and (min-height:560px){#home>div{width:min(100%,980px);grid-template-columns:1fr 1fr;column-gap:56px;align-content:center}#home h1{text-align:left;font-size:92px}#fan{grid-column:2;grid-row:1/8;height:auto;--w:138px}#fan .tt{top:8%}#home>div>*:not(#fan){grid-column:1}}
-@media(max-height:700px) and (max-width:819px){#home h1{font-size:44px}#crew .face{width:40px;margin-bottom:3px}#crew{font-size:13px;line-height:1.1}#crew b{font-size:17px}#home .go{min-height:50px}#home .seg span{padding:8px 4px}}
-@media(min-height:701px) and (max-height:790px) and (max-width:819px){#home>div{gap:12px}#home h1{font-size:56px}#fan{height:142px;--w:80px}#crew .face{width:50px}}
-@media(max-height:640px) and (max-width:819px){#home>div{gap:9px}#home h1{font-size:38px}#fan{height:104px;--w:58px}#home .btn{min-height:44px}#home .go{min-height:48px}}
-@media(min-width:820px) and (max-height:700px){#home>div{gap:11px}#home h1{font-size:80px}}
-@media(min-width:560px) and (max-height:480px){ /* phone on its side: the tiles on the left, what to do on the right */
-#home{padding-top:10px;padding-bottom:10px}#home>div{width:min(100%,900px);grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto;gap:8px 30px;align-content:center}#home>div>*{grid-column:2}#crew{display:none}
-#home>div>h1{grid-column:1;grid-row:1/3;align-self:end;font-size:clamp(32px,min(6.3vw,15vh),58px);text-align:center}#home>div>#fan{grid-column:1;grid-row:3/9;height:clamp(96px,46vh,190px);--w:clamp(54px,23vh,92px)}#fan .tt{top:6px}
-#homeCard{margin:0}#home .seg span{padding:7px 4px}#home .btn{min-height:42px}#home .go{min-height:48px;font-size:23px}#home nav{gap:8px}}
+%%MENUCSS%%
 </style>
-<section id="home"><div>
-  <h1>American Mahjong</h1>
-  <button id="fan"></button>
-  <div id="crew"></div>
-  <fieldset class="seg" id="homeCard" aria-label="Which card?"></fieldset>
-  <fieldset class="seg" id="homeLevel" aria-label="How good are the computer players?"></fieldset>
-  <button id="knock" hidden></button>
-  <button class="btn go" id="bStart">Deal me in</button>
-  <nav><button class="btn soft" id="bPeople">Play with people</button><button class="btn soft" data-open="dHelp">How to play</button><button class="btn soft" id="homeSee">See the card</button></nav>
-</div></section>
+<section id="home" hidden>
+  <div class="page" id="p-title" hidden></div>
+  <div class="page" id="p-main" hidden></div>
+  <div class="page sub" id="p-solo" hidden></div><div class="page sub" id="p-multi" hidden></div><div class="page sub" id="p-cards" hidden></div><div class="page sub" id="p-looks" hidden></div><div class="page sub" id="p-set" hidden></div><div class="page sub" id="p-me" hidden></div>
+<!--[claude]-->  <input class="vh" id="fFace" type="file" accept="image/*" tabindex="-1" aria-hidden="true"><input class="vh" id="fFaceSnap" type="file" accept="image/*" capture="user" tabindex="-1" aria-hidden="true">
+<!--[/claude]-->  <div id="toast2" role="status"></div>
+</section>
+<div id="flip" hidden aria-hidden="true"></div>
 
 <style>
 dialog{border:0;padding:0;margin:auto auto 0;width:min(660px,100%);max-width:100%;height:fit-content;max-height:min(93%,940px);border-radius:24px 24px 0 0;background:var(--paper);color:var(--ink);overflow:hidden}
@@ -160,6 +141,9 @@ dialog>header{display:flex;align-items:center;gap:8px;padding:14px 12px 10px 20p
 dialog .ic{background:#2b172212;width:44px;min-height:44px}
 .body{overflow:auto;overscroll-behavior:contain;padding:0 20px calc(24px + env(safe-area-inset-bottom,0px))}
 dialog .btn.soft{background:#2b172214;color:var(--ink)}dialog .btn:disabled{color:var(--dim);background:#2b172210}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-radius:13px;background:#00000038;padding:4px;border:0;margin:0}
+.seg label{position:relative;text-align:center;font-weight:600}.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:block;padding:10px 4px;border-radius:10px;line-height:1.35}.seg small{display:block;font-size:13px;font-weight:500;line-height:1.2;padding:0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.opt .seg:has(small) span{padding:7px 2px 8px}.seg input:checked+span{background:var(--cream);color:var(--ink)}.seg input:focus-visible+span{outline:3px solid var(--teal)}
 dialog .seg{background:#2b172214}dialog .seg input:checked+span{background:var(--ink);color:var(--paper)}
 dialog :focus-visible,dialog .seg input:focus-visible+span{outline-color:#1f8f8a}
 .pat{font-family:Capra,"Cooper Black",serif;letter-spacing:.01em}.pat i{font-style:normal;margin-right:.42em}.pat .a{color:var(--a)}.pat .b{color:var(--b)}.pat .c{color:var(--c)}
@@ -176,19 +160,19 @@ dialog :focus-visible,dialog .seg input:focus-visible+span{outline-color:#1f8f8a
 .flip input{appearance:none;-webkit-appearance:none;width:52px;height:31px;border-radius:99px;background:#b9aab0;position:relative;margin:0;cursor:pointer}.flip input::after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#fff;transition:left .15s}.flip input:checked{background:#1f8f8a}.flip input:checked::after{left:24px}
 .pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:6px 0 12px}.pair .btn{padding:0 6px;font-size:16px}
 #seen{display:grid;gap:12px;padding-top:8px}#seen>div{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}#seen p{text-align:center;font:400 19px/1 Capra,serif}#seen .tt{width:100%;max-width:44px;height:auto;aspect-ratio:3/4;margin:0 auto 9px;display:block}#seen .none{opacity:.35}
-.sw{display:flex;gap:12px}.sw label{position:relative;font-size:14px;text-align:center}.sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.sw i{display:block;width:62px;height:44px;border-radius:12px;margin-bottom:4px;background:var(--k)}.sw input:checked+i{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}.sw input:focus-visible+i{outline:3px solid #1f8f8a;outline-offset:6px}
-table{width:100%;border-collapse:collapse}td,th{padding:9px 0;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}th{font-size:14px;font-weight:600;color:var(--dim)}td:first-child,th:first-child{text-align:left}.who{display:flex;align-items:center;gap:9px;font-weight:600}.who .face,.who span{width:32px;height:32px;flex:none}.who span{border-radius:50%;background:var(--butter);display:grid;place-items:center;font:400 13px/1 Capra,serif}tr.me td{font-weight:700}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 0;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}th{font-size:14px;font-weight:600;color:var(--dim)}td:first-child,th:first-child{text-align:left}.who{display:flex;align-items:center;gap:9px;font-weight:600}.who .face{width:34px;height:34px;flex:none}tr.me td{font-weight:700}
 #help section{padding:12px 0 16px;border-bottom:1px solid var(--rule)}#help h3{font-size:21px;margin-bottom:6px}#help p{max-width:62ch;font-size:16.5px;line-height:1.48}#help p+p{margin-top:8px}.show{display:flex;flex-wrap:wrap;gap:5px;padding:11px 0 9px;--w:34px}.show i{width:8px}
-#rWin{display:flex;align-items:center;gap:13px;padding-bottom:12px}#rWin .face{width:62px;flex:none}#rWin h2{font-size:clamp(26px,7.6vw,34px)}#rWin p{font-size:16px;line-height:1.35;margin-top:4px}
+#rWin{display:flex;align-items:center;gap:15px;padding-bottom:12px}#rWin>i{position:relative;flex:none;width:68px;font-style:normal}#rWin .face{width:68px}#rWin .crown{margin-top:20px}#rWin .hat{position:absolute;left:5px;top:-31px;width:54px;z-index:1;transform:rotate(-7deg);transform-origin:50% 100%;animation:hatted .7s cubic-bezier(.3,1.600,.5,1) .3s both}@keyframes hatted{0%{transform:translateY(-90px) rotate(40deg);opacity:0}}#rWin .run{display:inline-block;background:#c3262f;color:#fff6df;border-radius:12px;padding:2px 11px;font-size:15px;font-weight:600;margin-top:7px}#rWin .run b{font:400 18px/1 Capra,serif}
+.prize{display:flex;align-items:center;gap:13px;--w:39px;background:#f3b34c40;border-radius:16px;padding:10px 14px 12px;margin-bottom:9px;animation:sitin .6s cubic-bezier(.3,1.500,.4,1) .35s both}.prize p{font-size:15px;line-height:1.3;color:var(--dim)}.prize b{display:block;font:400 19px/1.15 Capra,serif;color:var(--ink)}
+.stand{display:flex;justify-content:center;gap:7px;padding:7px 0 14px}.stand p{flex:1;max-width:112px;display:grid;justify-items:center;gap:1px;text-align:center;font-size:14.500px;font-weight:600;line-height:1.2}.stand .face{width:48px;margin-bottom:3px}.stand b{font:400 21px/1.1 Capra,serif}.stand span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stand .me .face{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--butter)}#menu>.go{width:100%;min-height:58px;font:400 24px/1 Capra,serif}#menu .pair{padding:12px 0 0}#menu .pair.two{grid-template-columns:1fr 1fr;gap:9px;padding:9px 0 6px}#rWin h2{font-size:clamp(26px,7.6vw,34px)}#rWin p{font-size:16px;line-height:1.35;margin-top:4px}
 #rHand{background:#2b17220d;border-radius:16px;padding:13px 14px 16px;display:grid;gap:9px;margin-bottom:8px}#rHand .pat{font-size:21px}#rHand>p{font-size:15px;color:var(--dim)}#rHand>p b{color:var(--ink);font-weight:650}#rHand .sets{--w:clamp(25px,7.2vw,36px)}
 .foot{flex:none;display:flex;gap:10px;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px))}.foot .btn{flex:1;padding:0 10px}.foot .soft{font-size:16px}.foot .go{flex:1.7}
 .pat .any{text-decoration:underline dotted 2px;text-underline-offset:.16em}
-#which{margin:0 20px 12px;flex:none}#which:empty{display:none}#own{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:14px}#own:empty{display:none}#own p{font-size:16px;line-height:1.42;max-width:60ch}#own small{font-size:14px;color:var(--dim);line-height:1.35}#own .row{display:flex;gap:9px;flex-wrap:wrap}#own .row .btn{flex:1 1 30%;padding:0 10px;font-size:16px;white-space:nowrap}
+#own{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:14px}#own:empty{display:none}#own p{font-size:16px;line-height:1.42;max-width:60ch}#own small{font-size:14px;color:var(--dim);line-height:1.35}#own .row{display:flex;gap:9px;flex-wrap:wrap}#own .row .btn{flex:1 1 30%;padding:0 10px;font-size:16px;white-space:nowrap}
 .why{font-size:15px;font-weight:600;min-height:22px;margin-top:8px}
-.opt .seg small{color:inherit;font-size:13px;line-height:1.2}#up{padding:0 20px;flex:none;margin-top:-6px}#up:empty{display:none}
-.goback{display:flex;align-items:center;gap:4px;min-height:44px;margin-left:-6px;font-weight:600;justify-self:start}.goback svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.opt .seg small{color:inherit;font-size:13px;line-height:1.2}
 #own .row.small{gap:4px 20px;margin:-4px 0 -6px}#own .row.small button{min-height:44px;font-size:16px;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
-.cardrow{display:flex;align-items:center;gap:10px;border:1.5px solid var(--rule);border-radius:14px;padding:4px 10px 4px 4px}.cardrow.on{border-color:var(--ink);background:#f3b34c33}.cardrow>button:first-child{flex:1;text-align:left;padding:8px 10px;min-height:56px}.cardrow b{display:block;font:400 20px/1.15 Capra,serif;overflow-wrap:anywhere}.cardrow span{font-size:14.5px;color:var(--dim)}.cardrow .btn{min-height:44px;font-size:16px;padding:0 16px}.cardrow i{font-style:normal;font-weight:650;font-size:15px;padding:0 6px}
+.cardrow{display:flex;align-items:center;gap:10px}.cardrow b{display:block;font:400 20px/1.15 Capra,serif;overflow-wrap:anywhere}.cardrow span{font-size:14.500px;color:var(--dim)}.cardrow .btn{min-height:44px;font-size:16px;padding:0 16px}
 .more .row{display:flex;gap:9px}.more .row .btn{flex:1}
 #edit{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:12px;align-content:start}#eShow{background:#2b17220d;border-radius:16px;padding:12px 14px;min-height:124px}#eShow>*+*{margin-top:9px}#ePat{font-size:25px;line-height:1.25;min-height:32px}#ePat .pat i{display:inline-block}#eTiles{--w:21px;display:flex;flex-wrap:wrap;gap:6px 8px;min-height:28px}#eTiles span.s{display:flex;gap:1px}#eWhy{font-size:15px;font-weight:600;line-height:1.3}
 #eInk span{color:#fff}#eInk label:nth-child(1) span{background:var(--a)}#eInk label:nth-child(2) span{background:var(--b)}#eInk label:nth-child(3) span{background:var(--c)}#eInk{gap:5px}dialog #eInk input:checked+span{color:#fff;box-shadow:0 0 0 2px var(--paper),0 0 0 5px var(--ink)}
@@ -207,20 +191,13 @@ select,input[type=text],textarea{font:500 16px/1.35 Jost,sans-serif;color:var(--
 #sofar{text-align:center;text-wrap:balance;justify-self:center}#sofar b{display:block;font:400 23px/1.2 Capra,serif;margin-bottom:4px}#latest{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:#2b17220d;border-radius:14px;padding:12px 16px}#latest:empty{display:none}#latest .pat{font-size:20px;line-height:1.15}#latest .val{font:400 20px/1 Capra,serif;white-space:nowrap}
 #photo h3{font-size:21px;padding:12px 0 6px;border-bottom:2px solid var(--ink)}#read:empty{display:none}.flags{background:#f3b34c33;border-radius:16px;padding:2px 14px 12px}.line.flag{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:12px 0;align-items:baseline}.line.flag:last-child{border:0}.line.flag>b{overflow-wrap:anywhere}.line.flag>p,.line.flag>.row,.line.flag>b{grid-column:1/3}.line.flag>p{color:var(--ink);font-weight:600}.line.flag .row{padding-top:4px}
 #eFrom{display:block;font-size:14px;color:var(--dim);overflow-wrap:anywhere}#eFrom:empty{display:none}#eFrom:empty+*{margin-top:0}#ePat .pat i{cursor:pointer;padding:4px 0}#ePat .at{box-shadow:inset -2.500px 0 0 -.5px #1f8f8a;padding-right:4px!important}
-#who{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:12px;align-content:start}#who>p{font-size:16px;line-height:1.42;max-width:60ch}#who .opt{padding:4px 0 0;border:0}#who .legend:empty{display:none}#who .said{background:#f3b34c40;border-radius:12px;padding:10px 14px;font-weight:600}#who .quiet{color:var(--dim)}#party{margin-top:2px}#party span{padding-left:0;padding-right:0;font-size:15.500px}
-#folk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}#folk span{display:flex;gap:7px}#folk .ic{height:48px}#who .row.small{margin:-6px 0 -4px}#who .row.small button{min-height:44px;font-size:16px;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
-#who .cardrow{padding:9px 10px 9px 12px}#who .cardrow>.face{width:42px;flex:none}#who .cardrow>div{flex:1}
-a.btn{display:grid;place-items:center;text-align:center;text-decoration:none}#photo ol{margin:0;padding-left:22px;font-size:16px;line-height:1.42}#photo li+li{margin-top:6px}
 .code{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f3b34c33;border-radius:14px;padding:10px 10px 10px 16px}.code span{font-size:14.5px;line-height:1.25;color:var(--dim)}.code b{display:block;font:400 25px/1.15 Capra,serif;letter-spacing:.03em;color:var(--ink);white-space:nowrap}.code .btn{min-height:46px;padding:0 16px;font-size:16px}
-#far .code,#far .fld{margin-top:12px}#far .row.small{margin:0 0 -6px}#far .fld{color:var(--ink)}#far .fld span{display:flex;gap:8px}#far .fld .btn{flex:none;min-height:48px;font-size:16px}#own .row:not(.four) .far{flex:1 0 100%}#far input{text-transform:uppercase}#far input::placeholder{text-transform:none}#far p{margin-top:8px}#far p:first-of-type{margin-top:0}#far p:empty{display:none}#far>b{display:block;margin-top:14px;color:var(--ink)}
 .known{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);min-height:46px}.known span b{color:var(--ink);font-weight:650}.known button{min-height:44px;font-size:16px;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.who b{font-weight:600;overflow-wrap:anywhere}
 .petal{position:fixed;z-index:99;top:-60px;width:34px;height:34px;pointer-events:none;animation:fall var(--d) linear var(--l) both}@keyframes fall{to{transform:translate(var(--x),112vh) rotate(var(--r))}}
 #toast{position:absolute;left:50%;transform:translateX(-50%);z-index:960;background:var(--ink);color:var(--paper);font-weight:550;padding:11px 16px;border-radius:14px;width:max-content;max-width:min(92%,460px);text-align:center;text-wrap:balance;line-height:1.3;box-shadow:0 6px 18px #0007;opacity:0;transition:opacity .16s;pointer-events:none}#toast.on{opacity:1}
 </style>
 <dialog id="dCard" aria-labelledby="hCard">
   <header><h2 id="hCard">The card</h2><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-  <div class="seg" id="which"></div>
-  <div id="up"></div>
   <div id="tabs"></div>
   <div class="body"><div id="own"></div><p class="legend" id="legend">A new color means a different suit, but not which one. F is a flower, 0 is soap, D is the dragon that matches. X hands may show sets, C hands stay concealed.</p><div id="lines"></div></div>
 </dialog>
@@ -252,19 +229,15 @@ a.btn{display:grid;place-items:center;text-align:center;text-decoration:none}#ph
   </div>
   <div class="foot"><button class="btn soft" id="pSwap">Replace all hands</button><button class="btn go" id="pAdd">Add these hands</button></div>
 </dialog>
-<dialog id="dPhoto" aria-labelledby="hPhoto">
+<!--[claude]--><dialog id="dPhoto" aria-labelledby="hPhoto">
   <header><h2 id="hPhoto">Picture of a card</h2><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <input class="vh" id="fSnap" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true"><input class="vh" id="fPick" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
   <div class="body" id="photo"></div>
   <div class="foot" id="photoFoot"></div>
 </dialog>
-<dialog id="dMenu" aria-labelledby="hMenu">
-  <header><h2 id="hMenu">Menu</h2><!--[claude]--><claude-share></claude-share><!--[/claude]--><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<!--[/claude]--><dialog id="dMenu" aria-labelledby="hMenu">
+  <header><h2 id="hMenu">Paused</h2><!--[claude]--><claude-share></claude-share><!--[/claude]--><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div class="body" id="menu"></div>
-</dialog>
-<dialog id="dScore" aria-labelledby="hScore">
-  <header><h2 id="hScore">Scores</h2><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-  <div class="body" id="score"></div>
 </dialog>
 <dialog id="dSeen" aria-labelledby="hSeen">
   <header><h2 id="hSeen">Tiles still out</h2><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
@@ -277,18 +250,13 @@ a.btn{display:grid;place-items:center;text-align:center;text-decoration:none}#ph
     <section><h3>Reading the card</h3><p>Each line is one hand. A new color means a different suit; the colors don’t stand for particular suits. F is any flower, 0 is soap, and D is the dragon that goes with that suit: green with Bams, red with Craks, soap with Dots.</p><p>X means you may expose sets as you go. C means the hand stays hidden until you win. The number is what it pays. Tap a line to see it in real tiles, and choose “Go for this hand” to have the coach follow it.</p></section>
     <section><h3>The Charleston</h3><p>Before play, everyone trades tiles they don’t want: three to the right, three across, three to the left. If nobody objects there is a second round: left, across, right. Then you and the player across may trade up to three more.</p><p>On the last pass of each round you can give fewer than three and let the rest go through blind. Jokers are never passed.</p></section>
     <section><h3>Your turn</h3><p>You draw a tile, then throw one face up. East, marked with an E, gets an extra tile and starts by throwing one. Play moves to the right. Tap a tile and press the button, or flick the tile up onto the table. Slide tiles sideways to arrange them. Tap the middle of the table to count the tiles still out.</p></section>
-    <section><h3>Calling</h3><div class="show" data-tiles="22 22 22 35"></div><p>When someone throws a tile that completes a set of three, four or more for you, press Call. The game stops and asks which set you want, and you can still back out. The set goes face up on your rack for the rest of the hand, and you throw next.</p><p>The light on the button shows how long you have, so keep an eye out for the tiles you need. If you’d rather have the game wait whenever a call would help you, turn on “Stop when I can call” in the menu. If two players want the same tile, mahjong comes first, then whoever is next in turn. You can’t take a tile for a single or a pair unless it finishes your whole hand.</p></section>
+    <section><h3>Calling</h3><div class="show" data-tiles="22 22 22 35"></div><p>When someone throws a tile that completes a set of three, four or more for you, press Call. The game stops and asks which set you want, and you can still back out. The set goes face up on your rack for the rest of the hand, and you throw next.</p><p>The light on the button shows how long you have, so keep an eye out for the tiles you need. If you’d rather have the game wait whenever a call would help you, turn on “Stop when I can call” in Settings. If two players want the same tile, mahjong comes first, then whoever is next in turn. You can’t take a tile for a single or a pair unless it finishes your whole hand.</p></section>
     <section><h3>Jokers</h3><p>A joker can stand in for any tile in a set of three or more, never in a single or a pair. If anyone has a joker in an exposed set and you hold the real tile, you can trade for it on your turn. Look for the glowing jokers. A thrown joker is dead: nobody can take it.</p></section>
     <section><h3>Winning and points</h3><p>If you win on a throw, that player pays double and the other two pay the hand’s value. Draw the last tile yourself and everyone pays double. A hand with no jokers doubles again, except singles and pairs. If the wall runs out, nobody wins.</p></section>
     <section><h3>Playing with people</h3><p>On one phone, everyone’s tiles stay covered until the phone is in their hands. With just two of you, whoever gets the phone sees the last throw next to their own tiles and can take their time. With more players, whoever wants a thrown tile taps their name before the time runs out.</p><p>With a phone each, one of you opens a table and the others sit down at it from their own phones, next to you or far away. Computer players can fill the empty seats. If somebody’s connection drops, a computer player can hold the seat until they’re back.</p><!--[app]--><p>Everyone needs the Mahjong app. On the same Wi-Fi, or on one phone’s hotspot, the phones find each other on their own. If you’re in different places, send the other person your code once. After you’ve played together, the phones find each other anywhere.</p><p>Some Wi-Fi networks, like the ones in schools and hotels, keep phones apart. The code works there too.</p><!--[/app]--></section>
     <section><h3>Two or three players</h3><p>The National Mah Jongg League has rules for this. Use the same tiles and the same card, and leave the other seats empty. Two players sit across from each other. There’s no Charleston and no passing: East gets 14 tiles, everyone else 13, and East throws first. After each hand, East moves on to the next player.</p><p>The points stay the same. With two players that means whoever doesn’t win pays double, on a thrown tile or a drawn one.</p></section>
-    <section><h3>National, House or Custom</h3><p>Pick your card on the start screen or in the menu. The House card has 44 hands written for this game.</p><p>National is for the National Mah Jongg League’s card. They sell a new one every year, so its hands aren’t included: you add them from the card you own. Custom is for any other card, as many as you like. You can add, change and delete them at any time, and only you can see them.</p><!--[claude]--><p>The quickest way to fill a card is a picture of it. Claude reads the hands, you check them against the card, and then they’re ready to play. You can also type a hand or paste a list.</p><!--[/claude]--><!--[app]--><p>You can type the hands in or paste a list. The quickest way is a picture: the Claude version of this game reads the hands off it, and you copy them over.</p><!--[/app]--><p>A card needs at least six hands before you can play from it.</p></section>
+    <section><h3>National, House or Custom</h3><p>You pick the card when you set up a match. The House card has 44 hands written for this game.</p><p>National is for the National Mah Jongg League’s card. They sell a new one every year, so its hands aren’t included: you add them from the card you own. Custom is for any other card, as many as you like. You add, change and delete them under Cards in the main menu, and only you can see them.</p><!--[claude]--><p>The quickest way to fill a card is a picture of it. Claude reads the hands, you check them against the card, and then they’re ready to play. You can also type a hand or paste a list.</p><!--[/claude]--><!--[app]--><p>You can type the hands in, or paste a list that someone sent you.</p><!--[/app]--><p>A card needs at least six hands before you can play from it.</p></section>
   </div>
-</dialog>
-<dialog id="dTable" aria-labelledby="hTable">
-  <header><h2 id="hTable">Who’s playing?</h2><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-  <div class="body" id="who"></div>
-  <div class="foot" id="whoFoot"></div>
 </dialog>
 <dialog id="dEnd" aria-labelledby="rTitle">
   <div class="body" id="end" style="padding-top:20px"></div>
@@ -305,7 +273,10 @@ const GLYPHS = %%GLYPHS%%;
 %%LIBRARY%%
 %%APP%%
 %%NET%%
+/*[claude]*/
 %%PHOTO%%
+/*[/claude]*/
+%%FACES%%
 %%ART%%
 %%UI%%
 </script>

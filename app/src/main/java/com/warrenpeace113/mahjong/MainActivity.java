@@ -7,9 +7,14 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.graphics.ImageDecoder;
+import android.graphics.Matrix;
 import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
+import android.media.ExifInterface;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
@@ -19,6 +24,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.MediaStore;
+import android.util.Base64;
 import android.view.DisplayCutout;
 import android.view.View;
 import android.view.Window;
@@ -35,7 +42,9 @@ import android.widget.FrameLayout;
 import org.json.JSONObject;
 
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.DatagramSocket;
 import java.net.Socket;
 import java.util.Collections;
@@ -44,6 +53,8 @@ import java.util.Collections;
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net"; // an address Android sets aside for pages inside an app
     private static final long NAP = 3 * 60 * 1000;                      // how long a game goes on in the background, in ms
+    private static final int SNAP = 1, PICK = 2;                         // a picture for the profile: taken, or chosen
+    private static final int SIDE = 640;                                 // how large it gets, along its short side
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private FrameLayout frame;
@@ -56,6 +67,8 @@ public class MainActivity extends Activity {
     private SharedPreferences looks;
     private volatile String id = "";
     private boolean asleep;
+    private boolean ready;                                               // the page is there and can be called
+    private String picture;                                              // one that came before that
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -124,7 +137,15 @@ public class MainActivity extends Activity {
         s.setTextZoom(100); // the table is laid out to the pixel. For bigger tiles there is "Large print tiles"
 
         web.addJavascriptInterface(new Phone(), "Phone");
+        ready = false;
         web.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                if (view != web) return;
+                ready = true;
+                if (picture != null) gotPicture(picture);
+            }
+
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
@@ -214,6 +235,30 @@ public class MainActivity extends Activity {
             main.post(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null)));
         }
 
+        /** Send the app itself: a friend with an Android phone opens the file to install it. */
+        @JavascriptInterface
+        public void send() {
+            main.post(() -> {
+                Uri app = Shelf.uri(MainActivity.this, Shelf.APP);
+                Intent i = new Intent(Intent.ACTION_SEND).setType("application/vnd.android.package-archive").putExtra(Intent.EXTRA_STREAM, app).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                i.setClipData(ClipData.newRawUri(Shelf.APP, app));
+                startActivity(Intent.createChooser(i, null));
+            });
+        }
+
+        /** A picture for the profile, from the camera or from the ones on the phone. It comes back through App.gotPicture. */
+        @JavascriptInterface
+        public void picture(boolean snap) {
+            main.post(() -> {
+                try {
+                    if (snap) startActivityForResult(camera(), SNAP);
+                    else startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE), PICK);
+                } catch (Exception e) {
+                    gotPicture(snap ? "no camera" : "no pictures");
+                }
+            });
+        }
+
         /** The colors next to the phone's own bars. */
         @JavascriptInterface
         public void look(String top, String bottom) {
@@ -248,6 +293,70 @@ public class MainActivity extends Activity {
                 return "";
             }
         }
+    }
+
+    /* ---------- A picture for the profile ---------- */
+
+    private Intent camera() {
+        Shelf.photo(this).delete();
+        Uri to = Shelf.uri(this, Shelf.PHOTO);
+        Intent i = new Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, to).addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        i.setClipData(ClipData.newRawUri(null, to));
+        // it's a picture of yourself: some camera apps listen to one of these and start with the front camera
+        return i.putExtra("android.intent.extras.CAMERA_FACING", 1).putExtra("android.intent.extras.LENS_FACING_FRONT", 1).putExtra("android.intent.extra.USE_FRONT_CAMERA", true);
+    }
+
+    @Override
+    protected void onActivityResult(int what, int result, Intent data) {
+        super.onActivityResult(what, result, data);
+        if (what != SNAP && what != PICK || result != RESULT_OK) return;
+        Uri from = what == SNAP ? Shelf.uri(this, Shelf.PHOTO) : data == null ? null : data.getData();
+        if (from == null) return;
+        new Thread(() -> {
+            String got;
+            try {
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                upright(from).compress(Bitmap.CompressFormat.JPEG, 88, out);
+                got = "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
+            } catch (Exception | OutOfMemoryError e) {
+                got = "unreadable";
+            }
+            if (what == SNAP) Shelf.photo(this).delete();
+            String text = got;
+            main.post(() -> gotPicture(text));
+        }).start();
+    }
+
+    /** A picture the right way up, and no larger than it needs to be. */
+    private Bitmap upright(Uri from) throws IOException {
+        if (Build.VERSION.SDK_INT >= 28) return ImageDecoder.decodeBitmap(ImageDecoder.createSource(getContentResolver(), from), (d, info, s) -> {
+            int w = info.getSize().getWidth(), h = info.getSize().getHeight();
+            float k = Math.min(1f, (float) SIDE / Math.min(w, h));
+            d.setTargetSize(Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k)));
+            d.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
+        });
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        try (InputStream in = getContentResolver().openInputStream(from)) { BitmapFactory.decodeStream(in, null, o); }
+        if (o.outWidth <= 0) throw new IOException("not a picture");
+        o.inJustDecodeBounds = false;
+        o.inSampleSize = 1;
+        while (Math.min(o.outWidth, o.outHeight) / (o.inSampleSize * 2) >= SIDE) o.inSampleSize *= 2;
+        Bitmap b;
+        try (InputStream in = getContentResolver().openInputStream(from)) { b = BitmapFactory.decodeStream(in, null, o); }
+        if (b == null) throw new IOException("not a picture");
+        int turn;
+        try (InputStream in = getContentResolver().openInputStream(from)) { turn = new ExifInterface(in).getAttributeInt(ExifInterface.TAG_ORIENTATION, 1); }
+        Matrix m = new Matrix();
+        float k = Math.min(1f, (float) SIDE / Math.min(b.getWidth(), b.getHeight()));
+        m.setScale(turn == 2 || turn == 5 || turn == 7 || turn == 4 ? -k : k, k);
+        m.postRotate(turn == 3 || turn == 4 ? 180 : turn == 6 || turn == 7 ? 90 : turn == 5 || turn == 8 ? 270 : 0);
+        return Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
+    }
+
+    private void gotPicture(String text) {
+        picture = ready ? null : text; // Android may have closed the game while the camera was open. Then the page isn't back yet
+        if (ready) tell("gotPicture", JSONObject.quote(text));
     }
 
     @SuppressWarnings("deprecation")

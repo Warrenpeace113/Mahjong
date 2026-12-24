@@ -13,7 +13,7 @@ const INIT = o => {
   window.__big = 0; window.__did = {}; const did = (k, v) => { (window.__did[k] = window.__did[k] || []).push(v); };
   window.Phone = {
     read: k => localStorage.getItem(k) || '', write: (k, v) => localStorage.setItem(k, v), join: id => { window.__bus('join', id); }, say: t => { window.__big = Math.max(window.__big, t.length); window.__bus('say', t); },
-    copy: t => { window.__clip = t; }, paste: () => window.__clip || '', share: t => did('share', t), look: (a, b) => did('look', [a, b]), guard: (a, b) => did('guard', [a, b]), awake: on => did('awake', on), version: () => '1.0 (test)', online: () => localStorage.online !== '0',
+    copy: t => { window.__clip = t; }, paste: () => window.__clip || '', share: t => did('share', t), picture: snap => did('picture', snap), send: () => did('send', 1), look: (a, b) => did('look', [a, b]), guard: (a, b) => did('guard', [a, b]), awake: on => did('awake', on), version: () => '1.0 (test)', online: () => localStorage.online !== '0',
   };
 };
 class Phones {

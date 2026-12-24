@@ -65,7 +65,7 @@ const Table = (() => {
   function view(s, me) {
     const at = p => (p - me + 4) % 4, turn = a => four.map(i => a[(me + i) % 4]), over = s.phase === 'over', m = s.pass, r = s.result, mine = s.ans[me];
     return {
-      v: 1, rnd: 1, aim: -1, know: null, no: s.no, card: s.card, level: s.level, phase: s.phase, step: s.step || '', who: turn(s.who), in: s.in.map(at).sort(), east: at(s.east), turn: at(s.turn), scores: turn(s.scores),
+      v: 1, rnd: 1, aim: -1, know: null, cast: s.cast, no: s.no, card: s.card, level: s.level, phase: s.phase, step: s.step || '', who: turn(s.who), in: s.in.map(at).sort(), east: at(s.east), turn: at(s.turn), scores: turn(s.scores),
       hands: turn(s.hands).map((h, i) => !i || over ? h.slice() : h.map((_, j) => BLANK + i * 20 + j)), wall: { length: s.wall.length },
       melds: turn(s.melds).map(ms => ms.map(x => ({ k: x.k, n: x.n, from: at(x.from), tiles: x.tiles.slice() }))),
       discards: s.discards.map(d => ({ id: d.id, by: at(d.by) })), cur: s.cur ? { id: s.cur.id, by: at(s.cur.by) } : null, drawn: s.phase === 'play' && s.turn === me ? s.drawn : null,

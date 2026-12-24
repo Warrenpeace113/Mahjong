@@ -5,8 +5,8 @@
   const BOTS = ['', 'Pearl', 'Gus', 'Bea'], KEY = 'american-mahjong-1', FULL = [0, 1, 2, 3];
   /* Milliseconds: to draw a tile, to leave a thrown tile open for a call, to move on. k stretches every other pause. */
   const PACE = { slow: { draw: 900, open: 3300, on: 200, k: 2.8 }, normal: { draw: 520, open: 1650, on: 150, k: 1.7 }, fast: { draw: 320, open: 950, on: 80, k: 1 } };
-  const prefs = { card: 'house', level: 'normal', speed: 'normal', coach: true, hints: true, stop: false, askAll: false, big: false, sound: true, buzz: true, table: 'cranberry', tiles: 'classic', party: 'phone', duel: false, fill: 'bots', folk: [], name: '', met: false };
-  const stats = { hands: 0, wins: 0, streak: 0, longest: 0, best: 0, bestName: '', won: {} };
+  const prefs = { card: 'house', level: 'normal', speed: 'normal', coach: true, hints: true, stop: false, askAll: false, big: false, sound: true, buzz: true, table: 'cranberry', tiles: 'classic', calm: false, seats: 4, rival: 2, where: 'local', party: 'phone', mseats: 4, mates: [], name: '', face: 'bird.0', met: false }; // seats, rival: alone. where, party, mseats, mates: with people
+  const stats = { hands: 0, wins: 0, streak: 0, longest: 0, best: 0, bestName: '', won: {}, got: {} }; // got: trophies, and when
   /* Who is playing. G is the whole game (engine.js) on the device that runs it, or null when another phone does.
      g is what this screen may show of it (table.js): seat 0 at the bottom, blanks for the tiles it can't see. It is
      made new after every change, so nothing is kept in it. me = the seat at the bottom, as G counts them.
@@ -27,15 +27,24 @@
 
   /* ---------- Who sits where ---------- */
   const seatOf = p => (me + p) % 4, isYou = p => p === 0 && kind !== 'phone';
-  const N = p => isYou(p) ? 'You' : g.who[p] ? folk[seatOf(p)] || `Player ${seatOf(p) + 1}` : BOTS[seatOf(p)] || 'Dot', H = p => esc(N(p));
-  const whose = p => isYou(p) ? 'your' : N(p) + '’s', poss = p => isYou(p) ? 'your' : g.who[p] ? 'their' : seatOf(p) === 2 ? 'his' : 'her', has = p => N(p) + (isYou(p) ? ' have' : ' has');
+  const charOf = p => (g.cast || FULL)[seatOf(p)]; // which of Pearl, Gus and Bea sits there
+  const N = p => isYou(p) ? 'You' : g.who[p] ? folk[seatOf(p)] || `Player ${seatOf(p) + 1}` : BOTS[charOf(p)] || 'Dot', H = p => esc(N(p));
+  const whose = p => isYou(p) ? 'your' : N(p) + '’s', poss = p => isYou(p) ? 'your' : g.who[p] ? 'their' : charOf(p) === 2 ? 'his' : 'her', has = p => N(p) + (isYou(p) ? ' have' : ' has');
   const badge = (n, i) => `<svg viewBox="0 0 40 40" class="face" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="${['#f3b34c', '#b9a3e3', '#7fd8cf', '#f28d7c'][i]}"/><text x="20" y="28.500" font-size="24" fill="#2b1722" text-anchor="middle">${esc((/^Player (\d)$/.exec(n) || [])[1] || ([...n][0] || '?').toUpperCase())}</text></svg>`;
-  const botFace = i => i ? Art.face(i) : badge('Dot', 0), faceOf = p => g.who[p] ? badge(N(p), seatOf(p)) : botFace(seatOf(p));
+  const botFace = i => i ? Art.face(i) : badge('Dot', 0), faceOf = p => p === 0 && kind !== 'phone' || kind === 'phone' && seatOf(p) === 0 ? myFace() : g.who[p] ? faceIn(folkFace(seatOf(p)), N(p), seatOf(p)) : botFace(charOf(p));
+  /* Pictures of the people. Yours is one of the drawn ones ("cat.2", see faces.js) or a photo, which is kept in two sizes:
+     big for you, small for the phones you play with. */
+  const FACE = 'american-mahjong-face', pics = new Map(); let photo = {}; // pics: other phones' pictures, by phone
+  try { photo = JSON.parse(Store.get(FACE)) || {}; } catch { /* no photo yet */ }
+  const myFace = () => prefs.face === 'photo' && photo.big && Faces.photo(photo.big) || Faces.draw(prefs.face) || Faces.draw('bird.0'), faceHue = () => { const k = Faces.parse(prefs.face); return Faces.COLORS[k ? k[1] : 0]; };
+  const faceOut = () => prefs.face === 'photo' ? photo.small || 'bird.0' : prefs.face, faceKeep = f => Faces.isPhoto(f) || Faces.good(f) ? f : '';
+  const faceIn = (f, n, i) => (Faces.isPhoto(f) ? Faces.photo(f) : Faces.draw(f)) || badge(n, i);
+  const folkFace = seat => { const x = T && T.seats[seat]; return !x ? '' : hosting() ? x.f : pics.get(x[1]) || x[2]; };
   const listed = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0] || '';
   const others = () => [3, 2, 1].filter(p => g.in.includes(p)); // left to right, as they sit around you
 
-  /* ---------- Saving (this phone or browser only, see store.js) ---------- */
-  const state = () => ({ g: G, kind, me, folk, order, sortBy, aim, desks, news, closed, table: tableState(), parked, prefs, stats, found });
+  /* ---------- Saving (on this device only, see store.js) ---------- */
+  const state = () => ({ g: G, kind, me, folk, order, sortBy, aim, desks, news, closed, table: tableState(), parked, prefs, stats, found, on: started, when: Date.now() });
   function save() { Store.set(KEY, JSON.stringify(state())); }
   function saved() { try { return JSON.parse(Store.get(KEY)) || {}; } catch { return {}; } }
 
@@ -76,15 +85,15 @@
       lose: () => [440, 392, 330].forEach((f, i) => tone(f, i * .16, .3, .1)),
     };
   })();
-  const buzz = ms => { if (prefs.buzz) try { navigator.vibrate && navigator.vibrate(ms); } catch { /* not allowed here */ } };
+  const buzz = ms => { if (prefs.buzz && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) try { navigator.vibrate && navigator.vibrate(ms); } catch { /* not allowed here */ } };
 
   /* ---------- Small pictures and words ---------- */
   const pic = (k, o = {}) => `<span class="tt${o.no ? ' no' : ''}"${o.w ? ` style="--w:${o.w}px"` : ''}><svg viewBox="0 0 60 80"><use href="${Art.ref(k, o.mini, o.id || 0)}"/></svg></span>`;
   /* A line as the card prints it. Dotted letters are the free ones: any wind, any dragon. */
   const pattern = h => `<span class="pat">${h.p ? M.parse(h.p).map(t => `<i class="${t.suit < 0 ? '' : 'abc'[t.suit]}"><span${/w/.test(t.syms) || t.suit < 0 && /D/.test(t.syms) ? ' class="any"' : ''}>${t.syms.replace(/w/g, 'N')}</span></i>`).join('') : ''}</span>`;
   let toastT = 0;
-  function toast(s) { const t = $('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1700 + s.length * 42); }
-  const untoast = () => $('toast').classList.remove('on');
+  function toast(s) { if (!$('home').hidden) return toastHome(s); const t = $('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1700 + s.length * 42); }
+  const untoast = () => { $('toast').classList.remove('on'); $('toast2').classList.remove('on'); };
 
   /* ---------- What is going on ---------- */
   function mode() {
@@ -231,14 +240,14 @@
   const box = (el, x, y, w, h) => Object.assign(el.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
   const ARROWS = { 1: 'M8 30h42M33 12l18 18-18 18', 2: 'M30 52V10M12 27L30 9l18 18', 3: 'M52 30H10M27 12L9 30l18 18' };
   const arrow = d => `<svg viewBox="0 0 60 60"><path d="${ARROWS[d]}"/></svg>`;
-  let sizes = '';
+  let sizes = '', dealt = -1e4;
   function render(o = {}) {
     if (!g) return;
     geo = measure();
     const now = [geo.W, geo.H, geo.bw].join();
-    stage.classList.toggle('still', sizes !== now && !o.stagger); // resizing should not animate
+    stage.classList.toggle('still', sizes !== now && !o.stagger && performance.now() - dealt > 1000); // resizing should not animate, but it doesn't stop the tiles that are just being dealt
     if (sizes !== now) { sizes = now; stage.style.setProperty('--tw', geo.bw + 'px'); stage.style.setProperty('--th', Math.round(geo.bw * 4 / 3) + 'px'); }
-    const { W, side, mat, topH, rackY, railH, msgY, flat } = geo, m = mode(), before = early(), rest = others();
+    const { W, side, mat, topH, rackY, railH, msgY, flat } = geo, m = mode(), before = early(), rest = others(), mine = $('s0');
     const who = g.phase === 'over' ? [] : before ? kind === 'solo' ? [] : FULL.filter(p => g.who[p] && !g.pass.done[p]) : [g.phase === 'claim' ? g.cur.by : g.turn];
     stage.classList.toggle('flat', flat);
     box($('mat'), mat.x, mat.y, mat.w, mat.h);
@@ -252,6 +261,7 @@
       const cls = `seat${flat || p === 2 ? '' : ' col'}${isAway(p) ? ' away' : ''}`; if (s.className !== cls) s.className = cls;
       if (s.was !== h) s.innerHTML = s.was = h; if (p === 2 && !flat) topX = Math.max(86, 22 + s.offsetWidth);
     });
+    const h0 = `<span>${faceOf(0)}${g.east === 0 ? '<em>E</em>' : ''}</span><b>${kind === 'phone' ? H(0) : esc(prefs.name || 'You')}</b>`; if (mine.was !== h0) mine.innerHTML = mine.was = h0; mine.style.top = msgY - 1 + 'px';
     for (let p = 0; p < 4; p++) $('r' + p).classList.toggle('on', who.includes(p));
     if (o.fresh) { for (const el of els.values()) el.remove(); els.clear(); }
     paint(o.from, o.stagger);
@@ -263,7 +273,7 @@
     sign.hidden = !before; sign.style.display = before ? '' : 'none';
     if (before) { box(sign, mat.x, mat.y, mat.w, mat.h); const h = signText(m); if (sign.was !== h) sign.innerHTML = sign.was = h; }
     $('toast').style.bottom = geo.H - msgY + 'px';
-    const t = $('msg'), line = prompt(m); t.style.top = msgY + 'px'; if (t.firstChild.textContent !== line) t.firstChild.textContent = line;
+    const t = $('msg'), line = prompt(m); t.style.top = msgY + 'px'; if (t.firstChild.textContent !== line) t.firstChild.textContent = line; t.classList.toggle('long', line.length > (W < 380 ? 34 : 46));
     drawCall(m, before || m === 'over' || m === 'shut');
     $('app').classList.toggle('claim', m === 'calling'); $('app').classList.toggle('shut', shut); $('app').classList.toggle('plain', !prefs.hints);
     drawActs(m);
@@ -375,7 +385,7 @@
      Only on the device that runs the table. tick(ms) leaves things as they are for that long, then run() lets
      the next thing happen. poke() has run() look again as soon as that time is up. */
   const slowly = ms => ms * pace().k, openFor = () => pace().open * (kind === 'phone' ? 1.6 : 1); // one phone: time to see who wants the tile
-  const busy = () => !started || kind !== 'host' && (document.hidden || !!document.querySelector('dialog[open]')); // a shared table goes on
+  const busy = () => !started || kind !== 'host' && (document.hidden || over || !!document.querySelector('dialog[open]')); // a shared table goes on
   function tick(ms) { calm = performance.now() + ms; poke(); }
   function poke() { clearTimeout(timer); timer = setTimeout(run, Math.max(0, calm - performance.now())); }
   function run() {
@@ -448,12 +458,29 @@
   function quip(e) { if (e.bot > 0 && !g.who[e.bot]) setTimeout(() => { if (g && g.phase === 'claim' && !calling) say(e.bot, QUIPS[seatOf(e.bot)][e.say ? 1 : 0]); }, 1150); }
   const wonKey = h => h.mine ? '@' + h.p + ' ' + h.rel : h.name; // your own hands are remembered by their tiles
   function count() { // your record, once for each hand. One phone keeps none: it can't tell whose it would be.
-    const r = g.result, key = handKey(); if (kind === 'phone' || stats.last === key) return; stats.last = key; stats.hands++;
+    const r = g.result, key = handKey(); earned = []; if (kind === 'phone' || stats.last === key) return; stats.last = key; stats.hands++;
     if (r.type === 'mahj' && r.p === 0) {
       const h = lineOf(r.h), c = wonKey(h); stats.wins++; stats.streak++; stats.longest = Math.max(stats.longest, stats.streak); if (!stats.won[c]) stats.fresh = key; stats.won[c] = (stats.won[c] || 0) + 1;
       if (r.pay[0] > stats.best) { stats.best = r.pay[0]; stats.bestName = h.name; }
+      stats.got = stats.got || {}; for (const [id, , , , does] of TROPHIES) if (!stats.got[id] && does(r, h)) { stats.got[id] = Date.now(); earned.push(id); }
     } else stats.streak = 0;
   }
+  let earned = [];                   // trophies that came with the last hand
+  /* Id, the tile that stands for it, its name, what it takes, and whether this win does it */
+  const real = p => g.who[p], TROPHIES = [
+    ['first', 0, 'First mahjong', 'Win a hand.', () => true],
+    ['self', 26, 'Do it yourself', 'Draw your own last tile.', r => r.from < 0],
+    ['clean', JOKER, 'No jokers', 'Win a hand with sets in it and no jokers.', r => r.clean],
+    ['quiet', 33, 'Poker face', 'Win a concealed hand, one marked C.', (r, h) => !h.up],
+    ['three', 20, 'Hat trick', 'Win three hands in a row.', () => stats.streak >= 3],
+    ['big', FLOWER + 'a', 'High roller', 'Win a hand worth 50 or more.', (r, h) => h.v >= 50],
+    ['duel', 1, 'One on one', 'Win with just two at the table.', () => g.in.length === 2],
+    ['folks', 28, 'Good company', 'Win at a table with other people.', () => [1, 2, 3].some(real)],
+    ['hard', 32, 'Dragon slayer', 'Win against hard computer players, four at the table.', () => g.level === 'hard' && g.in.length === 4 && ![1, 2, 3].some(real)],
+    ['five', 4, 'On a roll', 'Win five hands in a row.', () => stats.streak >= 5],
+    ['ten', 17, 'Collector', 'Make ten different hands.', () => Object.keys(stats.won).length >= 10],
+    ['all', 31, 'The whole card', 'Make every hand on one card.', () => deck.lines.every(h => stats.won[wonKey(h)])],
+  ];
 
   /* ---------- What you can do ---------- */
   function send(a) { // tell the table what the person at this screen does
@@ -525,25 +552,25 @@
   function deal() { // the tiles are dealt: show them
     closeAll(); sel.clear(); got = new Set(); order = []; aim = -1; desks = {}; news = {}; msg = ''; calling = null; holds = waved = tried = slow = false; if (sortBy === 'free') sortBy = 'suit';
     if (G) { G.level = prefs.level; if (kind === 'phone') { const first = Table.needs(G)[0]; shut = true; if (first !== undefined) me = first; } g = null; look(); }
-    tidy(); Snd.shuffle(); share(); save();
+    tidy(); Snd.shuffle(); share(); save(); dealt = performance.now();
     geo = measure(); render({ fresh: true, stagger: true, from: { x: geo.mat.x + geo.mat.w / 2 - 14, y: geo.mat.y + geo.mat.h / 2 - 18 } }); if (G) tick(700);
   }
   /* A new match. who: 1 for each seat where a person sits. seats: the ones in play. */
-  function sitDown(as, who, seats, names) {
-    park(as); kind = as; me = 0; folk = names; shut = false; closed = '';
-    const own = pickDeck(); begin(); G = M.create({ level: prefs.level, who, in: seats }); G.own = own; G.id = as === 'host' ? T.id : token(6); deal();
+  function sitDown(as, who, seats, names, cast) {
+    if (as === 'solo' || as === 'phone') parked = null; else park(as); kind = as; me = 0; folk = names; shut = false; closed = '';
+    const own = pickDeck(); begin(); G = M.create({ level: prefs.level, who, in: seats, cast }); G.own = own; G.id = as === 'host' ? T.id : token(6); deal();
   }
-  /* Your own match waits while you play with others */
-  function park(as) { if (as !== 'solo' && started && G && kind === 'solo' && G.phase !== 'over') parked = { G, order, sortBy, aim, closed }; }
-  function unpark() { // back to it, or to the start screen
-    clearTimeout(timer); clearTimeout(winT); clearTimeout(endT); endT = 0; calling = null; holds = waved = tried = slow = shut = started = false; hushBub(); G = g = null; me = 0; kind = 'solo'; folk = []; desks = {}; news = {}; sel.clear(); got = new Set(); msg = ''; closeAll();
-    if (!parked) { useOwn(null); save(); return home(); }
-    ({ G, order, sortBy, aim, closed } = parked); parked = null; resume();
+  /* The match on the table waits while you're in the main menu or play with others */
+  function park(as) { if (as !== kind && started && G && (kind === 'solo' || kind === 'phone') && G.phase !== 'over') parked = { G, kind, me, folk, order, sortBy, aim, desks, news, closed }; }
+  function clear() { clearTimeout(timer); clearTimeout(winT); clearTimeout(endT); endT = 0; calling = null; holds = waved = tried = slow = shut = started = false; hushBub(); G = g = null; me = 0; kind = 'solo'; folk = []; desks = {}; news = {}; sel.clear(); got = new Set(); msg = ''; closeAll(); }
+  function unpark() { // back to it
+    if (!parked) return; clear(); ({ G, kind = 'solo', me = 0, folk = [], order, sortBy, aim, desks = {}, news = {}, closed } = parked); parked = null; resume();
   }
+  function toMenu() { park(''); if (!parked && G && G.phase === 'over' && (kind === 'solo' || kind === 'phone')) parked = { G, kind, me, folk, order, sortBy, aim, desks, news, closed }; clear(); useOwn(null); save(); home(); } // the match can be picked up again
   /* Show a match that was going on before */
   function resume() {
     useOwn(G.own); begin(); g = null;
-    if (G.card !== M.CARD_ID) { const old = G; G = M.create({ level: prefs.level, who: old.who, in: old.in }); G.scores = old.scores; G.id = old.id; G.no = old.no; G.own = pickDeck(); return deal(); } // the card has changed since
+    if (G.card !== M.CARD_ID) { const old = G; G = M.create({ level: prefs.level, who: old.who, in: old.in, cast: old.cast }); G.scores = old.scores; G.id = old.id; G.no = old.no; G.own = pickDeck(); return deal(); } // the card has changed since
     shut = kind === 'phone' && G.phase !== 'over'; for (const p of kind === 'phone' ? FULL : [me]) if (G.phase === 'claim') delete G.ans[p]; // a call that was never finished
     look(); tidy(); msg = g.phase === 'claim' ? `${N(g.cur.by)} threw ${nameOf(g.cur.id)}.` : ''; const ms = g.phase === 'claim' && g.cur.by ? opened() : g.phase === 'claim' && kind === 'phone' ? openFor() : 300; tick(ms); render({ fresh: true }); save();
   }
@@ -618,10 +645,10 @@
 
   /* ---------- The card ---------- */
   let view = 'play', one = '', tab = -1, openLine = -1;
-  // view: 'play' the card in play, 'house', 'national', 'custom' the list of custom cards, 'one' a custom card (its id is in one). tab -1 = best for you first
+  // view: 'play' the card in play, 'house', 'national', 'one' a custom card (its id is in one). tab -1 = best for you first
   const live = () => view === 'play' && g && started && !shut && g.phase !== 'over';
   const editing = () => view === 'national' ? Library.NATIONAL : view === 'one' ? one : '';   // the card being changed, if any
-  const shown = () => editing() ? deckOf(editing()) : view === 'house' ? HOUSE : view === 'custom' ? { name: 'Custom cards', sections: [], lines: [] } : deck;
+  const shown = () => editing() ? deckOf(editing()) : view === 'house' ? HOUSE : deck;
   const plain = gs => gs && gs.map(x => ({ ...x, have: Array(x.n).fill(x.k), miss: 0 }));
   function sample(h, i) { // one real version of a line, with what you hold filled in
     if (!live()) return plain(M.expand(h)[0]);
@@ -648,8 +675,6 @@
     if (!can && tab < 0) tab = 0;
     if (tab >= d.sections.length) tab = 0;
     $('hCard').textContent = d.name;
-    $('which').innerHTML = view === 'play' || view === 'one' ? '' : seg('which', view, kinds());
-    $('up').innerHTML = view === 'one' ? '<button class="goback"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>All custom cards</button>' : '';
     drawOwn();
     $('legend').hidden = !d.lines.length;
     $('tabs').style.display = d.lines.length ? '' : 'none';
@@ -662,7 +687,6 @@
   }
   function redraw(focus) { const y = $('lines').parentElement.scrollTop; drawCard(); $('lines').parentElement.scrollTop = y; const e = focus !== undefined && $('lines').querySelector(`[data-line="${focus}"] > button`); if (e) e.focus({ preventScroll: true }); }
   $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { tab = +b.dataset.tab; drawCard(true); } };
-  $('which').addEventListener('change', e => { show(e.target.value); });
   function show(v, id) { view = v; if (id) one = id; tab = 0; openLine = -1; if (v !== 'house' && v !== 'play') { Library.connect(); findAsk(); } drawCard(true); }
   $('lines').onclick = e => {
     const b = e.target.closest('button'), row = e.target.closest('.line > button'); if (!b) return;
@@ -688,46 +712,30 @@
   };
   const kinds = () => KINDS.map(([v, t]) => [v, `${t}<small data-under="${v}">${esc(under(v))}</small>`]);
   const isLine = (a, b) => a.p === b.p && a.rel === b.rel && a.x === b.x && a.v === b.v && a.up === b.up && a.sec === b.sec;
-  function homeState() {
-    for (const e of document.querySelectorAll('[data-under]')) e.textContent = under(e.dataset.under);
-    $('bStart').textContent = playable() ? 'Deal me in' : prefs.card === 'national' ? 'Add your card' : customId() ? 'Add more hands' : 'Make a card';
-    $('homeSee').textContent = prefs.card === 'house' ? 'See the card' : prefs.card === 'national' ? 'Edit the card' : 'Custom cards';
-    $('bPeople').textContent = !T ? 'Play with people' : hosting() ? 'Your table is open' : 'Back to the table'; knock();
-    $('crew').className = prefs.duel ? 'one' : ''; $('crew').innerHTML = (prefs.duel ? [[2, 'one on one']] : [[1, 'plays it safe'], [2, 'loves a big hand'], [3, 'calls early']]).map(([p, t]) => `<p>${Art.face(p)}<b>${BOTS[p]}</b>${t}</p>`).join('');
-  }
   /* Where "Edit" or the start button should land for the current choice */
-  const spot = () => prefs.card === 'custom' && customId() && !playable() ? ['one', customId()] : [prefs.card];
-  function play(id) { prefs.card = id === Library.NATIONAL ? 'national' : 'custom'; if (prefs.card === 'custom') prefs.custom = id; save(); apply(); drawOwn(); }
+  function fixCard() { if (prefs.card === 'national') return open('dCard', 'national'); if (customId()) return open('dCard', 'one', customId()); nameCard('new'); }
+  function playFrom(id) { prefs.card = !id ? 'house' : id === Library.NATIONAL ? 'national' : 'custom'; if (prefs.card === 'custom') prefs.custom = id; save(); apply(); drawOwn(); if (at === 'cards') drawCards(); if (hosting()) publish(); }
   const day = at => new Date(at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
   function drawOwn() {
     const id = editing(), box = $('own'), n = id ? Library.lines(id).length : 0, playing = id && chosen() === id;
-    const saved = `<small>${Library.online() ? 'Saved privately to your Claude account.' : 'Saved on this device.'} Changes start with the next hand.</small>`;
-    const full = n >= MIN, cam = canAsk() ? `<button class="btn cam${full ? ' soft' : ''}" data-own="photo">${CAM}${SNAP ? 'Take a picture' : 'Use a picture'}</button>` : '', copied = App ? '<button class="btn soft far" data-own="photo">From a picture</button>' : '', add = `${cam}<button class="btn${cam || full ? ' soft' : ''}" data-own="add">Add a hand</button><button class="btn soft" data-own="paste">Paste hands</button>${copied}`;
+    const saved = `<small>/*[claude]*/${Library.online() ? 'Saved privately to your Claude account.' : 'Saved on this device.'}/*[/claude]*//*[app]*/Saved on this phone./*[/app]*/ Changes start with the next hand.</small>`;
+    const full = n >= MIN, cam = canAsk() ? `<button class="btn cam${full ? ' soft' : ''}" data-own="photo">${CAM}${SNAP ? 'Take a picture' : 'Use a picture'}</button>` : '', add = `${cam}<button class="btn${cam || full ? ' soft' : ''}" data-own="add">Add a hand</button><button class="btn soft" data-own="paste">Paste hands</button>`;
     const wait = reading ? `<button class="waits" data-own="photo">${CAM}<span><b>Reading your picture</b>${found.length ? many(found.length) + ' so far' : 'This can take a minute or two.'}</span></button>` : found.length ? `<button class="waits" data-own="photo">${CAM}<span><b>${many(found.length)} from your picture</b>Tap to check and add ${found.length === 1 ? 'it' : 'them'}.</span></button>` : '';
-    if (view === 'house') { box.innerHTML = '<div class="row"><button class="btn soft" data-own="twin">Copy to a custom card</button></div>'; return; }
-    if (view === 'custom') {
-      const list = Library.custom();
-      box.innerHTML = `${wait}<p>${list.length ? 'Tap a card to see or change its hands.' : 'Make a card of your own: your group’s favorite hands, an old card, or your twist on the House card. You can keep as many as you like.'}</p>${list.map(c => { const k = Library.lines(c.id).length, on = chosen() === c.id; return `<div class="cardrow${on ? ' on' : ''}"><button data-one="${esc(c.id)}"><b>${esc(c.name)}</b><span>${many(k)}, changed ${day(c.at)}</span></button>${on ? '<i>In use</i>' : `<button class="btn soft" data-play="${esc(c.id)}"${k < MIN ? ` disabled aria-label="Needs ${MIN} hands to play"` : ''}>Play</button>`}</div>`; }).join('')}<div class="row"><button class="btn" data-own="new">Add a card</button>${canAsk() ? `<button class="btn soft cam" data-own="photo">${CAM}From a picture</button>` : copied}</div>${list.length ? saved : ''}`;
-      return;
-    }
+    if (view === 'house') { box.innerHTML = `${prefs.card === 'house' || started ? '' : '<div class="row"><button class="btn" data-own="use">Play from this card</button></div>'}<div class="row"><button class="btn soft" data-own="twin">Copy to a custom card</button></div>`; return; }
     if (!id) { box.innerHTML = ''; return; }
     const status = n < MIN ? `Add ${MIN - n} more to play from it.` : playing ? 'The game deals from this card.' : '';
     box.innerHTML = wait + (!n && view === 'national' ? `<p>The National Mah Jongg League sells a new card every year, so its hands don’t come with the game. ${cam ? `${SNAP ? 'Take' : 'Use'} a picture of the card you own and the game reads the hands off it.` : 'Add them from the card you own, and the whole game plays by it.'} Only you can see them.</p><p>You need at least ${MIN} hands to start.</p><div class="row">${add}</div>`
       : `<p><b>${n ? many(n) + '.' : 'No hands yet.'}</b> ${status}</p><div class="row${full ? ' four' : ''}">${add}${n ? '<button class="btn soft" data-own="copy">Copy text</button>' : ''}</div>${full && !playing ? '<div class="row"><button class="btn" data-own="use">Play from this card</button></div>' : ''}<div class="row small">${view === 'one' ? '<button data-own="name">Rename</button>' : ''}${n ? `<button data-own="twin">${view === 'one' ? 'Duplicate' : 'Copy to a custom card'}</button>` : ''}${view === 'one' ? '<button data-own="kill">Delete card</button>' : ''}</div>${saved}`);
   }
-  $('up').onclick = e => { if (e.target.closest('button')) show('custom'); };
   $('own').onclick = async e => {
     const b = e.target.closest('button'); if (!b) return; const id = editing(), what = b.dataset.own;
-    if (b.dataset.one) return show('one', b.dataset.one);
-    if (b.dataset.play) return play(b.dataset.play);
-    if (what === 'new') return nameCard('new');
     if (what === 'name') return nameCard('name');
     if (what === 'twin') return nameCard('twin');
-    if (what === 'kill') { if (twice(b, 'Tap again to delete')) { view = 'custom'; Library.remove(id); if (prefs.custom === id) { prefs.custom = ''; save(); } apply(); show('custom'); } return; }
-    if (what === 'photo') { note = ''; more = false; openItem = -1; return open('dPhoto'); }
-    if (what === 'add') return editLine(-1);
+    if (what === 'kill') { if (twice(b, 'Tap again to delete')) { view = 'house'; Library.remove(id); if (prefs.custom === id) { prefs.custom = ''; save(); } apply(); $('dCard').close(); } return; }
+/*[claude]*/    if (what === 'photo') { note = ''; more = false; openItem = -1; return open('dPhoto'); }
+/*[/claude]*/    if (what === 'add') return editLine(-1);
     if (what === 'paste') return paste();
-    if (what === 'use') return play(id);
+    if (what === 'use') return playFrom(id);
     if (what === 'copy') { const text = Cards.write(Library.lines(id)); try { await (App ? App.copy(text) : navigator.clipboard.writeText(text)); b.textContent = 'Copied'; } catch { $('pText').value = text; $('pWhy').textContent = 'Copying is blocked here. Select the text above and copy it yourself.'; open('dPaste'); $('pText').select(); } }
   };
   /* Naming a new, copied or existing card */
@@ -743,11 +751,11 @@
     $('dName').close();
     if (naming.kind === 'name') { Library.save(naming.id, { name }); return drawCard(); }
     const id = Library.add(name, naming.kind === 'new' ? [] : naming.src.lines); if (!Library.get(prefs.custom)) { prefs.custom = id; save(); }
-    show('one', id); if (naming.kind === 'photo') added(naming.src.lines.length);
+    if ($('dCard').open) show('one', id); else open('dCard', 'one', id);/*[claude]*/ if (naming.kind === 'photo') added(naming.src.lines.length);/*[/claude]*/
   }
   $('nOk').onclick = nameDone; $('nName').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); nameDone(); } };
   /* Something changed, here or on another device */
-  Library.listen(() => { homeState(); if (!$('dCard').open || view === 'play' || view === 'house') return; if (view === 'one' && !Library.get(one)) return show('custom'); redraw(); });
+  Library.listen(() => { homeState(); if (at === 'cards') drawCards(); if (!$('dCard').open || view === 'play' || view === 'house') return; if (view === 'one' && !Library.get(one)) return $('dCard').close(); redraw(); });
 
   /* Adding or changing one hand */
   let ed = null;
@@ -816,16 +824,16 @@
   }
   $('pAdd').onclick = () => addPasted(false); $('pSwap').onclick = e => { if (twice(e.currentTarget, 'Tap again to replace')) addPasted(true); };
 
+  const CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 8h4l1.800-3h5.400l1.800 3h4v11.500h-17z"/><circle cx="12" cy="13.200" r="3.500"/></svg>';
+/*[claude]*/
   /* ---------- Hands from a picture (see photo.js) ----------
      Take or choose pictures, Claude reads them, you check the hands, then they go on the card.
      found holds hands in the order the card prints them: { line }, or { text, why, part, sec } for one that needs a fix. */
   const SNAP = matchMedia('(pointer:coarse)').matches, SHOTS = 4;
-  const CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 8h4l1.800-3h5.400l1.800 3h4v11.500h-17z"/><circle cx="12" cy="13.200" r="3.500"/></svg>';
   let shots = [];                    // pictures not read yet: { file, turn, small }
   let reading = null;                // { n, of, ctl, stop } while Claude is at it
   let note = '', more = false, openItem = -1; // what just happened; adding pictures to hands already waiting; the hand that is folded out
   let ask, most = 4, off = '';       // the way to ask Claude: undefined until looked for, null when there is none. most = pictures in one question. off = why it can't be done
-  const CLAUDE = 'https://claude.ai/artifact/EbqiU3Zg8DESWEtMfgdjCX'; // the game inside Claude
   const canAsk = () => ask !== null && !off && !!(window.claude && window.claude.use);
   async function findAsk() {
     if (ask !== undefined || !canAsk()) return ask;
@@ -838,10 +846,6 @@
 
   function drawPhoto(keep) {
     if (!$('dPhoto').open) return;
-    if (App) {
-      $('photo').innerHTML = `<p>Claude can read the hands off a picture. That part is in the Claude version of this game:</p><ol><li>Open it there and take a picture of your card.</li><li>Check the hands and add them to the card. Then tap <b>Copy text</b>.</li><li>Come back here${editing() ? '' : ', add a card'} and tap <b>Paste hands</b>.</li></ol>`;
-      $('photoFoot').innerHTML = `${editing() ? '<button class="btn soft" data-ph="paste">Paste hands</button>' : ''}<a class="btn go" href="${CLAUDE}">Open the Claude version</a>`; return;
-    }
     const box = $('photo'), foot = $('photoFoot'), y = keep ? box.scrollTop : 0, id = editing(), have = id ? Library.lines(id) : [], good = found.filter(x => x.line).length, bad = found.length - good, said = note ? `<p class="said" role="status">${esc(note)}</p>` : '';
     let title = 'Picture of a card';
     if (reading) {
@@ -909,7 +913,7 @@
     if (err && NEVER[err.code]) off = NEVER[err.code];
     note = off ? off : err ? err.code === 'cancelled' ? got ? `Stopped after ${many(got)}.` : '' : err.reason === 'usage_limit' ? 'You’ve reached your Claude usage limit for now. Try again later.' : OOPS[err.code] || (typeof err.code !== 'string' ? 'That picture couldn’t be opened again. Take it once more, or choose a smaller one.' : got ? `The connection dropped after ${many(got)}.` : 'The connection dropped. Try again.')
       : short ? 'That was a lot at once, so the last hands may be missing. Take a picture of that part too.' : none ? `${none === 1 ? 'Claude found no hands in ' + (got || run.n > 1 ? 'one of the pictures' : 'that picture') : `Claude found no hands in ${none} of the pictures`}. Check that it’s the right way up, or take a closer one.` : '';
-    save(); drawPhoto(); if ($('dCard').open) drawOwn(); else if (got) toast(`${many(got)} read from your picture. Open the card to check them.`);
+    save(); drawPhoto(); const there = at === 'cards' && !$('home').hidden; if (there) drawCards(); if ($('dCard').open) drawOwn(); else if (got && !there) toast(`${many(got)} read from your picture. Open the card to check them.`);
     if (got) { Snd.nudge(); buzz(25); }
   }
   /* The checked hands go on the card that is open, or on a new one */
@@ -945,55 +949,43 @@
     if (what === 'paste') { $('dPhoto').close(); return paste(); }
     const row = b.closest('[data-item]'); if (row) { const i = +row.dataset.item; openItem = openItem === i ? -1 : i; drawPhoto(true); $('photo').querySelector(`[data-item="${i}"] > button`).focus({ preventScroll: true }); }
   });
-  $('dPhoto').addEventListener('close', () => { if ($('dCard').open) drawOwn(); }); // reading carries on behind the card
+  $('dPhoto').addEventListener('close', () => { if ($('dCard').open) drawOwn(); if (at === 'cards') drawCards(); }); // reading carries on behind the card
   for (const f of ['fSnap', 'fPick']) $(f).onchange = async e => { const files = [...e.target.files]; if (files.length) await addShots(files); e.target.value = ''; };
+/*[/claude]*//*[app]*/  const reading = null, canAsk = () => false, findAsk = () => {};/*[/app]*/
 
-  /* ---------- Menu, scores, results ---------- */
+  /* ---------- The sheet in a match, tiles still out, results ---------- */
   const seg = (name, now, list) => list.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}" id="${name}-${v}"${v === now ? ' checked' : ''}><span>${t}</span></label>`).join('');
   const LEVELS = [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']];
   function drawMenu() {
-    const flip = (id, t, d) => `<label class="flip"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" role="switch" id="f-${id}" data-pref="${id}"${prefs[id] ? ' checked' : ''}></label>`, away = kind === 'guest', host = away ? esc(folk[0]) : '';
-    $('menu').innerHTML = `<div class="pair"><button class="btn soft" data-open="dHelp">How to play</button><button class="btn soft" data-open="dScore">Scores</button><button class="btn soft" data-open="dSeen">Tile count</button></div>
-${flip('hints', 'Hints', 'The Hint button suggests what to pass, throw or call.')}
-${flip('coach', 'Coach', 'Shows your best bet and underlines the tiles that fit it.')}
-${kind === 'phone' ? '' : flip('stop', 'Stop when I can call', prefs.stop ? 'The game waits when a call would help you.' : 'The game keeps moving, even when someone throws your last tile. Watch for it and press Call.')}
-${prefs.stop && kind !== 'phone' ? flip('askAll', 'Stop for every legal call', 'Even the ones that don’t help you.') : ''}
-${away ? `<div class="opt"><b>${host}’s table</b><small>${host}’s phone runs the table, so the card, the computer players and the speed are set there.</small></div>` : `<div class="opt"><b>Card</b><div class="seg">${seg('card', prefs.card, kinds())}</div><small>${playable() ? 'Changes start with the next hand.' : `This card needs at least ${MIN} hands. Until then the game uses the House card.`}</small><button class="btn soft" id="bCards">${prefs.card === 'house' ? 'See the House card' : prefs.card === 'national' ? Library.lines(Library.NATIONAL).length ? 'Edit the National card' : 'Add your National card' : 'Custom cards'}</button></div>
-<div class="opt"><b>Computer players</b><div class="seg">${seg('level', prefs.level, LEVELS)}</div><small>They know a few hands, some of the card, or all of it.</small></div>
-<div class="opt"><b>Speed</b><div class="seg">${seg('speed', prefs.speed, [['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast']])}</div></div>`}
-<div class="opt"><b>Tiles</b><div class="seg">${seg('tiles', prefs.tiles, TILES)}</div></div>
-${flip('big', 'Large print tiles', 'Big numbers instead of the traditional pictures.')}
-${flip('sound', 'Sound', 'Tile clacks and chimes.')}
-${flip('buzz', 'Vibration', 'A nudge when something needs you.')}
-<div class="opt"><b>Table</b><div class="sw">${[['cranberry', 'Cranberry', '#8c2147'], ['turquoise', 'Turquoise', '#14686f'], ['midnight', 'Midnight', '#2b3767'], ['walnut', 'Walnut', '#6b4430']].map(([v, t, k]) => `<label><input type="radio" name="table" value="${v}" id="table-${v}"${v === prefs.table ? ' checked' : ''}><i style="--k:${k}"></i>${t}</label>`).join('')}</div></div>
-<div class="opt" style="border:0">${T && T.on ? '' : '<button class="btn soft" id="bPeople2">Play with people</button>'}<button class="btn soft" id="bQuit">${away ? 'Leave the table' : kind === 'host' ? 'Close the table' : 'Quit match'}</button><small>${away ? 'A computer player takes your seat.' : kind === 'host' ? 'Ends the match for everyone at the table.' : `Ends this match and ${parked ? 'goes back to your own' : 'goes back to the start screen'}. The match scores are cleared. Your record stays.`}</small></div>${App && App.version() ? `<p class="legend">Version ${esc(App.version())}</p>` : ''}`;
+    const away = kind === 'guest', host = away ? esc(folk[0]) : '', bots = g && g.in.some(p => p && !g.who[p]);
+    $('menu').innerHTML = `${g ? `<div class="stand">${seated().sort((a, b) => g.scores[b] - g.scores[a]).map(p => `<p class="${isYou(p) ? 'me' : ''}">${faceOf(p)}<b>${plus(g.scores[p])}</b><span>${isYou(p) ? esc(prefs.name || 'You') : H(p)}</span></p>`).join('')}</div>` : ''}
+<button class="btn go" data-close>Keep playing</button>
+<div class="pair"><button class="btn soft" data-open="dCard" data-view="play">The card</button><button class="btn soft" data-open="dSeen">Tile count</button><button class="btn soft" data-open="dHelp">How to play</button></div>
+<div class="pair two"><button class="btn soft" data-over="set">Settings</button><button class="btn soft" data-over="looks">Customize</button></div>
+${away ? `<div class="opt"><b>${host}’s table</b><small>${host}’s phone runs the table, so the card, the computer players and the speed are set there.</small></div>` : `<div class="opt"><b>Card</b><div class="seg">${seg('card', prefs.card, kinds())}</div><small>${playable() ? 'Changes start with the next hand.' : `This card needs at least ${MIN} hands. Until then the game uses the House card.`}</small><button class="btn soft" data-over="cards">Your cards</button></div>${bots ? `
+<div class="opt"><b>Computer players</b><div class="seg">${seg('level', prefs.level, LEVELS)}</div></div>` : ''}`}
+<div class="opt" style="border:0">${away || kind === 'host' ? '' : '<button class="btn soft" id="bHome">Main menu</button><small>Your match waits for you there.</small>'}<button class="btn soft" id="bQuit">${away ? 'Leave the table' : kind === 'host' ? 'Close the table' : 'Quit match'}</button><small>${away ? 'A computer player takes your seat.' : kind === 'host' ? 'Ends the match for everyone at the table.' : 'Ends this match and clears its scores. Your record stays.'}</small></div>`;
   }
   $('menu').addEventListener('change', e => {
-    const t = e.target; if (t.dataset.pref) prefs[t.dataset.pref] = t.checked; else if (t.name) prefs[t.name] = t.value;
-    if (t.name === 'card' || t.dataset.pref === 'stop') { if (t.name === 'card' && prefs.card !== 'house') Library.connect(); const y = $('menu').scrollTop; drawMenu(); $('menu').scrollTop = y; $(t.id).focus({ preventScroll: true }); }
-    if (t.dataset.pref === 'stop' && !prefs.stop && holds && kind !== 'phone') { holds = false; if (kind === 'guest') opened(); } // it lets go of this tile too, after its usual time
-    if (t.dataset.pref === 'sound' && t.checked) Snd.call(); if (t.dataset.pref === 'buzz') buzz(30);
-    apply(); if (g) render(); if (kind === 'host') { poke(); share(); } save();
+    const t = e.target; if (t.name) prefs[t.name] = t.value; if (t.name === 'card') { if (prefs.card !== 'house') Library.connect(); const y = $('menu').scrollTop; drawMenu(); $('menu').scrollTop = y; $(t.id).focus({ preventScroll: true }); }
+    apply(); if (kind === 'host') { poke(); share(); } save();
   });
   $('menu').addEventListener('click', e => {
-    if (e.target.id === 'bCards') return open('dCard', ...spot());
-    if (e.target.id === 'bPeople2') return open('dTable');
-    if (e.target.id === 'bQuit' && twice(e.target, `Tap again to ${kind === 'guest' ? 'leave' : kind === 'host' ? 'close it' : 'quit'}`)) quit();
+    const b = e.target.closest('button'); if (!b) return; if (b.dataset.over) return overlay(b.dataset.over); if (b.id === 'bHome') return toMenu();
+    if (b.id === 'bQuit' && twice(b, `Tap again to ${kind === 'guest' ? 'leave' : kind === 'host' ? 'close it' : 'quit'}`)) quit();
   });
-  function quit() { if (T && (kind === 'host' || kind === 'guest')) return leaveTable(); if (kind === 'solo') parked = null; unpark(); }
-  const TILES = [['classic', 'Classic'], ['christmas', 'Christmas']]; let faces = 'classic'; // the sets of tiles, and the one on the screen
-  $('fan').onclick = () => {          // the fan on the start screen closes and opens again with the next set
-    const f = $('fan'); if (f.className) return; prefs.tiles = TILES[(TILES.findIndex(x => x[0] === prefs.tiles) + 1) % TILES.length][0]; f.className = 'turn'; Snd.clack(); setTimeout(() => { apply(); save(); }, 230); setTimeout(() => f.className = '', 480);
-  };
-  const apply = () => { const root = document.documentElement.dataset; root.table = prefs.table; if (faces !== prefs.tiles) { root.faces = faces = prefs.tiles; $('defs').innerHTML = Art.defs(faces); } $('fan').setAttribute('aria-label', (TILES.find(x => x[0] === faces) || TILES[0])[1] + ' tiles. Tap to change'); for (const r of document.querySelectorAll('#homeLevel input')) r.checked = r.value === prefs.level; for (const r of document.querySelectorAll('#homeCard input')) r.checked = r.value === prefs.card; homeState(); dress(); };
-  const plus = n => n > 0 ? '+' + n : n < 0 ? '−' + -n : '0';
-  const whoCell = p => `<td><div class="who">${isYou(p) ? '<span>You</span>' : faceOf(p)}${isYou(p) ? '' : `<b>${H(p)}</b>`}</div></td>`;
-  const seated = () => FULL.filter(p => g.in.includes(p)), rowOf = (p, tds) => `<tr class="${isYou(p) ? 'me' : ''}">${whoCell(p)}${tds}</tr>`;
-  function drawScore() {
-    const made = d => d.lines.filter(h => stats.won[wonKey(h)]).length;
-    $('score').innerHTML = `${g ? `<table><tr><th>This match, hand ${g.no}</th><th>Points</th></tr>${seated().sort((a, b) => g.scores[b] - g.scores[a]).map(p => rowOf(p, `<td>${plus(g.scores[p])}</td>`)).join('')}</table>` : ''}
-<h3 style="font-size:21px;padding:20px 0 4px">Your record</h3><table><tr><td>Hands played</td><td>${stats.hands}</td></tr><tr><td>Hands won</td><td>${stats.wins}${stats.hands ? ` (${Math.round(stats.wins / stats.hands * 100)}%)` : ''}</td></tr><tr><td>Longest winning streak</td><td>${stats.longest}</td></tr><tr><td>Best payout</td><td>${stats.best ? `${stats.best}, ${esc(stats.bestName)}` : 'None yet'}</td></tr></table>${kind === 'phone' ? '<p class="legend" style="padding-top:10px">Hands played on one phone don’t count toward your record.</p>' : ''}<h3 style="font-size:21px;padding:20px 0 4px">Hands you’ve made</h3><table>${[HOUSE, ...[Library.NATIONAL, ...Library.custom().map(c => c.id)].filter(id => Library.lines(id).length).map(deckOf)].map(d => `<tr><td>${esc(d.name)}</td><td>${made(d)} of ${d.lines.length}</td></tr>`).join('')}</table>`;
+  function quit() { if (T && (kind === 'host' || kind === 'guest')) return leaveTable(); clear(); useOwn(null); save(); home(); }
+  /* Settings and Customize over a match: the clock waits, and Back leads to the sheet again */
+  function overlay(id) { closeAll(); over = true; $('home').classList.add('over'); $('home').hidden = false; $('app').inert = true; for (const p of document.querySelectorAll('.page')) p.hidden = true; at = 'game'; trail = []; visit(id); }
+  /* After a change to one of the switches */
+  function settled(id) {
+    if (id === 'stop' && !prefs.stop && holds && kind !== 'phone') { holds = false; if (kind === 'guest') opened(); } // it lets go of this tile too, after its usual time
+    if (id === 'sound' && prefs.sound) Snd.call(); if (id === 'buzz') buzz(30);
   }
+  const apply = () => { const root = document.documentElement.dataset; root.table = prefs.table; root.calm = prefs.calm ? 'yes' : ''; if (faces !== prefs.tiles) { root.faces = faces = prefs.tiles; $('defs').innerHTML = Art.defs(faces); } homeState(); dress(); };
+  const plus = n => n > 0 ? '+' + n : n < 0 ? '−' + -n : '0';
+  const whoCell = p => `<td><div class="who">${faceOf(p)}<b>${isYou(p) ? esc(prefs.name || 'You') : H(p)}</b></div></td>`;
+  const seated = () => FULL.filter(p => g.in.includes(p)), rowOf = (p, tds) => `<tr class="${isYou(p) ? 'me' : ''}">${whoCell(p)}${tds}</tr>`;
   function drawSeen() {
     const n = Array.from({ length: 36 }, (_, k) => k < 34 ? 4 : 8), out = id => n[KIND[id]]--;
     if (g) { if (!shut) g.hands[0].forEach(out); g.discards.forEach(d => out(d.id)); g.melds.flat().forEach(m => m.tiles.forEach(out)); }
@@ -1007,7 +999,8 @@ ${flip('buzz', 'Vibration', 'A nudge when something needs you.')}
     else {
       const h = lineOf(r.h), y = r.p === 0, lost = seated().find(p => p !== r.p), pays = isYou(lost) ? 'you pay' : `${H(lost)} pays`;
       const how = r.from < 0 ? `${H(r.p)} drew the last tile, so ${duel ? pays : `everyone${isYou(r.p) ? ' else' : ''} pays`} double.` : isYou(r.from) ? 'You threw the last tile, so you pay double.' : `${H(r.from)} threw the last tile and pays double.`, first = y && kind !== 'phone' && stats.fresh === handKey();
-      $('end').innerHTML = `<div id="rWin">${isYou(r.p) ? '<svg viewBox="-2 0 64 64" class="face" style="border-radius:0" aria-hidden="true"><use href="#cap" width="62" height="83"/></svg>' : faceOf(r.p)}<div><h2 id="rTitle">${esc(has(r.p))} mahjong${isYou(r.p) ? '!' : ''}</h2><p>${how}${r.clean ? ' No jokers, so it doubles again.' : ''}</p></div></div>
+      const run = y && kind !== 'phone' && stats.streak > 1 ? `<p class="run"><b>${stats.streak}</b> wins in a row</p>` : '';
+      $('end').innerHTML = `<div id="rWin"><i class="crown"><svg class="hat" viewBox="2 4 56 54" aria-hidden="true"><use href="#cap" width="60" height="80"/></svg>${faceOf(r.p)}</i><div><h2 id="rTitle">${esc(has(r.p))} mahjong${isYou(r.p) ? '!' : ''}</h2><p>${how}${r.clean ? ' No jokers, so it doubles again.' : ''}</p>${run}</div></div>${y ? earned.map(id => TROPHIES.find(t => t[0] === id)).map(([, k, t, d]) => `<div class="prize"><i class="tt"><svg viewBox="0 0 60 80"><use href="#f${k}"/></svg></i><p><b>${t}</b>New trophy. ${d}</p></div>`).join('') : ''}
 <div id="rHand">${pattern(h)}<div class="sets">${r.sets.map(s => `<span>${s.ids.map(id => pic(KIND[id], { mini: true, id })).join('')}</span>`).join('')}</div><p><b>${esc(h.name)}</b>, worth ${h.v}. ${y ? first ? 'Your first time making it.' : '' : isYou(0) ? `You were ${near(0)}.` : ''}</p></div>
 <table><tr><th></th><th>This hand</th><th>Total</th></tr>${seated().map(p => rowOf(p, `<td>${plus(r.pay[p])}</td><td>${plus(g.scores[p])}</td>`)).join('')}</table>`;
     }
@@ -1021,79 +1014,15 @@ ${flip('buzz', 'Vibration', 'A nudge when something needs you.')}
     for (let i = 0; i < 34; i++) { const d = document.createElement('div'); d.className = 'petal'; d.style.cssText = `left:${Math.random() * 100}%;--d:${2.6 + Math.random() * 2.2}s;--l:${Math.random() * 1.2}s;--x:${(Math.random() * 160 - 80).toFixed()}px;--r:${(Math.random() * 720 - 360).toFixed()}deg`; d.innerHTML = `<svg viewBox="4 6 52 52"><use href="#m34${'abcd'[i % 4]}" width="60" height="80"/></svg>`; d.onanimationend = () => d.remove(); document.body.append(d); }
   }
 
-  /* ---------- Playing with people ----------
-     The sheet where you choose who plays: just you, several people on one phone, or a phone each. */
+  /* ---------- Starting a match ---------- */
   const ORDER = [2, 1, 3];           // the first to join sits across
   const short = s => Cards.clean(String(s === undefined || s === null ? '' : s)).slice(0, 14).trim(), seatsFor = n => [0, ...ORDER].slice(0, n).sort();
-  const alone = n => `${n === 2 ? 'One on one' : 'Three-handed'}, by the National Mah Jongg League’s rules for ${n === 2 ? 'two' : 'three'} players: no passing, and East starts with 14 tiles and throws first.`;
-  const names = () => { const l = prefs.folk.slice(0, 4); while (l.length < 2) l.push(''); return l; };
   const X = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  const emptySeats = n => `<div class="opt"><b>Empty seats</b><div class="seg">${seg('fill', prefs.fill, [['bots', 'Computer players'], ['empty', 'Leave empty']])}</div><small>${prefs.fill === 'empty' ? n < 2 ? 'You need at least one other person.' : alone(n) : T ? 'They keep the empty seats warm. Someone who comes later can take one over.' : `${listed(FULL.filter(p => !seatsFor(n).includes(p)).map(p => BOTS[p]))} ${n === 3 ? 'plays' : 'play'} too, with the full Charleston.`}</small></div>`;
-  function drawTable(there) { // there: what changed is on the screen already, such as a name being typed
-    if (!$('dTable').open) return;
-    let h = `<div class="seg" id="party">${seg('party', prefs.party, [['solo', 'Just me'], ['phone', 'One phone'], ['online', 'A phone each']])}</div>`, f = '', title = 'Who’s playing?';
-    const ends = `<p class="legend">${started && G && G.phase !== 'over' ? kind === 'solo' && prefs.party !== 'solo' ? 'Your own match is kept for later.' : 'This ends the match you’re playing now.' : ''}</p>`;
-    if (T) ({ h, f, title } = drawLobby());
-    else if (prefs.party === 'solo') {
-      h += `<div class="opt"><b>Against</b><div class="seg">${seg('duel', prefs.duel ? '2' : '4', [['4', 'Three others'], ['2', 'One on one']])}</div><small>${prefs.duel ? `You and Gus. ${alone(2).replace(/^.*?, by/, 'Played by')}` : 'Pearl, Gus and Bea, with the full Charleston.'}</small></div>${ends}`;
-      f = '<button class="btn go" data-tb="solo">Deal me in</button>';
-    } else if (prefs.party === 'phone') {
-      const l = names(), n = l.length;
-      h += `<p>Pass one phone around. Everyone’s tiles stay covered until it’s in their hands.</p><div id="folk">${l.map((v, i) => `<label class="fld" for="fk${i}">Player ${i + 1}<span><input id="fk${i}" data-folk="${i}" type="text" maxlength="14" autocomplete="off" value="${esc(v)}" placeholder="Name">${n > 2 ? `<button class="ic" data-drop="${i}" aria-label="Remove player ${i + 1}">${X}</button>` : ''}</span></label>`).join('')}</div>${n < 4 ? `<div class="row small"><button data-tb="more">Add a player</button></div>${emptySeats(n)}` : ''}${ends}`;
-      f = '<button class="btn go" data-tb="phone">Deal</button>';
-    } else {
-      const st = Net.state(); if (!prefs.name) prefs.name = short(prefs.folk[0]);
-      h += `<label class="fld" for="fkMe">Your name<input id="fkMe" type="text" maxlength="14" autocomplete="off" value="${esc(prefs.name)}" placeholder="What the others see"></label>`;
-      h += st === 'none' && !tables.length ? `<p class="said" role="status">${App ? 'This phone has no connection right now. Join a Wi-Fi, or play on one phone.' : 'The game can’t reach other phones from here. Open it on claude.ai or in the Claude app while signed in, or play on one phone.'}</p>`
-        : `${tables.length ? tables.map(t => `<div class="cardrow">${badge(t.n, 0)}<div><b>${esc(t.n)}’s table</b><span>${t.on ? 'Playing now' : `${t.s} of 4 seats taken`}</span></div><button class="btn" data-sit="${esc(t.id)}">Sit down</button></div>`).join('') : `<p class="quiet" role="status">${st === 'on' ? 'No open tables right now. One of you opens a table, and the others sit down at it from their own phones.' : 'Looking for open tables…'}</p>`}
-${App ? farAway() : '<details><summary>How others get in</summary><p>Invite them once, on <b>claude.ai in a web browser</b>. The phone app can’t do this part. Open this game there, tap Share, type their email, choose <b>Editor</b> and tap Invite. They open the email, sign in to Claude and accept.</p><p>A second phone or tablet that’s signed in to your own account works too, with no invitation.</p></details>'}${ends}`;
-      f = st === 'none' ? '' : `<button class="btn${tables.length ? ' soft' : ''} go" data-tb="host">Open a table</button>`;
-    }
-    const box = $('who'), foot = $('whoFoot'), y = box.scrollTop, at = document.activeElement, id = at && box.contains(at) ? at.id : '', a = id && at.type === 'text' ? [at.value, at.selectionStart] : null;
-    if (there === true) box.was = h; if (box.was !== h) { box.innerHTML = box.was = h; box.scrollTop = y; const e = id && $(id); if (e) { e.focus({ preventScroll: true }); if (a) { e.value = a[0]; e.setSelectionRange(a[1], a[1]); } } } // someone may be typing while others come and go
-    if (foot.was !== f) foot.innerHTML = foot.was = f; foot.style.display = f ? '' : 'none'; $('hTable').textContent = title;
-  }
-  /* The app: finding each other from different places (see app.js) */
-  let far = false, codeIn = '', codeSaid = '';
-  const codeBox = () => `<div class="code"><span>Your code<b>${App.code()}</b></span><button class="btn soft" data-tb="send">Send it</button></div>`;
-  function farAway() {
-    const l = App.people(), w = App.ways();
-    return `<details id="far"${far ? ' open' : ''}><summary>Playing from different places</summary><p>Phones on the same Wi-Fi find each other on their own. Anywhere else, one of you needs the other’s code, once. Whoever has your code can find your open tables and sit down.</p>${codeBox()}<div class="row small"><button data-tb="renew">Get a new code</button></div>
-<label class="fld" for="fkCode">Their code<span><input id="fkCode" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(codeIn)}" placeholder="Eight letters and numbers"><button class="btn soft" data-tb="code">Add</button></span></label><p role="status">${esc(codeSaid)}</p>
-${l.length ? `<b>You can find</b>${l.map(p => `<div class="known"><span>${p.name ? `<b>${esc(p.name)}</b>, ` : ''}${p.code}</span><button data-forget="${p.code}">Remove</button></div>`).join('')}` : ''}
-<p>${!w.net ? 'The relay on the internet can’t be reached right now. The game keeps trying.' : 'The game then goes through a free public relay on the internet. It’s locked, so only your table can read it. Once in a while the relay may be down.'}</p></details>`;
-  }
-  function addCode() {
-    const r = App.add(codeIn); codeSaid = r === 'bad' ? 'That’s not a whole code. It has eight letters and numbers.' : r === 'own' ? 'That’s your own code. Add theirs.' : 'Added. Their open tables show up here.';
-    if (r === 'ok') { codeIn = ''; if (document.activeElement) document.activeElement.blur(); } drawTable();
-  }
-  if (App) { App.listen(() => drawTable()); $('who').addEventListener('toggle', e => { if (e.target.id === 'far' && far !== e.target.open) { far = e.target.open; drawTable(true); } }, true); }
-  $('who').addEventListener('input', e => { const t = e.target; if (t.id === 'fkCode') codeIn = t.value; if (t.dataset.folk) { const l = names(); l[t.dataset.folk] = t.value; prefs.folk = l; } if (t.id === 'fkMe') prefs.name = t.value; drawTable(true); });
-  $('who').addEventListener('change', e => {
-    const t = e.target; if (t.name === 'party') { prefs.party = t.value; if (t.value === 'online') Net.start(myId); } if (t.name === 'duel') prefs.duel = t.value === '2'; if (t.name === 'fill') prefs.fill = t.value;
-    if (t.name) { drawTable(); homeState(); } save();
-  });
-  $('dTable').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return; const d = b.dataset, what = d.tb;
-    if (d.drop) { const l = names(); l.splice(+d.drop, 1); prefs.folk = l; save(); return drawTable(); }
-    if (d.sit) return joinTable(d.sit);
-    if (d.forget) { if (twice(b, 'Tap again')) App.forget(d.forget); return; }
-    if (what === 'send') return App.share(`Let’s play mahjong! In the Mahjong app, tap Play with people, then A phone each, then Playing from different places. My code is ${App.code()}`);
-    if (what === 'code') return addCode();
-    if (what === 'renew') { if (twice(b, 'Tap again. The old code stops working.')) App.renew(); return; }
-    if (what === 'more') { prefs.folk = [...names(), '']; drawTable(); return $('fk' + (names().length - 1)).focus(); }
-    if (what === 'solo') return startSolo();
-    if (what === 'phone') return startPhone();
-    if (what === 'host') return openTable();
-    if (what === 'deal') return startTable();
-    if (what === 'leave') return leaveTable();
-  });
-  $('dTable').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.type === 'text') { e.preventDefault(); if (e.target.id === 'fkCode') return addCode(); const next = e.target.dataset.folk && $('fk' + (+e.target.dataset.folk + 1)); if (next) next.focus(); else e.target.blur(); } });
-  function startSolo() { if (!playable()) return open('dCard', ...spot()); parked = null; sitDown('solo', [1, 0, 0, 0], prefs.duel ? [0, 2] : FULL, []); }
+  function startSolo() { if (!playable()) return fixCard(); ontoTable(...midTable(), () => sitDown('solo', [1, 0, 0, 0], seatsFor(prefs.seats), [], prefs.seats === 2 ? cast() : undefined)); }
   function startPhone() {
-    if (!playable()) return open('dCard', ...spot());
-    const l = names().map((n, i) => short(n) || `Player ${i + 1}`), at = seatsFor(l.length), who = [0, 0, 0, 0], folk = [];
-    at.forEach((p, i) => { who[p] = 1; folk[p] = l[i]; }); prefs.folk = names().map(short); sitDown('phone', who, prefs.fill === 'empty' ? at : FULL, folk);
+    if (!playable()) return fixCard();
+    const l = [prefs.name, ...mates()].map((n, i) => short(n) || `Player ${i + 1}`), at = seatsFor(l.length), who = [0, 0, 0, 0], folk = [];
+    at.forEach((p, i) => { who[p] = 1; folk[p] = l[i]; }); prefs.mates = mates().map(short); ontoTable(...midTable(), () => sitDown('phone', who, seatsFor(prefs.mseats), folk));
   }
 
   /* ---------- A phone each (see net.js) ----------
@@ -1103,18 +1032,18 @@ ${l.length ? `<b>You can find</b>${l.map(p => `<div class="known"><span>${p.name
      Guest: { role, id, host, seat, out: [[number, action], ...], seq, q, last: last event shown, seats, who: the host's name } */
   let T = null, tables = [], myId = token(10), away = {}, unwelcome = [], heardOf = '';
   const born = Date.now(), hosting = () => !!T && T.role === 'host';
-  const tableState = () => T && (hosting() ? { role: 'host', id: T.id, on: T.on, me: myId, seats: T.seats.map(x => x && { n: x.n, d: x.d, k: x.k }), ack: T.ack, q: T.q, ev: T.ev, at: Date.now() } : { role: 'guest', id: T.id, me: myId, seat: T.seat, seq: T.seq, who: T.who, no: g && kind === 'guest' ? g.no : T.no || 0, at: Date.now() });
+  const tableState = () => T && (hosting() ? { role: 'host', id: T.id, on: T.on, me: myId, seats: T.seats.map(x => x && { n: x.n, d: x.d, k: x.k, f: Faces.good(x.f) ? x.f : '' }), ack: T.ack, q: T.q, ev: T.ev, at: Date.now() } : { role: 'guest', id: T.id, me: myId, seat: T.seat, seq: T.seq, who: T.who, no: g && kind === 'guest' ? g.no : T.no || 0, at: Date.now() });
   const onItsWay = () => kind === 'guest' && !!T && T.out.some(x => !['wait', 'let', 'hold', 'next'].includes(x[1].a));
   const isHost = c => !!c.t && c.t.id === T.id && (!T.host || c.d === T.host);
 
   function openTable() {
     prefs.name = short(prefs.name) || 'Player 1'; prefs.met = true; unwelcome = [];
-    T = { role: 'host', id: token(8), on: false, seats: [{ n: prefs.name, d: myId }, null, null, null], ack: [0, 0, 0, 0], q: 0, ev: [] }; publish(); save(); homeState(); drawTable();
+    T = { role: 'host', id: token(8), on: false, seats: [{ n: prefs.name, d: myId, f: '' }, null, null, null], ack: [0, 0, 0, 0], q: 0, ev: [] }; publish(); save(); homeState(); drawTable();
   }
   function startTable() {
-    if (!playable()) return open('dCard', ...spot());
-    const who = T.seats.map(x => x ? 1 : 0), at = FULL.filter(p => who[p]); if (prefs.fill === 'empty' && at.length < 2) return;
-    T.on = true; T.ack = [0, 0, 0, 0]; T.q = 0; T.ev = []; T.told = ''; away = {}; sitDown('host', who, prefs.fill === 'empty' ? at : FULL, T.seats.map(x => x ? x.n : ''));
+    if (!playable()) return fixCard();
+    const who = T.seats.map(x => x ? 1 : 0), t = T; if (prefs.mseats === 2 && !who[2]) return;
+    ontoTable(...midTable(), () => { if (T !== t) return; T.on = true; T.ack = [0, 0, 0, 0]; T.q = 0; T.ev = []; T.told = ''; away = {}; sitDown('host', T.seats.map(x => x ? 1 : 0), seatsFor(prefs.mseats), T.seats.map(x => x ? x.n : '')); });
   }
   function joinTable(id, who) {
     prefs.name = short(prefs.name) || 'Player 2'; prefs.met = true;
@@ -1123,32 +1052,8 @@ ${l.length ? `<b>You can find</b>${l.map(p => `<div class="known"><span>${p.name
   function leaveTable(because) {
     const was = T, playing = kind === 'host' || kind === 'guest'; if (!was) return; T = null; away = {}; clearTimeout(winT); clearTimeout(endT); endT = 0;
     Net.say({ v: 1, d: myId, z: born, n: prefs.name, x: was.id }); setTimeout(() => { if (!T) Net.hush(); }, 2500); // long enough for everyone to hear
-    if (playing) unpark(); else { save(); drawTable(); } if (because) { why = because; if (started) toast(because); } meet(); homeState();
+    if (because) why = because; if (playing) { clear(); useOwn(null); home(); } save(); drawTable(); meet(); homeState();
   }
-  function drawLobby() {
-    const seat = (n, t, i, bot) => `<div class="cardrow">${bot ? botFace(i) : badge(n, i)}<div><b>${esc(n)}</b><span>${t}</span></div></div>`;
-    if (hosting()) {
-      const here = FULL.filter(p => T.seats[p]), n = here.length;
-      return { title: 'Your table', h: `<p>${n > 1 ? 'Deal when everyone is here.' : App ? inviting() : 'Now open the game on the other phone and tap Play with people, then A phone each. Your table shows up there.'}</p>${App && n < 4 && !T.on ? codeBox() : ''}${here.map(p => seat(T.seats[p].n, p ? T.seats[p].gone ? 'Lost the connection' : 'Ready' : 'You. This phone runs the table.', p)).join('')}${prefs.fill === 'bots' ? ORDER.filter(p => !T.seats[p]).map(p => seat(BOTS[p], 'Computer player', p, true)).join('') : ''}${n < 4 ? emptySeats(n) : ''}<p class="legend">${playable() && chosen() ? `You’re dealing from <b>${esc(deckOf(chosen()).name)}</b>. The others see its hands while you play. They aren’t saved on their phones.` : 'You’re dealing from the House card.'}</p>`,
-        f: `<button class="btn soft" data-tb="leave">Close table</button><button class="btn go" data-tb="deal"${prefs.fill === 'empty' && n < 2 ? ' disabled' : ''}>Deal</button>` };
-    }
-    const w = esc(T.who), h = T.full ? '<p class="said" role="status">Every seat is taken.</p>' : T.old ? `<p class="said" role="status">The two phones have different versions of the game. ${App ? 'Install the newest one on both' : 'Close it on both, open it again'}, and sit down once more.</p>`
-      : T.seat < 0 && Net.barred() ? `<p class="said" role="status">You can see this table but not sit down yet. ${w || 'Whoever sent you the game'} needs to share it with you as an Editor.</p>`
-      : T.seat < 0 ? `<p role="status">${Date.now() - T.seen > 9000 ? `Still looking. Is the game open on ${w ? w + '’s' : 'the other'} phone?` : 'Finding the table…'}</p>` : `<p role="status">${T.on ? 'Getting your tiles…' : `You’re in. ${w} deals when everyone is here.`}</p>${T.seats.map((x, p) => x ? seat(x[0], x[1] === myId ? 'You' : p ? 'Ready' : 'Deals', p) : '').join('')}`;
-    return { title: T.who ? `${T.who}’s table` : 'The table', h, f: '<button class="btn soft" data-tb="leave">Leave</button>' };
-  }
-  function inviting() {
-    const w = App.ways(), met = App.people().length, same = 'Open Mahjong on the other phone. On the same Wi-Fi, your table shows up there on its own.', known = 'Phones you’ve played with see it from anywhere. Someone new needs your code once.';
-    return w.wifi ? `${same} ${!w.net ? 'There’s no internet right now, so nobody else can join.' : met ? known : 'From somewhere else, they need your code once.'}` : !w.net ? 'This phone has no connection right now. Join a Wi-Fi first.' : met ? known : 'This phone isn’t on Wi-Fi, so the other person needs your code once.';
-  }
-  /* On the start screen: a table is open, or why the last one closed */
-  let why = '';
-  function knock() {
-    const b = $('knock'), t = !T && tables[0]; b.hidden = !t && !why; b.innerHTML = t ? `<span><b>${esc(t.n)} has a table open</b>Tap to sit down.</span>` : `<span>${esc(why)}</span>`; b.disabled = !t;
-    if (t && t.id !== heardOf) { heardOf = t.id; if (started && kind !== 'phone' && !$('dTable').open) toast(`${t.n} has a table open. To sit down, open the menu and tap Play with people.`); }
-  }
-  $('knock').onclick = () => { why = ''; prefs.party = 'online'; const t = tables[0]; open('dTable'); if (t && prefs.name) joinTable(t.id); };
-
   /* Our card for the others: always how things stand now, one after the other */
   let telling = false, retell = false;
   async function publish() {
@@ -1156,17 +1061,17 @@ ${l.length ? `<b>You can find</b>${l.map(p => `<div class="known"><span>${p.name
     do { retell = false; const t = T; try { const c = await (hosting() ? hostCard() : guestCard()); if (T === t) Net.say(c); } catch (e) { console.warn('Could not tell the table', e); } } while (retell && T);
     telling = false;
   }
-  async function guestCard() { const c = { v: 1, d: myId, z: born, n: prefs.name, j: T.id, h: T.have, a: T.out.slice(0, 12) }; c.k = await Net.pub(); return c; }
+  async function guestCard() { const c = { v: 1, d: myId, z: born, n: prefs.name, f: faceOut(), j: T.id, h: T.have, a: T.out.slice(0, 12) }; c.k = await Net.pub(); return c; }
   const copy = o => JSON.parse(JSON.stringify(o)), PIECE = 1000, mark = k => String(k || '').slice(4, 12); // mark: tells which key something was locked with
   async function hostCard() {
-    const c = { v: 1, d: myId, z: born, n: prefs.name, t: { id: T.id, on: T.on ? 1 : 0, s: T.seats.map(x => x ? [x.n, x.d] : 0), no: unwelcome.slice(-4) } };
+    const c = { v: 1, d: myId, z: born, n: prefs.name, t: { id: T.id, on: T.on ? 1 : 0, s: T.seats.map((x, p) => x ? [p ? x.n : prefs.name || x.n, x.d, Faces.good(p ? x.f : prefs.face) ? p ? x.f : prefs.face : ''] : 0), of: prefs.mseats, cd: prefs.card, nm: prefs.card === 'custom' && chosen() ? deckOf(chosen()).name.slice(0, 40) : '', no: unwelcome.slice(-4) } };
     if (T.on && G && kind === 'host') { // all of it from the same moment, before anything waits
       const own = ORDER.filter(p => T.seats[p]).map(p => [p, T.seats[p].k, copy(Table.own(G, p))]), key = String(G.card), deck = G.own, P = pace(), t = T; c.o = copy(Table.open(G)); c.g = [T.q, T.ack.slice(), P.open, P.k]; c.e = T.ev;
       if (t.bookOf !== key) { t.bookOf = key; t.page = 0; t.book = []; if (deck) { const all = await Net.fold(deck); for (let i = 0; i < all.length; i += PIECE) t.book.push(all.slice(i, i + PIECE)); } }
       c.x = [key, t.book.length]; if (t.book.length && readers(t).length) c.x.push(t.page, t.book[t.page]);
       c.p = {}; c.y = {}; for (const [p, k, o] of own) { c.p[p] = await Net.lock(k, o); c.y[p] = mark(k); }
     }
-    c.k = await Net.pub(); while (c.e && c.e.length && JSON.stringify(c).length > 3700) c.e = c.e.slice(1); return c; // it has to stay under 4 KB
+    c.k = await Net.pub(); while (c.e && c.e.length && JSON.stringify(c).length > 3700) c.e = c.e.slice(1); const f = faceOut(); if (JSON.stringify(c).length + f.length < 3800) c.f = f; return c; // it has to stay under 4 KB. A photo goes along when there is room
   }
   const readers = t => t.seats.filter((x, p) => p && x && !x.gone && x.h !== t.bookOf); // phones that don't have the card in play yet
   const SILENT = ['quiet', 'ready', 'ack'];
@@ -1178,8 +1083,8 @@ ${l.length ? `<b>You can find</b>${l.map(p => `<div class="known"><span>${p.name
 
   /* Cards came in, or somebody left */
   function meet() {
-    const cards = Net.cards(); if (T) { if (hosting()) hostMeet(cards.filter(c => c.j === T.id || c.x === T.id)); else guestMeet(cards); return; }
-    tables = cards.filter(c => c.t && typeof c.t.id === 'string' && Array.isArray(c.t.s)).map(c => ({ id: c.t.id.slice(0, 12), n: short(c.n) || 'Someone', on: !!c.t.on, s: c.t.s.filter(x => x).length })); drawTable(); knock();
+    const cards = Net.cards(); for (const c of cards) if (faceKeep(c.f)) pics.set(c.d, c.f); if (T) { if (hosting()) hostMeet(cards.filter(c => c.j === T.id || c.x === T.id)); else guestMeet(cards); return; }
+    tables = cards.filter(c => c.t && typeof c.t.id === 'string' && Array.isArray(c.t.s)).map(c => ({ id: c.t.id.slice(0, 12), n: short(c.n) || 'Someone', on: !!c.t.on, s: c.t.s.filter(x => x).length, of: clamp(+c.t.of || 4, 2, 4), f: faceKeep(c.f) })); drawTable(); knock();
   }
   function hostMeet(here) {
     let changed = false; const playing = T.on && kind === 'host' && !!G, note = s => { if (playing) toast(s); };
@@ -1187,12 +1092,12 @@ ${l.length ? `<b>You can find</b>${l.map(p => `<div class="known"><span>${p.name
       let p = T.seats.findIndex(x => x && x.d === c.d);
       if (c.x === T.id) { if (p > 0) { note(`${T.seats[p].n} left the table.`); vacate(p); changed = true; } continue; }
       if (p < 0) {
-        const open = q => !playing || G.in.includes(q) && !G.who[q]; p = ORDER.find(q => !T.seats[q] && open(q)); if (p === undefined && playing) p = ORDER.find(q => T.seats[q] && T.seats[q].gone && open(q)); // a free seat, or one a computer player holds for somebody
+        const open = q => playing ? G.in.includes(q) && !G.who[q] : seatsFor(prefs.mseats).includes(q); p = ORDER.find(q => !T.seats[q] && open(q)); if (p === undefined && playing) p = ORDER.find(q => T.seats[q] && T.seats[q].gone && open(q)); // a free seat, or one a computer player holds for somebody
         if (p === undefined) { if (!unwelcome.includes(c.d)) { unwelcome.push(c.d); changed = true; } continue; }
         unwelcome = unwelcome.filter(d => d !== c.d); T.seats[p] = { n: '', d: c.d, k: '', h: '' }; T.ack[p] = 0; delete away[p]; if (playing) { Table.sit(G, p); note(`${short(c.n) || 'Someone'} sat down.`); } Snd.nudge(); changed = true;
       }
-      const x = T.seats[p], n = short(c.n) || `Player ${p + 1}`, k = typeof c.k === 'string' ? c.k.slice(0, 200) : '', h = String(c.h || '').slice(0, 20);
-      if (x.n !== n || x.k !== k || x.h !== h) { Object.assign(x, { n, k, h }); changed = true; }
+      const x = T.seats[p], n = short(c.n) || `Player ${p + 1}`, k = typeof c.k === 'string' ? c.k.slice(0, 200) : '', h = String(c.h || '').slice(0, 20), f = faceKeep(c.f) || x.f || '';
+      if (x.n !== n || x.k !== k || x.h !== h || x.f !== f) { Object.assign(x, { n, k, h, f }); changed = true; }
       if (x.gone) { x.gone = 0; changed = true; if (away[p]) { delete away[p]; note(`${n} is back.`); } if (playing && !G.who[p]) Table.sit(G, p); }
       if (playing) { folk[p] = n; for (const y of Array.isArray(c.a) ? c.a : []) if (Array.isArray(y) && y[0] > T.ack[p]) {
         T.ack[p] = y[0]; changed = true; const e = Table.act(G, p, y[1]); if (e) happened(e, true);
@@ -1202,6 +1107,8 @@ ${l.length ? `<b>You can find</b>${l.map(p => `<div class="known"><span>${p.name
     if (!changed) return;
     if (playing) { folk = T.seats.map(x => x ? x.n : ''); look(); tidy(); render(); poke(); share({ type: 'ack' }); if ($('dEnd').open) drawEnd(); } else publish(); save(); drawTable();
   }
+  /* The table got smaller before the deal: whoever sat at the far end moves up, if there is room */
+  function reseat() { const l = ORDER.map(p => T.seats[p]).filter(x => x), at = ORDER.slice(0, prefs.mseats - 1); for (const p of ORDER) T.seats[p] = null; l.forEach((x, i) => { if (i < at.length) T.seats[at[i]] = x; else unwelcome.push(x.d); }); unwelcome = unwelcome.filter(d => !T.seats.some(x => x && x.d === d)); publish(); }
   function vacate(p) { T.seats[p] = null; delete away[p]; if (T.on && G) Table.rise(G, p); }
   /* Someone's phone went quiet: a computer player can hold the seat until they are back */
   const strayed = () => kind === 'host' && T ? ORDER.find(p => away[p] && G.who[p] && Table.needs(G).includes(p)) || 0 : 0;
@@ -1249,7 +1156,7 @@ ${l.length ? `<b>You can find</b>${l.map(p => `<div class="known"><span>${p.name
   function guestMeet(cards) {
     if (cards.some(c => c.x === T.id && (!T.host || c.d === T.host))) return leaveTable(`${T.who || 'The other player'} closed the table.`);
     const c = cards.find(isHost); if (!c || !Array.isArray(c.t.s)) return;
-    const t = T, back = t.lost; t.seen = Date.now(); t.lost = 0; t.host = c.d; t.who = short(c.n) || 'Player 1'; t.on = !!c.t.on; t.seats = FULL.map(p => { const x = c.t.s[p]; return Array.isArray(x) ? [short(x[0]) || `Player ${p + 1}`, String(x[1])] : null; });
+    const t = T, back = t.lost; t.seen = Date.now(); t.lost = 0; t.host = c.d; t.who = short(c.n) || 'Player 1'; t.on = !!c.t.on; t.of = clamp(+c.t.of || 4, 2, 4); t.cd = KINDS.some(k => k[0] === c.t.cd) ? c.t.cd : 'house'; t.nm = Cards.clean(String(c.t.nm || '')).slice(0, 40); t.seats = FULL.map(p => { const x = c.t.s[p]; return Array.isArray(x) ? [short(x[0]) || `Player ${p + 1}`, String(x[1]), faceKeep(x[2])] : null; });
     const p = t.seats.findIndex(x => x && x[1] === myId); t.full = p < 0 && Array.isArray(c.t.no) && c.t.no.includes(myId);
     if (p !== t.seat) { t.seat = p; t.q = -1; }
     if (p < 0 || !t.on || !c.o) { if (kind === 'guest' && t.full) return leaveTable('Someone else has your seat now.'); drawTable(); if (back && g) render(); return; }
@@ -1301,6 +1208,8 @@ ${l.length ? `<b>You can find</b>${l.map(p => `<div class="known"><span>${p.name
   }
   Net.listen(meet);
 
+%%MENUS%%
+
   /* ---------- The phone around the app ---------- */
   const pile = [];                     // open sheets, the top one last
   let dressing = 0;
@@ -1308,13 +1217,13 @@ ${l.length ? `<b>You can find</b>${l.map(p => `<div class="known"><span>${p.name
      tiles at the edge moves a tile instead of going back. */
   const dress = () => { if (App && !dressing) dressing = requestAnimationFrame(() => { dressing = 0; dressUp(); }); }; // once, after everything has moved
   function dressUp() {
-    const css = getComputedStyle(document.documentElement), hex = n => css.getPropertyValue(n).trim(), r = $('r0').getBoundingClientRect(), play = started && !pile.length && $('home').hidden;
-    let c = [1, 3, 5].map(i => parseInt(hex($('home').hidden ? '--deep' : '--table').slice(i, i + 2), 16)); for (const _ of pile) c = c.map((v, i) => v + ([29, 7, 17][i] - v) * .659);
+    const css = getComputedStyle(document.documentElement), hex = n => css.getPropertyValue(n).trim(), r = $('r0').getBoundingClientRect(), menus = !$('home').hidden, play = started && !pile.length && !menus;
+    let c = [1, 3, 5].map(i => parseInt((menus ? hue(at) : hex('--deep')).slice(i, i + 2), 16)); for (const _ of pile) c = c.map((v, i) => v + ([29, 7, 17][i] - v) * .659);
     const top = '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join(''); App.look(top, pile.length && innerWidth < 720 ? hex('--paper') : top); App.guard(play ? Math.round(r.top * devicePixelRatio) : 0, play ? Math.round(r.bottom * devicePixelRatio) : 0);
   }
-  /* Back closes what is on top. During a match it takes back a call, or opens the menu. Only the start screen lets it leave the app. */
+  /* Back closes what is on top, or goes one screen back. During a match it takes back a call, or opens the menu. Only the title and the main menu let it leave the app. */
   function back() {
-    if (pile.length) $(pile[pile.length - 1]).close(); else if (!$('home').hidden) return false; else if (calling) document.querySelector('#acts .never').click(); else open('dMenu'); return true;
+    if (pile.length) $(pile[pile.length - 1]).close(); else if (!$('home').hidden) return leave(); else if (calling) document.querySelector('#acts .never').click(); else open('dMenu'); return true;
   }
   /* The screen stays on for a while after a touch, longer when others are waiting */
   let nap = 0;
@@ -1324,69 +1233,65 @@ ${l.length ? `<b>You can find</b>${l.map(p => `<div class="known"><span>${p.name
   /* ---------- Opening and closing ---------- */
   function open(id, v, which) {
     untoast();
-    if (id === 'dCard') { view = v || (started && g ? 'play' : prefs.card); if (which) one = which; tab = live() && prefs.coach ? -1 : 0; openLine = live() ? goal().h : -1; if (tab >= 0 && openLine >= 0) tab = lineOf(openLine).s; if (view !== 'play' && view !== 'house') { Library.connect(); findAsk(); } }
-    if (id === 'dMenu') drawMenu(); if (id === 'dScore') drawScore(); if (id === 'dSeen') drawSeen();
+    if (id === 'dCard') { view = v || (started && g ? 'play' : 'house'); if (which) one = which; tab = live() && prefs.coach ? -1 : 0; openLine = live() ? goal().h : -1; if (tab >= 0 && openLine >= 0) tab = lineOf(openLine).s; if (view !== 'play' && view !== 'house') { Library.connect(); findAsk(); } }
+    if (id === 'dMenu') drawMenu(); if (id === 'dSeen') drawSeen();
     const d = $(id); if (!d.open) { d.showModal(); pile.push(id); dress(); }
-    if (id === 'dTable') { if (prefs.party === 'online' || T) Net.start(myId); drawTable(); }
-    if (id === 'dCard') drawCard(true); else if (id === 'dPhoto') { findAsk(); drawPhoto(); } else { const b = d.querySelector('.body'); if (b) b.scrollTop = 0; }
+    if (id === 'dCard') drawCard(true); /*[claude]*/else if (id === 'dPhoto') { findAsk(); drawPhoto(); } /*[/claude]*/else { const b = d.querySelector('.body'); if (b) b.scrollTop = 0; }
   }
   function closeAll() { for (const d of document.querySelectorAll('dialog[open]')) d.close(); }
   document.addEventListener('click', e => {
     const o = e.target.closest('[data-open]'); if (o) return open(o.dataset.open, o.dataset.view);
     const c = e.target.closest('[data-close]'); if (c) return c.closest('dialog').close();
-    if (e.target.nodeName === 'DIALOG' && !['dEnd', 'dEdit', 'dPaste', 'dName', 'dPhoto', 'dTable'].includes(e.target.id)) e.target.close(); // tap outside
+    if (e.target.nodeName === 'DIALOG' && !['dEnd', 'dEdit', 'dPaste', 'dName', 'dPhoto'].includes(e.target.id)) e.target.close(); // tap outside
   });
-  for (const d of document.querySelectorAll('dialog')) d.addEventListener('close', () => { if (pile.includes(d.id)) pile.splice(pile.indexOf(d.id), 1); dress(); if (started && !document.querySelector('dialog[open]')) { if (g && kind !== 'host' && kind !== 'guest') spell++; wake(); render(); } });
+  for (const d of document.querySelectorAll('dialog')) d.addEventListener('close', () => { if (pile.includes(d.id)) pile.splice(pile.indexOf(d.id), 1); dress(); if (d.id === 'dCard' && at === 'cards' && !$('home').hidden) drawCards(); if (started && !over && !document.querySelector('dialog[open]')) { if (g && kind !== 'host' && kind !== 'guest') spell++; wake(); render(); } });
   /* After a pause, a thrown tile gets its full time again. A shared table doesn't pause. */
   const wake = () => { if (!G || !started) return; if (kind === 'host') return poke(); tick(G.phase === 'claim' && !holds && !calling && (canCall() || kind === 'phone' && shut) ? openFor() : 350); };
   document.addEventListener('visibilitychange', () => { if (!document.hidden && g && started) { if (kind !== 'host' && kind !== 'guest') spell++; wake(); render(); } });
   $('bMenu').onclick = () => open('dMenu'); $('slip').onclick = () => open('dCard'); $('bSort').onclick = sortNext; $('bHint').onclick = hint; $('call').onclick = startCall;
   $('bNext').onclick = nextHand; $('bLook').onclick = closeAll;
 
-  function home() { $('home').hidden = false; $('app').inert = true; homeState(); dress(); stay(); }
-  function begin() { $('home').hidden = true; $('app').inert = false; started = true; why = ''; dress(); stay(); }
-  $('bStart').onclick = startSolo;
-  $('homeCard').addEventListener('change', e => { prefs.card = e.target.value; if (prefs.card !== 'house') Library.connect(); homeState(); save(); });
-  $('homeSee').onclick = () => open('dCard', prefs.card);
-  $('homeLevel').addEventListener('change', e => { prefs.level = e.target.value; save(); });
-  $('bPeople').onclick = () => { if (prefs.party === 'solo') prefs.party = 'phone'; open('dTable'); };
+  function home() { over = false; $('home').classList.remove('over'); $('home').hidden = false; $('app').inert = true; trail = []; drawMain(); bring('main'); throwIn(); stay(); }
+  function begin() { over = false; $('home').classList.remove('over'); $('home').hidden = true; $('app').inert = false; trail = []; bring('main'); started = true; why = ''; dress(); stay(); }
 
   /* ---------- Start ---------- */
   $('defs').innerHTML = Art.defs();
-  $('fan').innerHTML = [[4, -2], [0, -1], [JOKER, 0], [31, 1], [FLOWER, 2]].map(([k, i]) => pic(k).replace('class="tt"', `class="tt" style="--i:${i}"`)).join('');
-  $('homeLevel').innerHTML = seg('hl', prefs.level, LEVELS); $('homeCard').innerHTML = seg('hc', prefs.card, kinds());
   for (const s of document.querySelectorAll('[data-tiles]')) s.innerHTML = s.dataset.tiles.split(' ').map(k => k === '|' ? '<i></i>' : pic(+k, { mini: s.dataset.tiles.length < 14 })).join('');
   const DAY = 864e5;
   function boot(d) {
     const s = d && d.prefs ? d : saved(), t = s.table;
-    Object.assign(prefs, s.prefs); Object.assign(stats, s.stats); found = Array.isArray(s.found) ? s.found.filter(x => x && (x.line || x.text)) : [];
+    const old = s.prefs || {}; Object.assign(prefs, old); Object.assign(stats, s.stats); found = Array.isArray(s.found) ? s.found.filter(x => x && (x.line || x.text)) : [];
+    if (old.mates === undefined) { // from before the menus had a screen for each thing
+      if (Array.isArray(old.folk)) { prefs.name = short(old.name || old.folk[0]); prefs.mates = old.folk.slice(1).map(short); } if (old.duel) prefs.seats = 2; if (old.fill === 'empty') prefs.mseats = 2; if (old.party === 'solo') prefs.party = 'phone'; for (const k of ['folk', 'duel', 'fill']) delete prefs[k];
+    }
+    if (!s.stats || !s.stats.got) { const now = Date.now(), n = Object.keys(stats.won).length; stats.got = {}; for (const [id, does] of [['first', stats.wins], ['three', stats.longest > 2], ['five', stats.longest > 4], ['ten', n > 9]]) if (does) stats.got[id] = now; } // what was earned before there were trophies
     if (prefs.card === 'mine') prefs.card = 'national'; // what the first version called Your card
     Library.load(d && d.cards); if (d && typeof d.mine === 'string' && d.mine && !Library.get(Library.NATIONAL)) Library.save(Library.NATIONAL, { lines: Cards.read(d.mine).lines });
     if (prefs.card !== 'house' || Library.any()) Library.connect();
-    setTimeout(() => unfinished(d), 0); parked = s.parked && s.parked.G ? s.parked : null; if (parked) M.mend(parked.G);
+    /*[claude]*/setTimeout(() => unfinished(d), 0); /*[/claude]*/parked = s.parked && s.parked.G ? s.parked : null; if (parked) M.mend(parked.G);
     G = s.g && s.g.v === 1 ? M.mend(s.g) : null; kind = s.kind || 'solo'; me = s.me || 0; folk = s.folk || []; desks = s.desks || {}; news = s.news || {}; closed = s.closed || ''; order = s.order || []; sortBy = s.sortBy || 'suit'; aim = s.aim !== undefined ? s.aim : G ? G.aim : -1;
+    if (G && typeof G.own === 'string') G.own = { text: G.own, name: 'National card' };
+    if (G && G.result && G.result.shown) { closed = (G.id || '') + ':' + G.no; if (G.result.counted) stats.last = closed; } // from before several people could play
     if (t && t.role === 'host') { myId = t.me; T = { ...t, seats: t.seats.map(x => x && { ...x, h: '' }), ack: t.ack || [0, 0, 0, 0], ev: t.ev || [] }; } // back at the table this phone runs
     else if (t && Date.now() - t.at < DAY / 2) { myId = t.me; joinTable(t.id, t.who); Object.assign(T, { seq: t.seq, no: t.no }); }
-    apply(); if (App && !s.prefs) prefs.party = 'online'; if (T || prefs.met || App) Net.start(myId); else invited(!s.prefs);
-    if (kind === 'guest') { G = null; kind = 'solo'; if (T) { home(); return open('dTable'); } if (!parked) return home(); ({ G, order, sortBy, aim, closed } = parked); parked = null; me = 0; }
-    if (!G) { home(); if (T) open('dTable'); return; }
-    if (typeof G.own === 'string') G.own = { text: G.own, name: 'National card' };
-    if (G.result && G.result.shown) { closed = (G.id || '') + ':' + G.no; if (G.result.counted) stats.last = closed; } // from before several people could play
+    if (App && !s.prefs) prefs.party = 'online'; if (T || prefs.met || App) Net.start(myId);
+    const back = Date.now() - (s.when || 0) < 5 * 6e4 || !!(d && d.prefs); // closed only just now: go on where you were. Otherwise the title screen comes first
+    if (kind === 'guest') { G = null; kind = 'solo'; me = 0; folk = []; }
+    apply(); if (T && (!G || !hosting())) { home(); return void visit('multi'); }
+    if (G && !hosting() && (!back || s.on === false)) { park(''); if (!parked) parked = { G, kind, me, folk, order, sortBy, aim, desks, news, closed }; G = null; kind = 'solo'; me = 0; folk = []; desks = {}; news = {}; }
+    if (!G) { $('app').inert = true; if (back && s.when) return home(); $('home').hidden = false; drawTitle(); at = 'title'; pg('title').hidden = false; return dress(); }
     resume(); if (hosting()) publish();
   }
-  /* Whoever was invited most likely came to play: look for an open table right away */
-  async function invited(first) {
-    try { const u = window.claude && window.claude.use && await window.claude.use('user'); if (!u || await u.isOwner() !== false) return; if (first) prefs.party = 'online'; Net.start(myId); } catch { /* the start screen is fine as it is */ }
-  }
-  /* A new version of the page reloads it: put a half-typed hand or paste back */
+/*[claude]*/  /* A new version of the page reloads it: put a half-typed hand or paste back */
   const keepOpen = () => ({ ...state(), cards: Library.dump(), at: [view, one], ed: $('dEdit').open ? ed : null, typed: $('dPaste').open ? $('pText').value : null, photo: $('dPhoto').open });
   function unfinished(d) {
     if (!d || !(d.ed || d.typed || d.photo)) return;
-    open('dCard', ...(d.at && d.at[0] !== 'play' ? d.at : ['national'])); if (d.photo) open('dPhoto'); if (d.ed && Array.isArray(d.ed.cells)) { ed = d.ed; drawEditor(); open('dEdit'); } else if (d.typed) { $('pText').value = d.typed; open('dPaste'); }
+    if (!started) visit('cards'); open('dCard', ...(d.at && ['national', 'one'].includes(d.at[0]) ? d.at : ['national'])); if (d.photo) open('dPhoto'); if (d.ed && Array.isArray(d.ed.cells)) { ed = d.ed; drawEditor(); open('dEdit'); } else if (d.typed) { $('pText').value = d.typed; open('dPaste'); }
   }
-  addEventListener('resize', () => { if (g && started) render(); });
+/*[/claude]*/  addEventListener('resize', () => { if (g && started) render(); });
   new ResizeObserver(() => { if (g && started) render(); }).observe(stage);
-  const hot = window.claude && window.claude.hot;
+/*[claude]*/  const hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(keepOpen);
   if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
-}
+/*[/claude]*//*[app]*/  boot({});
+/*[/app]*/}

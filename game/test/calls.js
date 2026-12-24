@@ -1,4 +1,5 @@
 // The Call button in real play: calls that work, calls that can't, "Uhh... Nevermind", pausing, quitting, and the three speeds.
+const { menu, start, over, back } = require('./nav.js');
 const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), assert = require('assert');
 (async () => {
   const [, , W = 393, H = 760, out = '/tmp/c'] = process.argv, root = '/opt/pw-browsers', dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d));
@@ -7,11 +8,11 @@ const { chromium } = require('playwright-core'), fs = require('fs'), path = requ
   for (const speed of ['fast', 'normal', 'slow']) {
     const c = await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: true, isMobile: +W < 700, deviceScaleFactor: 1.5 }), p = await c.newPage(); p.on('pageerror', e => errs.push(e.message + (e.stack || '').split('\n')[1]));
     await p.addInitScript(s => { let r = s; Math.random = () => (r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff; }, { fast: 505, normal: 99, slow: 7 }[speed]);
-    await p.goto('file://' + path.resolve('dist/index.html')); await p.evaluate(s => localStorage.setItem('american-mahjong-1', JSON.stringify({ prefs: { speed: s, sound: false, level: 'normal', stop: s !== 'normal' }, stats: {} })), speed); await p.reload(); await p.waitForTimeout(250);
+    await p.goto('file://' + path.resolve('dist/index.html')); await p.evaluate(s => localStorage.setItem('american-mahjong-1', JSON.stringify({ prefs: { speed: s, sound: false, level: 'normal', calm: true, stop: s !== 'normal' }, stats: {} })), speed); await p.reload(); await p.waitForTimeout(250);
     const press = s => p.evaluate(s => { const e = [...document.querySelectorAll(s)].find(x => !x.disabled); if (e) e.click(); return !!e; }, s), g = () => p.evaluate(() => JSON.parse(localStorage.getItem('american-mahjong-1')).g);
     const look = () => p.evaluate(() => ({ acts: [...document.querySelectorAll('#acts .btn')].map(b => b.getAttribute('aria-label') || b.textContent), msg: document.querySelector('#msg').textContent, call: document.querySelector('#call').className, off: document.querySelector('#call').disabled, shown: getComputedStyle(document.querySelector('#call')).display !== 'none', bub: document.querySelector('#bub').textContent, end: document.querySelector('#dEnd').open }));
     const shot = n => p.screenshot({ path: `${out}-${n}.png` });
-    await press('#bStart'); await p.waitForTimeout(1200); assert(!(await look()).shown, 'no Call button before play starts');
+    await start(p); await p.waitForTimeout(900); assert(!(await look()).shown, 'no Call button before play starts');
     const gaps = []; let lastLen = -1, lastAt = 0, turns = 0, last = '', limit = speed === 'normal' ? 90000 : speed === 'fast' ? 50000 : 40000; const t0 = Date.now();
     while (Date.now() - t0 < limit) {
       const s = await look(), names = s.acts.join('|'); if (s.end) { await press('#bNext'); lastLen = -1; await p.waitForTimeout(900); continue; }
@@ -44,7 +45,7 @@ const { chromium } = require('playwright-core'), fs = require('fs'), path = requ
     }
     const mid = gaps.sort((a, b) => a - b)[gaps.length >> 1]; console.log(`${speed}: a thrown tile stays open about ${(mid / 1000).toFixed(2)} s (${gaps.length} timed), ${turns} turns`);
     assert(Math.abs(mid - { fast: 950, normal: 1650, slow: 3300 }[speed]) < 260, 'timing ' + mid);
-    if (speed === 'slow') { await press('#bMenu'); await p.waitForTimeout(300); await p.evaluate(() => { document.querySelector('#menu').scrollTop = 9999; }); await p.waitForTimeout(100); await shot('quit'); await p.tap('#bQuit'); await p.waitForTimeout(60); assert.strictEqual(await p.textContent('#bQuit'), 'Tap again to quit'); await p.tap('#bQuit'); await p.waitForTimeout(400); assert(!(await p.evaluate(() => document.querySelector('#home').hidden))); assert.strictEqual(await g(), null); await p.reload(); await p.waitForTimeout(300); assert(!(await p.evaluate(() => document.querySelector('#home').hidden))); await press('#bStart'); await p.waitForTimeout(500); assert.deepStrictEqual((await g()).scores, [0, 0, 0, 0]); console.log('quit match: back to the start, and a new match deals fresh'); }
+    if (speed === 'slow') { await press('#bMenu'); await p.waitForTimeout(300); await p.evaluate(() => { document.querySelector('#menu').scrollTop = 9999; }); await p.waitForTimeout(100); await shot('quit'); await p.tap('#bQuit'); await p.waitForTimeout(60); assert.strictEqual(await p.textContent('#bQuit'), 'Tap again to quit'); await p.tap('#bQuit'); await p.waitForTimeout(400); assert(!(await p.evaluate(() => document.querySelector('#home').hidden))); assert.strictEqual(await g(), null); await p.reload(); await p.waitForTimeout(300); assert(!(await p.evaluate(() => document.querySelector('#home').hidden))); await start(p); await p.waitForTimeout(300); assert.deepStrictEqual((await g()).scores, [0, 0, 0, 0]); console.log('quit match: back to the start, and a new match deals fresh'); }
     await c.close();
   }
   console.log(JSON.stringify(seen)); console.log(errs.length ? 'ERRORS\n' + [...new Set(errs)].join('\n') : 'no errors'); await b.close();

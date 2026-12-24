@@ -3,14 +3,14 @@
 const fs = require('fs'), path = require('path'), assert = require('assert');
 const { M, T } = (() => { const src = ['card.js', 'engine.js', 'table.js'].map(f => fs.readFileSync(path.join(__dirname, '../src', f), 'utf8')).join('\n'), m = { exports: {} }; new Function('module', src)(m); return { M: m.exports.Mahj, T: m.exports.Table }; })(), { KIND, JOKER } = M;
 let r = 4711; const rand = k => (r = (r * 1103515245 + 12345) & 0x7fffffff, (r >> 8) % k), any = a => a[rand(a.length)];
-const wire = (s, p) => T.view(T.close(JSON.parse(JSON.stringify(T.open(s))), JSON.parse(JSON.stringify(T.own(s, p))), p), p);
+const wire = (s, p) => ({ ...T.view(T.close(JSON.parse(JSON.stringify(T.open(s))), JSON.parse(JSON.stringify(T.own(s, p))), p), p), cast: s.cast }); // cast: only for a match against computer players, which never leaves the phone
 /* Shuffle everything seat p can't see. If its view changes, something leaked. */
 function hidden(s, p) { const c = JSON.parse(JSON.stringify(s)), at = [0, 1, 2, 3].filter(q => q !== p), all = [...c.wall, ...at.flatMap(q => c.hands[q])]; for (let i = all.length - 1; i > 0; i--) { const j = rand(i + 1); [all[i], all[j]] = [all[j], all[i]]; } c.wall = all.splice(0, c.wall.length); for (const q of at) c.hands[q] = all.splice(0, c.hands[q].length); if (p !== c.turn) c.drawn = c.drawn === null ? null : c.hands[c.turn][0]; for (const q of at) if (c.pass.picks[q]) c.pass.picks[q] = c.hands[q].slice(0, c.pass.picks[q].length); return c; }
-const TABLES = { 'two people, two bots': { who: [1, 0, 1, 0] }, 'three people, one bot': { who: [1, 1, 1, 0] }, 'four people': { who: [1, 1, 1, 1] }, 'one against one': { who: [1, 0, 1, 0], in: [0, 2] }, 'one against a bot': { who: [1, 0, 0, 0], in: [0, 2] }, 'three alone': { who: [1, 1, 1, 0], in: [0, 1, 2] } }, sum = {};
+const TABLES = { 'two people, two bots': { who: [1, 0, 1, 0] }, 'three people, one bot': { who: [1, 1, 1, 0] }, 'four people': { who: [1, 1, 1, 1] }, 'one against one': { who: [1, 0, 1, 0], in: [0, 2] }, 'one against a bot': { who: [1, 0, 0, 0], in: [0, 2] }, 'three alone': { who: [1, 1, 1, 0], in: [0, 1, 2] }, 'one person, two bots': { who: [1, 0, 0, 0], in: [0, 1, 2] }, 'one against Pearl': { who: [1, 0, 0, 0], in: [0, 2], cast: [0, 2, 1, 3] } }, sum = {};
 for (const [name, o] of Object.entries(TABLES)) {
   const c = sum[name] = { hands: 0, mahj: 0, wall: 0, calls: 0, never: 0, both: 0, swaps: 0, blind: 0, again: 0, trades: 0, east: new Set() };
   for (let n = 0; n < 60; n++) {
-    let s = M.create({ seed: n * 97 + 5, level: any(['easy', 'normal', 'hard']), who: o.who.slice(), in: o.in && o.in.slice() }), i = 0; const total = [0, 0, 0, 0];
+    let s = M.create({ seed: n * 97 + 5, level: any(['easy', 'normal', 'hard']), who: o.who.slice(), in: o.in && o.in.slice(), cast: o.cast }), i = 0; const total = [0, 0, 0, 0];
     for (let hand = 0; hand < 2; hand++) {
       if (hand) { for (const p of T.people(s)) { assert(!T.allReady(s)); assert.strictEqual(T.act(s, p, { a: 'next' }).type, 'ready'); } assert(T.allReady(s)); const was = s.east; T.nextHand(s); assert.strictEqual(s.east, M.next(s, was)); assert(!T.allReady(s)); }
       c.east.add(s.east); const small = s.in.length < 4;

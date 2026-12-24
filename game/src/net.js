@@ -13,7 +13,7 @@ const Net = (() => {
   function settle(late) { if (up) state = 'on'; else if (state === 'trying' || noRoom) { const base = db && !barred; if (base && (noRoom || late)) state = 'on'; else if (!base && noRoom && (noBase || barred) || late) state = 'none'; } write(); tell(); }
   async function start(me) {
     id = me; if (state !== 'off') return; state = 'trying';
-    const use = App ? App.use : window.claude && window.claude.use; if (!use) { state = 'none'; return tell(); }
+    const use = /*[app]*/App.use/*[/app]*//*[claude]*/window.claude && window.claude.use/*[/claude]*/; if (!use) { state = 'none'; return tell(); }
     setTimeout(() => { slow = false; write(); }, 3000); setTimeout(() => { if (state === 'trying') settle(true); }, 7000);
     use('room').then(r => {
       const lost = () => { room = null; up = false; noRoom = true; inRoom.clear(); settle(); };

@@ -241,7 +241,7 @@ const Mahj = (() => {
   function next(s, p) { do p = (p + 1) % 4; while (!s.in.includes(p)); return p; }
 
   function create(o = {}) {
-    const s = { v: 1, card: CARD_ID, rnd: (o.seed ?? Math.floor(Math.random() * 2 ** 31)) | 0, level: o.level || 'normal', askAll: !!o.askAll, auto: !!o.auto, aim: -1, no: 0, scores: [0, 0, 0, 0], who: o.who || [1, 0, 0, 0], in: o.in || [0, 1, 2, 3] };
+    const s = { v: 1, card: CARD_ID, rnd: (o.seed ?? Math.floor(Math.random() * 2 ** 31)) | 0, level: o.level || 'normal', askAll: !!o.askAll, auto: !!o.auto, aim: -1, no: 0, scores: [0, 0, 0, 0], who: o.who || [1, 0, 0, 0], in: o.in || [0, 1, 2, 3], cast: o.cast }; // cast: which of Pearl, Gus and Bea sits in each seat, if not 1, 2 and 3
     s.east = s.in[Math.floor(rnd(s) * s.in.length)];
     deal(s);
     return s;
@@ -468,7 +468,7 @@ const Mahj = (() => {
   const TEMPER = [{ care: 1, greed: .2, call: 1 }, { care: 1.6, greed: .1, call: 1.1 }, { care: .6, greed: .75, call: 1.05 }, { care: .8, greed: .1, call: .9 }];
   function styleOf(s, p) {
     if (p === 0) return { noise: 0, care: .6, call: 1, greed: .2, slack: 3, know: s.aim >= 0 && closestOf(s, 0, s.aim)?.w > 0 ? CARD.map((_, i) => +(i === s.aim)) : s.know && s.know[0], ...(s.tune || {}) };
-    const l = LEVELS[s.level] || LEVELS.normal, t = TEMPER[p];
+    const l = LEVELS[s.level] || LEVELS.normal, t = TEMPER[s.cast ? s.cast[p] : p];
     return { noise: l.noise, care: l.care * t.care, call: l.call * t.call, greed: t.greed, slack: l.slack, know: s.know && s.know[p] };
   }
 

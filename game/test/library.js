@@ -1,6 +1,6 @@
 // The card database: add, edit, delete, and two devices sharing one account.
 const fs = require('fs'), path = require('path'), assert = require('assert');
-const src = ['card.js', 'engine.js', 'cards.js', 'store.js', 'library.js'].map(f => fs.readFileSync(path.join(__dirname, '../src', f), 'utf8')).join('\n').replace(/^if \(typeof module.*$/gm, '');
+const src = ['card.js', 'engine.js', 'cards.js', 'store.js', 'library.js'].map(f => fs.readFileSync(path.join(__dirname, '../src', f), 'utf8')).join('\n').replace(/^if \(typeof module.*$/gm, '').replace(/\/\*\[app\]\*\/[\s\S]*?\/\*\[\/app\]\*\//g, ''); // the test version, which keeps the cards in a database, too
 // a stand-in database with live updates
 function server() { const docs = new Map(), subs = new Set(); let slow = 0, fail = false, writes = 0;
   const push = () => subs.forEach(s => s()); return { docs, set fail(v) { fail = v; }, get writes() { return writes; },

@@ -1,5 +1,6 @@
 // The two switches: stopping when you can call (off unless you turn it on), and hints.
 // Uses real moments from simulated games: a computer player is about to throw the very tile you need.
+const { menu, start, over, back } = require('./nav.js');
 const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), assert = require('assert');
 const { M, T } = (() => { const src = ['card.js', 'engine.js', 'table.js'].map(f => fs.readFileSync(path.join(__dirname, '../src', f), 'utf8')).join('\n'), m = { exports: {} }; new Function('module', src)(m); return { M: m.exports.Mahj, T: m.exports.Table }; })();
 function moments() { // { win, good, bad }: the game just before the throw
@@ -23,7 +24,7 @@ function moments() { // { win, good, bad }: the game just before the throw
   const b = await chromium.launch({ executablePath: exe }), errs = [], at = moments(); assert(at.win && at.good && at.bad);
   async function page(g, prefs) {
     const c = await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: true, isMobile: +W < 700, deviceScaleFactor: 1.5 }), p = await c.newPage(); p.on('pageerror', e => errs.push(e.message + (e.stack || '').split('\n')[1]));
-    await p.goto('file://' + path.resolve('dist/index.html')); await p.evaluate(s => { localStorage.setItem('american-mahjong-1', s); }, JSON.stringify({ g, order: [], sortBy: 'suit', prefs: { sound: false, ...prefs }, stats: {} })); await p.reload();
+    await p.goto('file://' + path.resolve('dist/index.html')); await p.evaluate(s => { localStorage.setItem('american-mahjong-1', s); }, JSON.stringify({ g, order: [], sortBy: 'suit', when: Date.now(), prefs: { sound: false, calm: true, ...prefs }, stats: {} })); await p.reload();
     p.look = () => p.evaluate(() => ({ g: JSON.parse(localStorage['american-mahjong-1']).g, call: document.querySelector('#call').className, msg: document.querySelector('#msg').textContent, acts: [...document.querySelectorAll('#acts .btn')].map(b => b.textContent), hint: getComputedStyle(document.querySelector('#bHint')).display !== 'none' }));
     p.thrown = async n => { for (let i = 0; i < 300; i++) { const s = await p.look(); if (s.g.phase === 'claim' && s.g.discards.length > n) return s; await p.waitForTimeout(20); } throw new Error('nobody threw anything'); }; p.done = () => c.close(); return p;
   }
@@ -35,15 +36,15 @@ function moments() { // { win, good, bad }: the game just before the throw
   }
   { // switched off in the menu while the game is stopped, and on again
     const p = await page(at.good, { stop: true }), n = at.good.discards.length; await p.thrown(n); await p.waitForTimeout(600); assert.strictEqual((await p.look()).call, 'wait');
-    await p.tap('#bMenu'); await p.waitForTimeout(350); assert(await p.isVisible('#f-askAll')); await p.screenshot({ path: out + '-menu.png' }); await p.tap('#f-stop'); await p.waitForTimeout(80); assert.strictEqual(await p.locator('#f-askAll').count(), 0); assert.strictEqual(await p.evaluate(() => document.activeElement.id), 'f-stop');
-    await p.tap('#dMenu [data-close]'); await p.waitForTimeout(150); assert.strictEqual((await p.look()).call, 'open'); await p.waitForTimeout(1900); const t = await p.look(); assert(t.g.phase !== 'claim' || t.g.discards.length > n + 1); console.log('ok  switching it off lets go of the tile on the table, after the usual time'); await p.done();
+    await over(p, 'set'); assert(await p.isVisible('#f-askAll')); await p.screenshot({ path: out + '-menu.png' }); await p.tap('#f-stop'); await p.waitForTimeout(80); assert.strictEqual(await p.locator('#f-askAll').count(), 0); assert.strictEqual(await p.evaluate(() => document.activeElement.id), 'f-stop');
+    await back(p); assert.strictEqual((await p.look()).call, 'open'); await p.waitForTimeout(1900); const t = await p.look(); assert(t.g.phase !== 'claim' || t.g.discards.length > n + 1); console.log('ok  switching it off lets go of the tile on the table, after the usual time'); await p.done();
   }
   { // you can still win on it by pressing Call in time
     const p = await page(at.win, {}), n = at.win.discards.length; await p.thrown(n); await p.tap('#call'); await p.waitForTimeout(150); const t = await p.look(); assert(/Mahjong on/.test(t.msg)); await p.waitForTimeout(2500); assert.strictEqual((await p.look()).g.discards.length, n + 1); await p.tap('#acts .mahj'); await p.waitForTimeout(300); const u = await p.look(); assert.strictEqual(u.g.result.p, 0); console.log('ok  with stopping off, Call still takes your last tile'); await p.done();
   }
   { // hints
     const s = M.create({ seed: 5 }), p = await page(s, { hints: false }); await p.waitForTimeout(500); assert(!(await p.look()).hint); assert(!/Hint/.test(await p.textContent('#stage'))); assert(/away/.test(await p.textContent('#slip')), 'the coach is a switch of its own'); await p.screenshot({ path: out + '-nohints.png' });
-    await p.tap('#bMenu'); await p.waitForTimeout(350); await p.tap('#f-hints'); await p.tap('#f-coach'); await p.tap('#dMenu [data-close]'); await p.waitForTimeout(200); assert((await p.look()).hint); assert(/Tap Hint/.test(await p.textContent('#sign'))); assert(!/away/.test(await p.textContent('#slip'))); assert.strictEqual(await p.locator('.t.keep').count(), 0);
+    await over(p, 'set'); await p.tap('#f-hints'); await p.tap('#f-coach'); await back(p); await p.waitForTimeout(150); assert((await p.look()).hint); assert(/Tap Hint/.test(await p.textContent('#sign'))); assert(!/away/.test(await p.textContent('#slip'))); assert.strictEqual(await p.locator('.t.keep').count(), 0);
     await p.reload(); await p.waitForTimeout(500); assert((await p.look()).hint); assert(!/away/.test(await p.textContent('#slip'))); console.log('ok  Hints and Coach switch separately and are remembered'); await p.done();
   }
   console.log(errs.length ? 'ERRORS\n' + [...new Set(errs)].join('\n') : 'no errors'); await b.close(); if (errs.length) process.exit(1);

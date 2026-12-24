@@ -1,4 +1,5 @@
 // Plays the published page by touch. node test/play.js W H outPrefix [seed] [hands] [shots every nth move]
+const { menu, start, over, back } = require('./nav.js');
 const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path');
 (async () => {
   const [, , W, H, out, seed = 1, hands = 1, every = 0] = process.argv, sc = +process.env.SC || 1.6;
@@ -13,7 +14,7 @@ const { chromium } = require('playwright-core'), fs = require('fs'), path = requ
   if (process.env.OWN) await p.evaluate(s => { localStorage.setItem('american-mahjong-cards', JSON.stringify({ cards: [{ id: 'card', name: 'National', text: s, at: 1 }, { id: 'c1', name: 'Mine', text: s, at: 1 }] })); location.reload(); }, fs.readFileSync(process.env.OWN, 'utf8')), await p.waitForTimeout(400);
   let n = 0; const shot = async name => { await p.screenshot({ path: `${out}-${String(n++).padStart(2, '0')}-${name}.png` }); };
   const press = sel => p.evaluate(s => { const e = [...document.querySelectorAll(s)].find(x => !x.disabled); if (e) e.click(); return !!e; }, sel).catch(() => false);
-  await p.tap('#bStart'); await p.waitForTimeout(1500); await shot('deal');
+  await start(p); await p.waitForTimeout(1200); await shot('deal');
   const read = () => p.evaluate(() => ({ btn: [...document.querySelectorAll('#acts .btn')].map(b => [b.getAttribute('aria-label') || b.textContent, b.disabled]), msg: document.querySelector('#msg').textContent, end: document.querySelector('#dEnd').open, title: (document.querySelector('#rTitle') || {}).textContent, sign: getComputedStyle(document.querySelector('#sign')).display !== 'none' }));
   let done = 0, moves = 0, stuck = 0; const seen = {}, ends = {}, few = (k, n = 2) => (seen[k] = (seen[k] || 0) + 1) <= n;
   while (done < +hands) {

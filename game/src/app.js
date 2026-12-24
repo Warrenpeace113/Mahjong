@@ -1,5 +1,5 @@
 /* ---------- The phone app ----------
-   Inside Claude, the game reaches other phones through Claude. In the app it does so by itself, in two ways:
+   How the game reaches other phones, in two ways:
    phones on the same Wi-Fi talk to each other directly (Lan.java), and phones in different places go through
    free public relays on the internet, with everything locked by a code that one player gave the other.
    Both do one simple thing: what one phone says, the others hear. A message always says how things stand now,
@@ -11,7 +11,7 @@ const App = (() => {
   const BEAT = 4000, TWICE = 900, NEAR = 7000, GONE = 10000, KEY = 'american-mahjong-people';
   const sub = window.crypto && crypto.subtle, bytes = t => new TextEncoder().encode(t), some = n => crypto.getRandomValues(new Uint8Array(n)), hex = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
   const me = hex(some(8));             // new every time the game is opened
-  let changed = () => {};
+  let changed = () => {}, pictured = () => {};
   const ask = (what, ...a) => { try { return phone ? phone[what](...a) : undefined; } catch { return undefined; } };
   const told = {}, tell = (what, ...a) => { if (told[what] !== a.join()) { told[what] = a.join(); ask(what, ...a); } }; // only when it's news
 
@@ -157,7 +157,7 @@ const App = (() => {
   const rouse = () => { if (document.hidden || !onUp) return; for (const l of links) l.rouse(); if (mine) send(true); tend(); };
   document.addEventListener('visibilitychange', rouse); addEventListener('online', rouse);
 
-  /* What the game asks for the way it does inside Claude. Of the things it can ask for there, only the room is here. */
+  /* What the rest of the game (net.js) asks for: a room where every phone can leave a word and hear the others. */
   const here = { presence: async ({ mj }) => say(mj || null), onPeers: f => { onPeers = f; show(); }, onConnection: f => { onUp = f; wasUp = false; f(false); online = phone ? ask('online') !== false : navigator.onLine; if (phone) phone.join(me); settle(); tend(); } };
   return {
     use: async what => what === 'room' ? here : null, listen: f => { changed = f; },
@@ -165,6 +165,8 @@ const App = (() => {
     ways: () => ({ wifi, net: links.some(l => l.up) || online && !slow }), version: () => ask('version') || '',
     copy: async t => phone ? phone.copy(t) : navigator.clipboard.writeText(t), paste: () => ask('paste') || '', share: t => phone ? phone.share(t) : navigator.share && navigator.share({ text: t }).catch(() => {}),
     look: (top, bottom) => tell('look', top, bottom), guard: (top, bottom) => tell('guard', top, bottom), awake: on => tell('awake', on),
+    picture: snap => ask('picture', !!snap), pictures: f => { pictured = f; }, gotPicture: t => pictured(t), // a photo of yourself, from the camera or chosen. It comes as data:, or as a word on what went wrong
+    send: () => ask('send'),           // this app, as a file
     fromWifi: t => hear(t, 'wifi'), onWifi: on => { wifi = !!on; settle(); },
   };
 })();

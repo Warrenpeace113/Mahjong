@@ -31,5 +31,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- The camera puts a picture for the profile here, and the app can be sent to a friend from here -->
+        <provider
+            android:name=".Shelf"
+            android:authorities="${applicationId}.shelf"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 </manifest>

@@ -82,11 +82,13 @@ const Art = (() => {
   const miniFlower = b => `<g transform="translate(30 31) scale(1.450)">${b}</g><path d="M30 76c-12 0-17-5-19-13 11 0 18 4 19 13zM30 76c12 0 17-5 19-13-11 0-18 4-19 13z" fill="${G}"/>`;
 
   const sym = (id, body) => `<symbol id="${id}" viewBox="0 0 60 80">${body}</symbol>`;
-  const SETS = { classic: { full, mini, BLOOMS, flower, miniFlower, CAP } }, set = n => SETS[n] || (n === 'christmas' ? SETS.christmas = Christmas({ glyph, text, around, mid, small }) : SETS.classic);
+  const SETS = { classic: { full, mini, BLOOMS, flower, miniFlower, CAP, BIRD } }, set = n => SETS[n] || (n === 'christmas' ? SETS.christmas = Christmas({ glyph, text, around, mid, small }) : SETS.classic);
   /* Every face of a set, under the same names, so that putting in another set changes the tiles on the screen too */
-  const defs = name => { const { full, mini, BLOOMS, flower, miniFlower, CAP } = set(name);
+  const defs = name => { const { full, mini, BLOOMS, flower, miniFlower, CAP, BIRD } = set(name);
     return full.map((b, k) => k === 34 ? BLOOMS.map((x, i) => sym('f34' + 'abcd'[i], flower(x))).join('') : sym('f' + k, b)).join('') +
-      mini.map((b, k) => k === 34 ? BLOOMS.map((x, i) => sym('m34' + 'abcd'[i], miniFlower(x))).join('') : sym('m' + k, b)).join('') + sym('cap', CAP); };
+      mini.map((b, k) => k === 34 ? BLOOMS.map((x, i) => sym('m34' + 'abcd'[i], miniFlower(x))).join('') : sym('m' + k, b)).join('') + sym('cap', CAP) + sym('bird', BIRD) + BLOOMS.map((x, i) => `<symbol id="b${'abcd'[i]}" viewBox="-20 -20 40 40">${x}</symbol>`).join(''); };
+  /* One face of any set, to show it before it's chosen */
+  const one = (name, k) => { const { full, BLOOMS, flower } = set(name); return `<svg viewBox="0 0 60 80">${k === 34 ? flower(BLOOMS[0]) : full[k]}</svg>`; };
   const ref = (kind, mini, id = 0) => '#' + (mini ? 'm' : 'f') + kind + (kind === 34 ? 'abcd'[id % 4] : '');
 
   /* The three other players */
@@ -96,5 +98,5 @@ const Art = (() => {
     `<circle cx="20" cy="20" r="20" fill="#f28d7c"/>${[[20, 8, 7], [11, 11, 6.500], [29, 11, 6.500], [7.500, 19, 6], [32.500, 19, 6], [9, 27, 5.500], [31, 27, 5.500]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#4a2333"/>`).join('')}<path d="M4 42c1-9 8-11 16-11s15 2 16 11z" fill="#1f8f8a"/><ellipse cx="20" cy="20.500" rx="8.500" ry="9.800" fill="#9b6246"/><path d="M12 16c3-5 13-5 16 0-3-1-5-1.500-8-1.500s-5 .5-8 1.500z" fill="#4a2333"/><circle cx="16.500" cy="19.800" r="1.200" fill="${INK}"/><circle cx="23.500" cy="19.800" r="1.200" fill="${INK}"/><path d="M15.500 24.500q4.500 4.500 9 0z" fill="#fff"/><circle cx="11" cy="26" r="1.800" fill="#ffd36b"/><circle cx="29" cy="26" r="1.800" fill="#ffd36b"/>`,
   ];
   const face = p => `<svg viewBox="0 0 40 40" class="face" aria-hidden="true">${FACES[p]}</svg>`;
-  return { defs, ref, face };
+  return { defs, ref, face, one };
 })();
