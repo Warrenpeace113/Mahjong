@@ -19,6 +19,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.DisplayCutout;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -29,6 +30,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 
 import org.json.JSONObject;
 
@@ -44,6 +46,7 @@ public class MainActivity extends Activity {
     private static final long NAP = 3 * 60 * 1000;                      // how long a game goes on in the background, in ms
 
     private final Handler main = new Handler(Looper.getMainLooper());
+    private FrameLayout frame;
     private WebView web;
     private Keep keep;
     private Lan lan;
@@ -86,6 +89,18 @@ public class MainActivity extends Activity {
             hearing = w.createMulticastLock("mahjong"); // without it, a phone may not notice calls meant for everyone
             hearing.setReferenceCounted(false);
         }
+        frame = new FrameLayout(this);
+        if (Build.VERSION.SDK_INT >= 28) { // on its side, the game keeps clear of the camera, and the strip beside it takes the table's color
+            WindowManager.LayoutParams p = getWindow().getAttributes();
+            p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(p);
+            frame.setOnApplyWindowInsetsListener((v, in) -> {
+                DisplayCutout c = in.getDisplayCutout();
+                v.setPadding(c == null ? 0 : c.getSafeInsetLeft(), 0, c == null ? 0 : c.getSafeInsetRight(), 0);
+                return in;
+            });
+        }
+        setContentView(frame);
         int table = looks.getInt("table", Color.parseColor("#8c2147"));
         paint(table, table);
         show();
@@ -96,7 +111,8 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         web.setBackgroundColor(looks.getInt("table", Color.parseColor("#8c2147"))); // no white flash while the game opens
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        setContentView(web);
+        frame.removeAllViews();
+        frame.addView(web);
         if (old != null) old.destroy();
 
         WebSettings s = web.getSettings();
@@ -238,6 +254,7 @@ public class MainActivity extends Activity {
     private void paint(int top, int bottom) {
         Window w = getWindow();
         w.setBackgroundDrawable(new ColorDrawable(top));
+        frame.setBackgroundColor(top);
         w.setStatusBarColor(top);
         w.setNavigationBarColor(bottom);
         if (Build.VERSION.SDK_INT >= 29) w.setNavigationBarContrastEnforced(false);

@@ -6,9 +6,9 @@
    so one that is lost, late or doubled never matters.                                                     */
 const App = (() => {
   const phone = window.Phone || null;  // what the app around this page can do (MainActivity.java)
-  const RELAYS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+  const RELAYS = [['wss://broker.emqx.io:8084/mqtt'], ['wss://public.cloud.shiftr.io:443/', 'public', 'public'], ['wss://broker.hivemq.com:8884/mqtt']]; // free for anyone to use, some with a name and password everyone knows
   const LINKS = 2;                     // of these three, so that any two phones have one in common
-  const BEAT = 4000, NEAR = 7000, GONE = 10000, KEY = 'american-mahjong-people';
+  const BEAT = 4000, TWICE = 900, NEAR = 7000, GONE = 10000, KEY = 'american-mahjong-people';
   const sub = window.crypto && crypto.subtle, bytes = t => new TextEncoder().encode(t), some = n => crypto.getRandomValues(new Uint8Array(n)), hex = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
   const me = hex(some(8));             // new every time the game is opened
   let changed = () => {};
@@ -44,7 +44,7 @@ const App = (() => {
   function settle() { const up = wifi || links.some(l => l.up) || online && !rooms().length; if (onUp && up !== wasUp) onUp(wasUp = up); changed(); }
 
   /* ---------- What this phone says ---------- */
-  let mine = null, no = 0, sentAt = 0, soon = 0, answered = 0, hosted = '', room = ''; // room: the code whose room we talk in
+  let mine = null, no = 0, sentAt = 0, soon = 0, more = 0, answered = 0, hosted = '', room = ''; // room: the code whose room we talk in
   const tables = new Map();            // id of a table -> code of the phone that runs it
   const sits = (c, d) => Array.isArray(c.t.s) && c.t.s.some(x => x && x[1] === d);
   const partners = () => mine.t ? mine.t.s.filter(x => x && x[1] !== mine.d).map(x => x[1]) : [...peers.values()].filter(p => p.c && p.c.t && p.c.t.id === mine.j).map(p => p.c.d); // a guest talks to whoever runs the table
@@ -55,10 +55,11 @@ const App = (() => {
   /* Over Wi-Fi everything goes out right away. Through the relay it does when someone needs it there. Otherwise a table
      only gives a sign of life there now and then, so that a friend far away can still find it. */
   function send(beat) {
-    clearTimeout(soon); soon = 0; sentAt = Date.now(); const c = mine, over = !c || c.x, text = JSON.stringify({ v: 1, i: me, s: no, c, f: over ? undefined : own });
+    clearTimeout(soon); clearTimeout(more); soon = 0; sentAt = Date.now(); const c = mine, over = !c || c.x, text = JSON.stringify({ v: 1, i: me, s: no, c, f: over ? undefined : own });
     if (phone) phone.say(text);
     if (c) room = c.t || c.x === hosted ? own : tables.get(c.j || c.x) || '';
-    if (room && (over || c.t && (beat === true || !c.t.on) || !partners().every(near) || c.j && !partners().length)) whisper(room, text);
+    const needed = over || c.t && !c.t.on || !partners().every(near) || c.j && !partners().length; if (!room || !needed && !(c.t && beat === true)) return;
+    whisper(room, text); if (needed && beat !== true) more = setTimeout(whisper, TWICE, room, text); // relays do lose a message now and then
   }
   function hear(text, way) {
     let e; try { e = JSON.parse(text); } catch { return; }
@@ -100,14 +101,14 @@ const App = (() => {
      The little of MQTT 3.1.1 that this needs: connect, subscribe, publish without receipts, and a sign of life. */
   const packet = (head, ...parts) => { const body = parts.flatMap(p => [...p]), n = []; let l = body.length; do { n.push(l % 128 + (l > 127 ? 128 : 0)); l = Math.floor(l / 128); } while (l); return Uint8Array.from([head, ...n, ...body]); };
   const str = t => { const b = bytes(t); return [b.length >> 8, b.length & 255, ...b]; };
-  function relay(url) {
+  function relay([url, name, pass]) {
     let ws = null, buf = new Uint8Array(0), heard = 0, began = 0, fails = 0, rest = 0, due = 0, n = 0, topics = new Set(); // due: when an answer has to be here
     const put = b => { if (ws && ws.readyState === 1) ws.send(b); }, nth = () => { n = n % 65535 + 1; return [n >> 8, n & 255]; };
     const l = {
       up: false, busy: () => !!ws && !l.up && Date.now() - began < 5000, idle: () => !ws && Date.now() >= rest,
       start() {
-        const w = ws = new WebSocket(url, 'mqtt'); w.binaryType = 'arraybuffer'; began = heard = Date.now(); buf = new Uint8Array(0); topics = new Set(); due = began + 12000;
-        w.onopen = () => put(packet(0x10, str('MQTT'), [4, 2, 0, 50], str('amj' + hex(some(8)))));
+        const w = ws = new WebSocket(url, 'mqtt'); w.binaryType = 'arraybuffer'; began = heard = Date.now(); buf = new Uint8Array(0); topics = new Set(); due = began + 25000; // some take their time to let you in
+        w.onopen = () => put(packet(0x10, str('MQTT'), [4, name ? 0xC2 : 2, 0, 50], str('amj' + hex(some(8))), name ? [...str(name), ...str(pass)] : []));
         w.onmessage = e => { if (w !== ws || !(e.data instanceof ArrayBuffer)) return; heard = Date.now(); if (l.up) due = 0; const b = new Uint8Array(buf.length + e.data.byteLength); b.set(buf); b.set(new Uint8Array(e.data), buf.length); buf = b; read(); };
         w.onclose = w.onerror = () => { if (w === ws) l.stop(true); };
       },

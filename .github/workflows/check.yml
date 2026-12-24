@@ -45,15 +45,8 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: ${{ matrix.api }}
-          target: google_apis
-          arch: x86_64
-          profile: pixel_6
-          cores: 3
-          ram-size: 4096M
-          script: node check/device.js out
+      - name: Run it
+        run: check/emulator.sh ${{ matrix.api }} out
       - name: Keep the pictures and notes
         if: always()
         env:
@@ -79,7 +72,7 @@ jobs:
         run: |
           mkdir -p out /tmp/s
           (cd game && npm ci --no-audit --no-fund && python3 build.py)
-          node check/probe.js 4 2>&1 | tee out/probe.txt
+          node check/probe.js 2 2>&1 | tee out/probe.txt
           node check/relay.js 2>&1 | tee out/relays.txt
           cd game
           (REAL=1 timeout 200 node test/app.js codes || true) 2>&1 | tee ../out/codes.txt

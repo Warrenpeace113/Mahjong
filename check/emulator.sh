@@ -1,0 +1,15 @@
+#!/bin/bash
+# Starts an Android emulator and runs device.js on it: check/emulator.sh <API level> <folder for pictures and notes>
+API=$1; OUT=$2; mkdir -p "$OUT"
+export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
+IMAGE="system-images;android-$API;google_apis;x86_64"
+yes | sdkmanager --licenses > /dev/null 2>&1
+sdkmanager --install emulator platform-tools "$IMAGE" > "$OUT/sdk.txt" 2>&1 || { sdkmanager --list 2>/dev/null | grep "system-images;android-3[4-9]" > "$OUT/images.txt"; echo "no image for API $API" | tee "$OUT/notes.txt"; exit 1; }
+echo no | avdmanager create avd --force -n phone -k "$IMAGE" -d pixel_6 >> "$OUT/sdk.txt" 2>&1
+printf 'hw.cpu.ncore=%s\nhw.ramSize=4096\nhw.keyboard=no\ndisk.dataPartition.size=4096M\n' "$(nproc)" >> ~/.android/avd/phone.avd/config.ini
+emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -camera-back none -camera-front none > "$OUT/emulator.txt" 2>&1 &
+timeout 120 adb wait-for-device
+for i in $(seq 1 200); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done
+[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] || { echo "Android $API did not start" | tee "$OUT/notes.txt"; adb logcat -d | tail -300 > "$OUT/log.txt"; exit 1; }
+node check/device.js "$OUT"; R=$?
+adb emu kill > /dev/null 2>&1; exit $R
