@@ -13,6 +13,7 @@ const App = (() => {
   const me = hex(some(8));             // new every time the game is opened
   let changed = () => {};
   const ask = (what, ...a) => { try { return phone ? phone[what](...a) : undefined; } catch { return undefined; } };
+  const told = {}, tell = (what, ...a) => { if (told[what] !== a.join()) { told[what] = a.join(); ask(what, ...a); } }; // only when it's news
 
   /* ---------- Codes and people ----------
      Every phone has a code that stays the same. Whoever has it can find that phone's open tables from anywhere and
@@ -163,7 +164,7 @@ const App = (() => {
     code: () => pretty(own), people: () => people.map(p => ({ ...p, code: pretty(p.code) })), add, forget: t => forget(clean(t)), renew,
     ways: () => ({ wifi, net: links.some(l => l.up) || online && !slow }), version: () => ask('version') || '',
     copy: async t => phone ? phone.copy(t) : navigator.clipboard.writeText(t), paste: () => ask('paste') || '', share: t => phone ? phone.share(t) : navigator.share && navigator.share({ text: t }).catch(() => {}),
-    look: (top, bottom) => ask('look', top, bottom), guard: (top, bottom) => ask('guard', top, bottom), awake: on => ask('awake', on),
+    look: (top, bottom) => tell('look', top, bottom), guard: (top, bottom) => tell('guard', top, bottom), awake: on => tell('awake', on),
     fromWifi: t => hear(t, 'wifi'), onWifi: on => { wifi = !!on; settle(); },
   };
 })();

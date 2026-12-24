@@ -10,7 +10,7 @@ sdkmanager --install emulator platform-tools "$IMAGE" > "$OUT/sdk.txt" 2>&1 || {
 echo no | avdmanager create avd --force -n phone -k "$IMAGE" -d pixel_6 >> "$OUT/sdk.txt" 2>&1
 sed -i '/^hw.cpu.ncore\|^hw.ramSize\|^hw.keyboard=\|^disk.dataPartition.size/d' "$ANDROID_AVD_HOME/phone.avd/config.ini"
 printf 'hw.cpu.ncore=%s\nhw.ramSize=4096\nhw.keyboard=no\ndisk.dataPartition.size=4096M\n' "$(nproc)" >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
-emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -camera-back none -camera-front none > "$OUT/emulator.txt" 2>&1 &
+emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -camera-back none -camera-front none -dns-server 8.8.8.8,1.1.1.1 > "$OUT/emulator.txt" 2>&1 &
 E=$!; sleep 5; kill -0 $E 2>/dev/null || { echo "the emulator did not start" | tee "$OUT/notes.txt"; exit 1; }
 timeout 120 adb wait-for-device
 for i in $(seq 1 200); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done
