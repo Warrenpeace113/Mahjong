@@ -8,8 +8,9 @@ IMAGE="system-images;android-$API;google_apis;x86_64"
 yes | sdkmanager --licenses > /dev/null 2>&1
 sdkmanager --install emulator platform-tools "$IMAGE" > "$OUT/sdk.txt" 2>&1 || { sdkmanager --list 2>/dev/null | grep "system-images;android-3[4-9]" > "$OUT/images.txt"; echo "no image for API $API" | tee "$OUT/notes.txt"; exit 1; }
 echo no | avdmanager create avd --force -n phone -k "$IMAGE" -d pixel_6 >> "$OUT/sdk.txt" 2>&1
-sed -i '/^hw.cpu.ncore\|^hw.ramSize\|^hw.keyboard=\|^disk.dataPartition.size/d' "$ANDROID_AVD_HOME/phone.avd/config.ini"
-printf 'hw.cpu.ncore=%s\nhw.ramSize=4096\nhw.keyboard=no\ndisk.dataPartition.size=4096M\n' "$(nproc)" >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
+sed -i '/^hw.cpu.ncore\|^hw.ramSize\|^hw.keyboard=\|^hw.lcd\|^skin\|^disk.dataPartition.size/d' "$ANDROID_AVD_HOME/phone.avd/config.ini"
+printf 'hw.cpu.ncore=%s\nhw.ramSize=2816\nhw.keyboard=no\nhw.lcd.width=720\nhw.lcd.height=1600\nhw.lcd.density=280\ndisk.dataPartition.size=4096M\n' "$(nproc)" >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
+pkill -f gradle 2>/dev/null; echo "$(nproc) processors, $(free -m | awk '/Mem/{print $2" MB, "$7" MB free"}')" | tee "$OUT/host.txt" # GitHub's machine is small: with too large a phone inside, it runs out of memory
 emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -camera-back none -camera-front none -dns-server 8.8.8.8,1.1.1.1 > "$OUT/emulator.txt" 2>&1 &
 E=$!; sleep 5; kill -0 $E 2>/dev/null || { echo "the emulator did not start" | tee "$OUT/notes.txt"; exit 1; }
 timeout 120 adb wait-for-device
@@ -17,7 +18,7 @@ for i in $(seq 1 200); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null 
 [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] || { echo "Android $API did not start" | tee "$OUT/notes.txt"; timeout 20 adb logcat -d 2>&1 | tail -300 > "$OUT/log.txt"; exit 1; }
 # what the phone says, kept outside of it as it comes, in case it stops answering
 (while kill -0 $E 2>/dev/null; do adb logcat -v time 2>/dev/null; sleep 2; done > /tmp/live.txt) & L=$!
-(while kill -0 $E 2>/dev/null; do echo "$(date +%T) $(timeout 10 adb shell 'cat /proc/loadavg; grep -E "MemAvailable|SwapFree" /proc/meminfo' 2>&1 | tr -s ' \n' ' ') host $(cut -d' ' -f1 /proc/loadavg) $(ps -o rss= -p $E | awk '{print int($1/1024)}')MB"; sleep 15; done > "$OUT/load.txt") & M=$!
-timeout 2300 node check/device.js "$OUT"; R=$?
+(while kill -0 $E 2>/dev/null; do echo "$(date +%T) $(timeout 10 adb shell 'cat /proc/loadavg; grep -E "MemAvailable|SwapFree" /proc/meminfo' 2>&1 | tr -s ' \n' ' ') host $(cut -d' ' -f1 /proc/loadavg) $(ps -o rss= -p $E | awk '{print int($1/1024)}')MB of $(free -m | awk '/Mem/{print $7}') free"; sleep 15; done > "$OUT/load.txt") & M=$!
+timeout 1200 node check/device.js "$OUT"; R=$?
 kill $L $M 2>/dev/null; tail -n 2500 /tmp/live.txt | cut -c1-400 > "$OUT/live.txt"; grep -E "ANR in|FATAL|Fatal signal|lowmemorykiller|Out of memory|died|onRenderProcessGone|warrenpeace" /tmp/live.txt | tail -n 400 | cut -c1-300 > "$OUT/trouble.txt"
 timeout 20 adb emu kill > /dev/null 2>&1; exit $R

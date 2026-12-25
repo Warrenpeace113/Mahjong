@@ -13,7 +13,7 @@ android {
         // Every build gets a higher number than the ones before it, wherever it is made, so new APKs install as updates:
         // the minutes since the start of 2026.
         versionCode(((System.currentTimeMillis() - 1767225600000L).intdiv(60000)) as Integer)
-        versionName "1.0 (${new Date().format('d MMM yyyy')})"
+        versionName "1.1 (${new Date().format('d MMM yyyy')})"
     }
 
     // A fixed key so every build can update the app already on your phone.
