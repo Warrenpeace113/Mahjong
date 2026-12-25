@@ -15,6 +15,7 @@
   for (const what of ['join', 'near', 'say', 'copy', 'share', 'send', 'picture', 'look', 'guard', 'awake', 'settings']) Phone[what] = (...a) => tell(what, ...a);
   if (now.kind === 'iPhone') Phone.buzz = ms => tell('buzz', ms); // an iPad can't
   try { navigator.audioSession.type = 'ambient'; } catch { /* that's how it is anyway */ } // the tiles don't stop your music, and keep still when the iPhone is on silent
-  // the keyboard is here and the page is smaller: what you're writing in stays in sight
-  addEventListener('resize', () => { const e = document.activeElement; if (e && /^(INPUT|TEXTAREA)$/.test(e.nodeName)) requestAnimationFrame(() => e.scrollIntoView({ block: 'nearest' })); });
+  // The keyboard is here and the page is smaller: what you're writing in stays in sight. More than once, because iOS moves things around, too, while the keyboard comes up
+  const show = () => { const e = document.activeElement; if (e && /^(INPUT|TEXTAREA)$/.test(e.nodeName) && e.type !== 'radio' && e.type !== 'checkbox') e.scrollIntoView({ block: 'center' }); };
+  addEventListener('resize', () => { for (const ms of [0, 120, 400]) setTimeout(show, ms); });
 })
