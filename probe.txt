@@ -1,0 +1,14 @@
+wss://broker.emqx.io:8084/mqtt {"open":516,"welcome":846,"code":0,"listening":965,"granted":0,"echo":1083}
+wss://broker.emqx.io:8084/mqtt {"open":400,"welcome":723,"code":0,"listening":839,"granted":0,"echo":955}
+wss://broker.hivemq.com:8884/mqtt {"open":594,"welcome":5119,"code":0,"listening":5255,"granted":0,"echo":5390}
+wss://broker.hivemq.com:8884/mqtt {"open":539,"welcome":4812,"code":0,"listening":4948,"granted":0,"echo":5083}
+wss://test.mosquitto.org:8081/mqtt {"open":887,"welcome":1043,"code":0,"listening":1259,"granted":0,"echo":1486}
+wss://test.mosquitto.org:8081/mqtt {"open":459,"welcome":601,"code":0,"listening":759,"granted":0,"echo":899}
+wss://test.mosquitto.org:8081/ {"open":425,"welcome":565,"code":0,"listening":707,"granted":0,"echo":847}
+wss://test.mosquitto.org:8081/ {"open":424,"welcome":564,"code":0,"listening":704,"granted":0,"echo":844}
+wss://mqtt.eclipseprojects.io:443/mqtt {"end":"closed 1006 "}
+wss://mqtt.eclipseprojects.io:443/mqtt {"end":"closed 1006 "}
+wss://public.cloud.shiftr.io:443/ {"open":686,"welcome":821,"code":0,"listening":960,"granted":0,"echo":1098}
+wss://public.cloud.shiftr.io:443/ {"open":589,"welcome":722,"code":0,"listening":859,"granted":0,"echo":998}
+wss://mqtt-dashboard.com:8884/mqtt {"open":587,"welcome":725,"code":0,"listening":861,"granted":0,"echo":997}
+wss://mqtt-dashboard.com:8884/mqtt {"open":601,"welcome":2250,"code":0,"listening":2451,"granted":0,"echo":2592}

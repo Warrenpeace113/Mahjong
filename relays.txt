@@ -1,0 +1,21 @@
+wss://broker.emqx.io:8084/mqtt found after 1883 ms; 60 of 60 messages of 3400 bytes arrived; half of them within 137 ms, the slowest took 140 ms
+  0.2s open after 182 ms 
+  0.4s answer after 386 ms 20020000
+  0.5s answer after 449 ms 9003000100
+  1.4s open after 391 ms 
+  1.7s answer after 715 ms 20020000
+  1.9s answer after 861 ms 9003000100
+wss://public.cloud.shiftr.io:443/ found after 1883 ms; 60 of 60 messages of 3400 bytes arrived; half of them within 140 ms, the slowest took 160 ms
+  23.2s open after 608 ms 
+  23.3s answer after 740 ms 20020000
+  23.5s answer after 905 ms 900300010030
+  24.1s open after 581 ms 
+  24.3s answer after 714 ms 20020000
+  24.4s answer after 881 ms 900300010030
+wss://broker.hivemq.com:8884/mqtt found after 4637 ms; 60 of 60 messages of 3400 bytes arrived; half of them within 138 ms, the slowest took 213 ms
+  45.7s open after 654 ms 
+  46.5s open after 406 ms 
+  48.8s answer after 3737 ms 20020000
+  49.0s answer after 3920 ms 9003000100
+  49.6s answer after 3469 ms 20020000
+  49.7s answer after 3631 ms 9003000100

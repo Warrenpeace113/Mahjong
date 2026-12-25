@@ -1,0 +1,3 @@
+one on one: {"seen":[{"drew early":48,"moves":65,"pressed Call":16,"nevermind":14,"took":2,"joker":1,"hands":1},{"moves":65,"drew early":46,"pressed Call":19,"took":2,"nevermind":17,"joker":3,"hands":1}],"checks":121}
+ok  duel: 443 table cards, nothing hidden in the open, largest 1804 bytes, 111 s
+no errors
