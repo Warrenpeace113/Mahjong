@@ -1,0 +1,16 @@
+name: Probe
+on: { push: { branches: [probe] } }
+permissions: { contents: write }
+jobs:
+  probe:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: |
+          cd game && npm ci --no-audit --no-fund && python3 build.py && npm install --no-save --no-audit --no-fund playwright-core@1.33.0 && npx --yes playwright@1.33.0 install --with-deps webkit > /tmp/i.txt 2>&1; mkdir -p /tmp/out; node ../probe.js 2>&1 | tee /tmp/out/notes.txt
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cd /tmp/out && git init -q -b results && git add -A && git -c user.name=check -c user.email=check@localhost commit -qm "${{ github.sha }}" --allow-empty && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/results-probe
