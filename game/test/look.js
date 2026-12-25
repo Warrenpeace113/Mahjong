@@ -1,10 +1,9 @@
 // Opens each sheet in the middle of a hand. node test/look.js W H out seed
 const { menu, start, over, back } = require('./nav.js');
-const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright-core'), { exe } = require('./bus.js'), fs = require('fs'), path = require('path');
 (async () => {
-  const [, , W, H, out, seed = 1] = process.argv, root = '/opt/pw-browsers', dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d));
-  const exe = ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync) || '/usr/bin/google-chrome';
-  const b = await chromium.launch({ executablePath: exe }), c = await b.newContext({ viewport: { width: +W, height: +H }, deviceScaleFactor: +process.env.SC || 1.6, hasTouch: true }), p = await c.newPage();
+  const [, , W, H, out, seed = 1] = process.argv;
+  const b = await chromium.launch({ executablePath: exe() }), c = await b.newContext({ viewport: { width: +W, height: +H }, deviceScaleFactor: +process.env.SC || 1.6, hasTouch: true }), p = await c.newPage();
   p.on('pageerror', e => console.log('ERROR', e.message, (e.stack || '').split('\n')[1])); p.on('console', m => m.type() === 'error' && console.log('console', m.text()));
   await p.addInitScript(s => { let r = s * 7919 + 13; Math.random = () => (r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff; }, +seed);
   await p.goto('file://' + path.resolve('dist/index.html')); await p.waitForTimeout(300);

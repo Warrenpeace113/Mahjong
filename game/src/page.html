@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1<!--[app]-->,maximum-scale=1,user-scalable=no<!--[/app]-->,viewport-fit=cover">
 <title>American mahjong</title>
 <!--[claude]--><meta name="claude:search" content="A playable American mahjong (mah jongg) game for one to four people: against computer players, passing one phone around, or online with a phone each. Two can play one on one by the League’s rules. Charleston, calls, joker trades, and an original card of 44 hands, or a card of your own read from a picture. Cream and butterscotch tiles on a cranberry card table, with optional hints and coach, three difficulty levels, scores and a how-to-play guide. Made for phones and wide screens."><!--[/claude]--><!--[app]-->%%CSP%%<!--[/app]-->
 <style>
 @font-face{font-family:Capra;src:url(data:font/woff2;base64,%%CAPRA%%) format('woff2')}
 @font-face{font-family:Jost;font-weight:100 900;src:url(data:font/woff2;base64,%%JOST%%) format('woff2')}
 /* One palette in both themes: a cranberry vinyl card table and butterscotch Bakelite */
-:root{color-scheme:only light;--table:#8c2147;--deep:#651431;--well:#4b0d24;--cream:#fff6df;--ink:#2b1722;--butter:#f3b34c;--edge:#b8741a;--teal:#7fd8cf;--paper:#fffdf8;--rule:#e7dccb;--dim:#6b5560;--a:#b84d08;--b:#6a3fa0;--c:#0b7780}
+:root{color-scheme:only light;--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--table:#8c2147;--deep:#651431;--well:#4b0d24;--cream:#fff6df;--ink:#2b1722;--butter:#f3b34c;--edge:#b8741a;--teal:#7fd8cf;--paper:#fffdf8;--rule:#e7dccb;--dim:#6b5560;--a:#b84d08;--b:#6a3fa0;--c:#0b7780}
 :root,[data-faces=classic]{--face:#fff6df;--rim:#dd9a35;--back:linear-gradient(135deg,#f6bd5c,#dd9128 60%,#eaa53a);--lining:#f8ecd0;--gloss:#ffe3a94d;--hair:#0000}
 [data-faces=christmas]{--face:#fbfcf8;--rim:#17693f;--back:linear-gradient(90deg,#0000 39%,#d92b3a 0 61%,#0000 0),linear-gradient(#0000 41%,#d92b3a 0 59%,#0000 0),linear-gradient(135deg,#2a8a58,#17693f 60%,#1f7a4b);--lining:#fbfcf8;--gloss:#ffffff2e;--hair:#17693f33}
 :root[data-table=turquoise]{--table:#14686f;--deep:#0b4a51;--well:#07353b;--teal:#ffc9b8}
@@ -18,7 +18,7 @@
 :root[data-table=evergreen]{--table:#1f5b41;--deep:#123b2a;--well:#0b281c}
 :root[data-table=plum]{--table:#5b3271;--deep:#3b1d4c;--well:#291235}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--deep);color:var(--cream);font:500 16px/1.45 Jost,Futura,"Century Gothic",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
 h1,h2,h3,p{margin:0}h1,h2,h3,.cap{font-family:Capra,"Cooper Black",Georgia,serif;font-weight:400;line-height:1.08}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
@@ -40,7 +40,7 @@ text{font-family:Capra,"Cooper Black",serif;font-weight:400}text.tn{font-family:
 <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 
 <style>
-#app{height:100%;max-width:1180px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);user-select:none;-webkit-user-select:none}
+#app{height:100%;max-width:1180px;margin:auto;display:flex;flex-direction:column;padding:var(--st) var(--sr) var(--sb) var(--sl);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #bar{display:flex;align-items:stretch;gap:8px;padding:8px 8px 6px;flex:none}
 .ic{flex:none;width:46px;min-height:46px;border-radius:13px;display:grid;place-items:center;background:#ffffff1c}
 .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -139,7 +139,7 @@ dialog::backdrop{background:#1d0711a8}
 @media(min-width:720px) and (min-height:560px){dialog{margin:auto;border-radius:24px}}
 dialog>header{display:flex;align-items:center;gap:8px;padding:14px 12px 10px 20px;flex:none}dialog>header h2{flex:1;font-size:27px}
 dialog .ic{background:#2b172212;width:44px;min-height:44px}
-.body{overflow:auto;overscroll-behavior:contain;padding:0 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.body{overflow:auto;overscroll-behavior:contain;padding:0 20px 24px}.body:last-child{padding-bottom:calc(24px + var(--sb))}
 dialog .btn.soft{background:#2b172214;color:var(--ink)}dialog .btn:disabled{color:var(--dim);background:#2b172210}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-radius:13px;background:#00000038;padding:4px;border:0;margin:0}
 .seg label{position:relative;text-align:center;font-weight:600}.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -166,7 +166,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px 0;border-bottom:1px 
 .prize{display:flex;align-items:center;gap:13px;--w:39px;background:#f3b34c40;border-radius:16px;padding:10px 14px 12px;margin-bottom:9px;animation:sitin .6s cubic-bezier(.3,1.500,.4,1) .35s both}.prize p{font-size:15px;line-height:1.3;color:var(--dim)}.prize b{display:block;font:400 19px/1.15 Capra,serif;color:var(--ink)}
 .stand{display:flex;justify-content:center;gap:7px;padding:7px 0 14px}.stand p{flex:1;max-width:112px;display:grid;justify-items:center;gap:1px;text-align:center;font-size:14.500px;font-weight:600;line-height:1.2}.stand .face{width:48px;margin-bottom:3px}.stand b{font:400 21px/1.1 Capra,serif}.stand span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stand .me .face{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--butter)}#menu>.go{width:100%;min-height:58px;font:400 24px/1 Capra,serif}#menu .pair{padding:12px 0 0}#menu .pair.two{grid-template-columns:1fr 1fr;gap:9px;padding:9px 0 6px}#rWin h2{font-size:clamp(26px,7.6vw,34px)}#rWin p{font-size:16px;line-height:1.35;margin-top:4px}
 #rHand{background:#2b17220d;border-radius:16px;padding:13px 14px 16px;display:grid;gap:9px;margin-bottom:8px}#rHand .pat{font-size:21px}#rHand>p{font-size:15px;color:var(--dim)}#rHand>p b{color:var(--ink);font-weight:650}#rHand .sets{--w:clamp(25px,7.2vw,36px)}
-.foot{flex:none;display:flex;gap:10px;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px))}.foot .btn{flex:1;padding:0 10px}.foot .soft{font-size:16px}.foot .go{flex:1.7}
+.foot{flex:none;display:flex;gap:10px;padding:10px 16px calc(14px + var(--sb))}.foot .btn{flex:1;padding:0 10px}.foot .soft{font-size:16px}.foot .go{flex:1.7}
 .pat .any{text-decoration:underline dotted 2px;text-underline-offset:.16em}
 #own{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:14px}#own:empty{display:none}#own p{font-size:16px;line-height:1.42;max-width:60ch}#own small{font-size:14px;color:var(--dim);line-height:1.35}#own .row{display:flex;gap:9px;flex-wrap:wrap}#own .row .btn{flex:1 1 30%;padding:0 10px;font-size:16px;white-space:nowrap}
 .why{font-size:15px;font-weight:600;min-height:22px;margin-top:8px}

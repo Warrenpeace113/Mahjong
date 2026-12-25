@@ -1,11 +1,9 @@
 // Plays the published page by touch. node test/play.js W H outPrefix [seed] [hands] [shots every nth move]
 const { menu, start, over, back } = require('./nav.js');
-const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright-core'), { exe } = require('./bus.js'), fs = require('fs'), path = require('path');
 (async () => {
   const [, , W, H, out, seed = 1, hands = 1, every = 0] = process.argv, sc = +process.env.SC || 1.6;
-  const root = '/opt/pw-browsers', dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d));
-  const exe = ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync) || '/usr/bin/google-chrome';
-  const b = await chromium.launch({ executablePath: exe }), c = await b.newContext({ viewport: { width: +W, height: +H }, deviceScaleFactor: sc, hasTouch: true, isMobile: +W < 700 }), p = await c.newPage();
+  const b = await chromium.launch({ executablePath: exe() }), c = await b.newContext({ viewport: { width: +W, height: +H }, deviceScaleFactor: sc, hasTouch: true, isMobile: +W < 700 }), p = await c.newPage();
   const errs = []; p.on('pageerror', e => errs.push(e.message + (e.stack || '').split('\n')[1])); p.on('console', m => m.type() === 'error' && errs.push('console: ' + m.text()));
   await p.addInitScript(s => { let r = s * 7919 + 13; Math.random = () => (r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff; }, +seed);
   if (process.env.RUSH) await p.addInitScript(k => { const o = window.setTimeout; window.setTimeout = (f, ms, ...a) => o(f, ms * k, ...a); }, +process.env.RUSH);

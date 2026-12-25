@@ -1,11 +1,11 @@
 // Filling a card from a photo, with a stand-in for Claude that answers slowly: node test/picture.js W H OUTPREFIX
 // Needs photos: node test/photo/print.js 99 /tmp/ph/look && node test/photo/print.js 11 /tmp/ph/card && python3 -I test/photo/snap.py /tmp/ph/look /tmp/ph/demo
 const nav = require('./nav.js'), { menu, over, back } = nav;
-const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), assert = require('assert');
+const { chromium } = require('playwright-core'), { exe } = require('./bus.js'), fs = require('fs'), path = require('path'), assert = require('assert');
 const TRUTH = fs.readFileSync('/tmp/ph/look.txt', 'utf8'), PIC = n => `/tmp/ph/demo/${n}.jpg`;
 (async () => {
-  const [, , W = 393, H = 760, out = '/tmp/ph/u'] = process.argv, root = '/opt/pw-browsers', dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d));
-  const exe = ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync), b = await chromium.launch({ executablePath: exe }), errs = [];
+  const [, , W = 393, H = 760, out = '/tmp/ph/u'] = process.argv;
+  const b = await chromium.launch({ executablePath: exe() }), errs = [];
   const start = async (o = {}) => {
     const c = await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: !o.mouse, isMobile: !o.mouse && +W < 700, deviceScaleFactor: 1.5 }), p = await c.newPage(), docs = new Map(o.docs || []);
     p.on('pageerror', e => errs.push(e.message + (e.stack || '').split('\n')[1])); p.on('console', m => m.type() === 'error' && errs.push(m.text()));

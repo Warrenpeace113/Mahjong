@@ -1,11 +1,10 @@
 // One phone, passed around: whole hands for two people with two computer players, two alone, three and four.
 // node test/onephone.js W H outPrefix [seed]
 const { menu, start, over, back } = require('./nav.js');
-const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), assert = require('assert');
+const { chromium } = require('playwright-core'), { exe } = require('./bus.js'), fs = require('fs'), path = require('path'), assert = require('assert');
 (async () => {
-  const [, , W = 393, H = 760, out = '/tmp/op', seed = 1] = process.argv, root = '/opt/pw-browsers', dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d));
-  const exe = ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync) || '/usr/bin/google-chrome';
-  const b = await chromium.launch({ executablePath: exe }), errs = []; let r = seed * 7919 + 1; const rand = k => (r = (r * 1103515245 + 12345) & 0x7fffffff, (r >> 8) % k);
+  const [, , W = 393, H = 760, out = '/tmp/op', seed = 1] = process.argv;
+  const b = await chromium.launch({ executablePath: exe() }), errs = []; let r = seed * 7919 + 1; const rand = k => (r = (r * 1103515245 + 12345) & 0x7fffffff, (r >> 8) % k);
   const GAMES = [['two', ['Ana', 'Bob'], 4], ['duel', ['Ana', 'Bob'], 2], ['three', ['Ana', '', 'Christopherson'], 3], ['four', ['Ana', 'Bob', 'Cy', 'Di'], 4], ['mixed', ['Ana', 'Bob'], 3]].filter(x => !process.env.ONLY || process.env.ONLY === x[0]);
   for (const [game, names, seats] of GAMES) {
     const c = await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: true, isMobile: +W < 700, deviceScaleFactor: 1.5 }), p = await c.newPage(); p.on('pageerror', e => errs.push(game + ': ' + e.message + (e.stack || '').split('\n')[1])); p.on('console', m => m.type() === 'error' && errs.push('console: ' + m.text()));

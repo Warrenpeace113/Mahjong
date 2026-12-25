@@ -25,12 +25,17 @@ import java.util.Map;
  * Phones on the same Wi-Fi, or on one phone's hotspot. Each one calls out every two seconds. Whoever hears it
  * connects, and from then on what one phone says, the others hear. A text always says how things stand now, so only
  * the newest one counts. Plain java.net, so it can be tried out on a computer.
+ *
+ * iPhones may not call out to everyone. They look for a sign instead, which MainActivity puts up, and then connect to the
+ * door it names. See Lan.swift.
  */
 final class Lan {
     interface Ear {
         void heard(String text);
         /** Whether there is a network that other phones could be on. */
         void wifi(boolean on);
+        /** Where others can come in: a port, or 0 when the door is shut. */
+        void door(int port);
     }
 
     /** Which network to go through: when the Wi-Fi has no internet, Android would send everything over mobile data. */
@@ -68,6 +73,7 @@ final class Lan {
 
     synchronized void stop() {
         round++;
+        if (port != 0) ear.door(0);
         port = 0;
         for (Closeable c : open.values()) shut(c);
         open.clear();
@@ -168,6 +174,7 @@ final class Lan {
                 s.bind(new InetSocketAddress(0), 16);
                 if (!keep("door", s, r)) return;
                 port = s.getLocalPort();
+                ear.door(port);
                 while (r == round) {
                     Socket k = s.accept();
                     int n;

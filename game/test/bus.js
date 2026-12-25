@@ -1,7 +1,7 @@
 // Stand-ins for the room and the database, so that several separate browsers can meet: each "phone" is its own
 // browser context with its own storage, and everything between them goes through here, with some delay.
 const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path');
-const exe = () => { const root = '/opt/pw-browsers'; if (!fs.existsSync(root)) return '/usr/bin/google-chrome'; const dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d)); return ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync) || '/usr/bin/google-chrome'; };
+const exe = () => { const root = '/opt/pw-browsers'; if (process.platform === 'darwin') return '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'; if (!fs.existsSync(root)) return '/usr/bin/google-chrome'; const dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d)); return ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync) || '/usr/bin/google-chrome'; };
 const INIT = o => {
   if (o.rush) { const t = window.setTimeout; window.setTimeout = (f, ms, ...a) => t(f, ms > 90 ? ms * o.rush : ms, ...a); } // the game's pauses, shortened
   if (o.none) return;

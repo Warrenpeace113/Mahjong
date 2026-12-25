@@ -1,10 +1,8 @@
 // Drag to arrange, flick to throw, reload mid-hand, keyboard, and speed on a slow phone.
 const { menu, start, over, back } = require('./nav.js');
-const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), assert = require('assert');
+const { chromium } = require('playwright-core'), { exe } = require('./bus.js'), fs = require('fs'), path = require('path'), assert = require('assert');
 (async () => {
-  const root = '/opt/pw-browsers', dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d));
-  const exe = ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync) || '/usr/bin/google-chrome';
-  const b = await chromium.launch({ executablePath: exe }), c = await b.newContext({ viewport: { width: 412, height: 820 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1.5 }), p = await c.newPage(), errs = [];
+  const b = await chromium.launch({ executablePath: exe() }), c = await b.newContext({ viewport: { width: 412, height: 820 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1.5 }), p = await c.newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message)); const cdp = await c.newCDPSession(p);
   await p.addInitScript(() => { let r = 4242; Math.random = () => (r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff; });
   await p.goto('file://' + path.resolve('dist/index.html')); await p.waitForTimeout(300); await start(p); await p.waitForTimeout(1200);

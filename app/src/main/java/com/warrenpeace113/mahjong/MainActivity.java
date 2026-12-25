@@ -19,6 +19,8 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.Uri;
+import android.net.nsd.NsdManager;
+import android.net.nsd.NsdServiceInfo;
 import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -64,6 +66,7 @@ public class MainActivity extends Activity {
     private ConnectivityManager net;
     private ClipboardManager clip;
     private WifiManager.MulticastLock hearing;
+    private NsdManager.RegistrationListener sign;                        // that this phone is here, for iPhones on the same Wi-Fi
     private SharedPreferences looks;
     private volatile String id = "";
     private boolean asleep;
@@ -84,6 +87,9 @@ public class MainActivity extends Activity {
 
             @Override
             public void wifi(boolean on) { tell("onWifi", String.valueOf(on)); }
+
+            @Override
+            public void door(int port) { main.post(() -> sign(port)); }
         }, new Lan.Way() {
             @Override
             public void pick(DatagramSocket s) throws IOException {
@@ -381,6 +387,38 @@ public class MainActivity extends Activity {
         if (on) lan.start(id); else lan.stop();
     }
 
+    /** iPhones can't hear the calls that Android phones make. They look for a sign like this one, and connect to the port on it. */
+    private void sign(int port) {
+        NsdManager m = (NsdManager) getSystemService(NSD_SERVICE);
+        if (m == null) return;
+        try {
+            if (sign != null) m.unregisterService(sign);
+        } catch (IllegalArgumentException e) { /* it never went up */ }
+        sign = null;
+        if (port == 0 || id.isEmpty()) return;
+        NsdServiceInfo i = new NsdServiceInfo();
+        i.setServiceName(id + "-a"); // the end says that it's an Android phone, which doesn't look for signs itself
+        i.setServiceType("_amjong._tcp");
+        i.setPort(port);
+        NsdManager.RegistrationListener l = new NsdManager.RegistrationListener() {
+            @Override
+            public void onServiceRegistered(NsdServiceInfo info) { }
+
+            @Override
+            public void onRegistrationFailed(NsdServiceInfo info, int error) { if (sign == this) sign = null; }
+
+            @Override
+            public void onServiceUnregistered(NsdServiceInfo info) { }
+
+            @Override
+            public void onUnregistrationFailed(NsdServiceInfo info, int error) { }
+        };
+        try {
+            m.registerService(i, NsdManager.PROTOCOL_DNS_SD, l);
+            sign = l;
+        } catch (RuntimeException e) { /* then iPhones find this phone through the internet */ }
+    }
+
     /* ---------- Coming and going ---------- */
 
     private final Runnable nap = () -> {
@@ -412,6 +450,7 @@ public class MainActivity extends Activity {
     protected void onDestroy() {
         main.removeCallbacksAndMessages(null);
         listen(false);
+        sign(0);
         if (asleep) web.resumeTimers(); // this one is shared by everything in the app
         web.destroy();
         web = null;

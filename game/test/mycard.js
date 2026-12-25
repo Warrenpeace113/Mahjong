@@ -1,12 +1,11 @@
 // National, House and Custom on a phone screen: fill National, make, edit, copy, rename and delete custom cards, play from each, reload, and the account copy.
 const { menu, start, over, back } = require('./nav.js');
-const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), assert = require('assert');
+const { chromium } = require('playwright-core'), { exe } = require('./bus.js'), fs = require('fs'), path = require('path'), assert = require('assert');
 const house = (() => { const src = ['card.js', 'engine.js', 'cards.js'].map(f => fs.readFileSync(path.join(__dirname, '../src', f), 'utf8')).join('\n'), m = { exports: {} }; new Function('module', src)(m); return m.exports; })();
 const LINES = (a, b) => house.Cards.write(house.HOUSE.lines.slice(a, b).map(h => ({ ...h, x: 'any', sec: house.HOUSE.sections[h.s], name: '' })));
 (async () => {
-  const [, , W = 393, H = 760, out = '/tmp/m'] = process.argv, root = '/opt/pw-browsers', dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d));
-  const exe = ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync) || '/usr/bin/google-chrome';
-  const b = await chromium.launch({ executablePath: exe }), c = await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: true, isMobile: +W < 700, deviceScaleFactor: 1.5 }), p = await c.newPage(), errs = [];
+  const [, , W = 393, H = 760, out = '/tmp/m'] = process.argv;
+  const b = await chromium.launch({ executablePath: exe() }), c = await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: true, isMobile: +W < 700, deviceScaleFactor: 1.5 }), p = await c.newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message + (e.stack || '').split('\n')[1])); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
   // a stand-in account database outside the page, so it survives reloads
   const docs = new Map(); await p.exposeFunction('dbAll', () => [...docs]); await p.exposeFunction('dbSet', (id, v) => { docs.set(id, v); }); await p.exposeFunction('dbDel', id => { docs.delete(id); });

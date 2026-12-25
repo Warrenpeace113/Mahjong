@@ -193,7 +193,8 @@
     return { out: outs(prefs.mseats), card: prefs.card, s };
   }
   const GLOBE = '<svg viewBox="0 0 40 30" class="wic" aria-hidden="true"><circle cx="20" cy="15" r="12"/><path d="M8 15h24M20 3c-4.500 3.500-6 7.500-6 12s1.500 8.500 6 12c4.500-3.500 6-7.500 6-12s-1.500-8.500-6-12z"/></svg>', SOFA = '<svg viewBox="0 0 40 30" class="wic" aria-hidden="true"><rect x="6" y="4" width="11" height="22" rx="2.500"/><rect x="23" y="4" width="11" height="22" rx="2.500"/><path d="M10 22.500h3M27 22.500h3"/></svg>';
-  function drawMulti() { if (each() || T) Net.start(myId); page('multi', 'Multiplayer', '<div id="who"></div>'); drawTable(); }
+  const reach = () => { if (each() || T) { Net.start(myId); if (App) App.near(); } };
+  function drawMulti() { reach(); page('multi', 'Multiplayer', '<div id="who"></div>'); drawTable(); }
   function drawTable(there) { // there: what changed is on the screen already, such as a name being typed
     if (!pg('multi').firstChild) return; const box = $('who'), foot = pg('multi').querySelector('footer'), st = Net.state(); let h = '', f = '', title = 'Multiplayer';
     const seats = grp('Players', pick('m-mseats', prefs.mseats, [[4, B('4 players'), S('Full table')], [3, B('3 players'), S('Three-handed')], [2, B('1 v 1'), S('One on one')]])) , game = `${seats}${cardPick()}<div id="gBots"${T ? prefs.mseats === 2 ? ' hidden' : '' : !each() && mates().length === prefs.mseats - 1 || each() && prefs.mseats === 2 ? ' hidden' : ''}>${levelPick('Computer players')}</div>`;
@@ -209,7 +210,7 @@ ${grp('Where is everyone?', pick('m-where', prefs.where, [['local', SOFA, B('Loc
         h += grp('Who else is here?', `<div id="folk">${l.map((v, i) => `<div class="mate"><input id="fk${i + 1}" data-folk="${i}" type="text" maxlength="14" autocomplete="off" value="${esc(v)}" placeholder="Player ${i + 2}" aria-label="Name of player ${i + 2}">${l.length > 1 ? `<button class="ic" data-drop="${i}" aria-label="Remove player ${i + 2}">${X}</button>` : ''}</div>`).join('')}</div>${l.length < prefs.mseats - 1 ? '<button class="lnk" data-tb="more">Add a player</button>' : ''}<p>Everyone’s tiles stay covered until the phone is in their hands.</p>`);
         f = `<p>${ending('solo')}</p><button class="btn go" data-tb="phone">Deal</button>`;
       } else {
-        h += st === 'none' && !tables.length ? `<p class="said" role="status">/*[app]*/This phone has no connection right now. Join a Wi-Fi, or share one phone./*[/app]*//*[claude]*/The game can’t reach other phones from here. Share one phone, or open the game while signed in./*[/claude]*/</p>` : App && prefs.where === 'online' ? farAway() : tables.length ? '' : `<p class="say" role="status">${st === 'on' ? 'No open tables right now. One of you opens a table, and the others sit down at it from their own phones.' : 'Looking for open tables…'}</p>`;
+        h += st === 'none' && !tables.length ? `<p class="said" role="status">/*[app]*/This phone has no connection right now. Join a Wi-Fi, or share one phone./*[/app]*//*[claude]*/The game can’t reach other phones from here. Share one phone, or open the game while signed in./*[/claude]*/</p>` : App && prefs.where === 'online' ? farAway() : tables.length ? '' : shutOut() || `<p class="say" role="status">${st === 'on' ? 'No open tables right now. One of you opens a table, and the others sit down at it from their own phones.' : 'Looking for open tables…'}</p>`;
         f = st === 'none' ? '' : `<p>${ending('table')}</p><button class="btn go" data-tb="host">Open a table</button>`;
       }
       h += game;
@@ -222,7 +223,7 @@ ${grp('Where is everyone?', pick('m-where', prefs.where, [['local', SOFA, B('Loc
   function drawLobby(game) {
     if (hosting()) {
       const n = FULL.filter(p => T.seats[p]).length, need = prefs.mseats === 2 && n < 2;
-      return { title: 'Your table', h: `${tablePic(multiPic())}<p class="say big" role="status">${n > 1 ? 'Deal when everyone is here.' : /*[app]*/inviting()/*[/app]*//*[claude]*/'Now open the game on the other phone and go to Multiplayer. Your table shows up there.'/*[/claude]*/}</p>${App && n < prefs.mseats && !T.on ? codeBox() : ''}${game}${chosen() && playable() ? '<p class="say">The others see the hands on your card while you play. They aren’t saved on their phones.</p>' : ''}`,
+      return { title: 'Your table', h: `${tablePic(multiPic())}<p class="say big" role="status">${n > 1 ? 'Deal when everyone is here.' : /*[app]*/inviting()/*[/app]*//*[claude]*/'Now open the game on the other phone and go to Multiplayer. Your table shows up there.'/*[/claude]*/}</p>${App && n < prefs.mseats && !T.on ? shutOut() + codeBox() : ''}${game}${chosen() && playable() ? '<p class="say">The others see the hands on your card while you play. They aren’t saved on their phones.</p>' : ''}`,
         f: `<button class="btn" data-tb="leave">Close table</button><button class="btn go" data-tb="deal"${need ? ' disabled' : ''}>${need ? 'Waiting' : 'Deal'}</button>` };
     }
     const w = esc(T.who), said = T.full ? '<p class="said" role="status">Every seat is taken.</p>' : T.old ? `<p class="said" role="status">The two phones have different versions of the game. /*[app]*/Install the newest one on both/*[/app]*//*[claude]*/Close it on both, open it again/*[/claude]*/, and sit down once more.</p>`/*[claude]*/ : T.seat < 0 && Net.barred() ? `<p class="said" role="status">You can see this table but not sit down yet. ${w || 'Whoever sent you the game'} needs to share it with you as an Editor.</p>`/*[/claude]*/
@@ -230,9 +231,11 @@ ${grp('Where is everyone?', pick('m-where', prefs.where, [['local', SOFA, B('Loc
     const deals = T.seat >= 0 && !T.full && !T.old ? `<p class="say mid-t">${w} picked ${T.cd === 'national' ? 'the National card' : T.cd === 'custom' ? `a card called ${esc(T.nm) || 'Custom'}` : 'the House card'}, for ${['', '', 'one on one', 'three players', 'four players'][T.of || 4]}.</p><div class="two"><button class="btn" data-open="dHelp">How to play</button><button class="btn" data-go="me">Your profile</button></div>` : '';
     return { title: T.who ? `${esc(T.who)}’s table` : 'The table', h: tablePic(multiPic()) + said + deals, f: '<button class="btn" data-tb="leave">Leave the table</button>' };
   }
+  /* An iPhone asks its owner once whether the game may look for phones nearby. After a no, only its settings can change that. */
+  const shutOut = () => App && App.ways().barred ? `<div class="said" role="status">This ${App.kind()} keeps the game from finding phones on the same Wi-Fi. In Settings, turn on Local Network for Mahjong. <button class="lnk" data-tb="settings">Open Settings</button></div>` : '';
   function inviting() {
     const w = App.ways(), met = App.people().length, same = 'Open Mahjong on the other phone. On the same Wi-Fi, your table shows up there on its own.', known = 'Phones you’ve played with see it from anywhere. Someone new needs your code once.';
-    return w.wifi ? `${same} ${!w.net ? 'There’s no internet right now, so nobody else can join.' : met ? known : 'From somewhere else, they need your code once.'}` : !w.net ? 'This phone has no connection right now. Join a Wi-Fi first.' : met ? known : 'This phone isn’t on Wi-Fi, so the other person needs your code once.';
+    return w.barred && w.net ? met ? known : 'The other person needs your code once.' : w.wifi ? `${same} ${!w.net ? 'There’s no internet right now, so nobody else can join.' : met ? known : 'From somewhere else, they need your code once.'}` : !w.net ? 'This phone has no connection right now. Join a Wi-Fi first.' : met ? known : 'This phone isn’t on Wi-Fi, so the other person needs your code once.';
   }
   /* The app: finding each other from different places (see app.js) */
   let codeIn = '', codeSaid = '';
@@ -288,8 +291,8 @@ ${grp('Table', `<div class="tabpick">${TABLES.map(([v, t, k]) => `<label><input 
     const away = kind === 'guest' && started;
     page('set', 'Settings', `${away ? '' : grp('Speed', pick('speed', prefs.speed, [['slow', B('Slow')], ['normal', B('Normal')], ['fast', B('Fast')]]))}
 ${grp('Help while you play', `<div class="box">${flip('hints', 'Hints', 'The Hint button suggests what to pass, throw or call.')}${flip('coach', 'Coach', 'Shows your best bet and underlines the tiles that fit it.')}${flip('stop', 'Stop when I can call', prefs.stop ? 'The game waits when a call would help you.' : 'The game keeps moving, even when someone throws your last tile. Watch for it and press Call.')}${prefs.stop ? flip('askAll', 'Stop for every legal call', 'Even the ones that don’t help you.') : ''}</div>`)}
-${grp('Sound and motion', `<div class="box">${flip('sound', 'Sound', 'Tile clacks and chimes.')}${flip('buzz', 'Vibration', 'A nudge when something needs you.')}${flip('calm', 'Less motion', 'The menus change without the show.')}</div>`)}
-<div class="box"><button class="line-b" data-open="dHelp">How to play</button>/*[app]*/<button class="line-b" data-tell>Send the app to a friend<small>They open the file on their Android phone to install it.</small></button>/*[/app]*/</div><p class="say mid-t">/*[app]*/Version ${esc(App.version())}/*[/app]*//*[claude]*/Test version, %%DAY%%/*[/claude]*/</p>`);
+${grp('Sound and motion', `<div class="box">${flip('sound', 'Sound', 'Tile clacks and chimes.')}${App && !App.buzzes() ? '' : flip('buzz', 'Vibration', 'A nudge when something needs you.')}${flip('calm', 'Less motion', 'The menus change without the show.')}</div>`)}
+<div class="box"><button class="line-b" data-open="dHelp">How to play</button>/*[app]*/${App.kind() && !App.link() ? '' : `<button class="line-b" data-tell>Send the app to a friend<small>${App.kind() ? 'They get a link that opens on their iPhone.' : 'They open the file on their Android phone to install it.'}</small></button>`}/*[/app]*/</div><p class="say mid-t">/*[app]*/Version ${esc(App.version())}/*[/app]*//*[claude]*/Test version, %%DAY%%/*[/claude]*/</p>`);
   }
 
   /* ---------- Your profile ---------- */
@@ -332,7 +335,7 @@ ${stats.hands ? '<button class="lnk mid-t" data-wipe>Start my record over</butto
     if (d.trophy) { const t = TROPHIES.find(x => x[0] === d.trophy), got = (stats.got || {})[t[0]]; $('trophyIs').innerHTML = `<b>${t[2]}.</b> ${t[3]}${got ? ` You did it on ${day(got)}.` : ''}`; Snd.soft(); return move(b, [{ transform: 'rotate(-9deg) scale(1.1)' }, { transform: 'none' }], { duration: 400 }); }
     if (d.wipe !== undefined) { if (twice(b, 'Tap again. This can’t be undone.')) { Object.assign(stats, { hands: 0, wins: 0, streak: 0, longest: 0, best: 0, bestName: '', won: {}, got: {} }); save(); drawMe(); toastHome('Your record starts fresh.'); } return; }
 /*[app]*/    if (d.tell !== undefined) return App.send();
-/*[/app]*/    const what = d.tb; if (what === 'send') return App.share(`Let’s play mahjong! In the Mahjong app, tap Multiplayer, then Online, and add my code: ${App.code()}`); if (what === 'code') return addCode(); if (what === 'renew') { if (twice(b, 'Tap again. The old code stops working.')) App.renew(); return; }
+/*[/app]*/    const what = d.tb; if (what === 'send') return App.share(`Let’s play mahjong! In the Mahjong app, tap Multiplayer, then Online, and add my code: ${App.code()}`); if (what === 'settings') return App.settings(); if (what === 'code') return addCode(); if (what === 'renew') { if (twice(b, 'Tap again. The old code stops working.')) App.renew(); return; }
     if (what === 'more') { prefs.mates = [...mates(), '']; drawTable(); return $('fk' + mates().length).focus(); } if (what === 'phone') return startPhone(); if (what === 'host') return openTable(); if (what === 'deal') return startTable(); if (what === 'leave') return leaveTable();
   });
   $('home').addEventListener('input', e => { const t = e.target; if (t.id === 'fkCode') codeIn = t.value; else if (t.dataset.folk) { const l = mates(); l[t.dataset.folk] = t.value; prefs.mates = l; } else if (t.id === 'fkMe' || t.id === 'meName') { prefs.name = t.value.trimStart(); if (T) publish(); } else return; if (at === 'multi') { drawTable(true); setPic(multiPic()); } });
@@ -344,7 +347,7 @@ ${stats.hands ? '<button class="lnk mid-t" data-wipe>Start my record over</butto
     if (t.name === 'm-rival') { prefs.rival = +v; setPic(soloPic()); setTimeout(() => speak(2, LINES[2][+v]), 380); }
     if (t.name === 'm-level') { prefs.level = v; if (at === 'solo') chat(v); if (kind === 'host') share(); }
     if (t.name === 'm-card') { prefs.card = v; if (v !== 'house') Library.connect(); setPic(at === 'solo' ? soloPic() : multiPic()); }
-    if (t.name === 'm-mseats') prefs.mseats = +v; if (t.name === 'm-where') { prefs.where = v; } if (t.name === 'm-party') prefs.party = v; if (at === 'multi') { if (each()) Net.start(myId); if (/m-(mseats|where|party|card)/.test(t.name)) { if (hosting()) { if (t.name === 'm-mseats') reseat(); else publish(); } drawTable(); } }
+    if (t.name === 'm-mseats') prefs.mseats = +v; if (t.name === 'm-where') { prefs.where = v; } if (t.name === 'm-party') prefs.party = v; if (at === 'multi') { reach(); if (/m-(mseats|where|party|card)/.test(t.name)) { if (hosting()) { if (t.name === 'm-mseats') reseat(); else publish(); } drawTable(); } }
     if (t.name === 'speed') prefs.speed = v; if (t.name === 'table') { const r = t.closest('label').querySelector('i').getBoundingClientRect(); prefs.table = v; repaint(r); } if (t.name === 'tiles') { prefs.tiles = v; redress(apply); }
     if (t.name !== 'tiles') apply(); if (g && over) render(); if (kind === 'host') { poke(); share(); } save();
   });
@@ -353,7 +356,7 @@ ${stats.hands ? '<button class="lnk mid-t" data-wipe>Start my record over</butto
 /*[claude]*/  for (const f of ['fFace', 'fFaceSnap']) $(f).onchange = e => { const l = e.target.files; if (l.length) takeFace(l[0]); e.target.value = ''; };
 /*[/claude]*//*[app]*/  App.pictures(t => {
     if (/^data:/.test(t)) return void takeFace(new Blob([Uint8Array.from(atob(t.slice(t.indexOf(',') + 1)), c => c.charCodeAt(0))], { type: 'image/jpeg' }));
-    told = t === 'no camera' ? 'There’s no camera app here to take a photo with. Choose one instead.' : t === 'no pictures' ? 'There’s no app here to choose a photo with.' : 'That picture couldn’t be opened. Choose another one.'; if (at === 'me') drawMe();
+    told = t === 'camera off' ? `The camera is turned off for Mahjong. Turn it on in the ${App.kind()}’s Settings, or choose a photo instead.` : t === 'no camera' ? 'There’s no camera app here to take a photo with. Choose one instead.' : t === 'no pictures' ? 'There’s no app here to choose a photo with.' : 'That picture couldn’t be opened. Choose another one.'; if (at === 'me') drawMe();
   });
 /*[/app]*/  function toastHome(s) { const t = $('toast2'); t.textContent = s; t.classList.add('on'); clearTimeout(t.t); t.t = setTimeout(() => t.classList.remove('on'), 1700 + s.length * 42); }
   addEventListener('resize', () => { if (at === 'title' && !$('home').hidden && !turning) drawTitle(); });
