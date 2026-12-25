@@ -46,7 +46,7 @@ jobs:
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest Mahjong.apk \
             --title "Mahjong $(cat VERSION) (build ${{ github.run_number }})" \
-            --notes "On your Android phone, download Mahjong.apk and open it to install or update. iPhones get the app through TestFlight."
+            --notes "On your Android phone, download Mahjong.apk and open it to install or update. How the app gets onto iPhones is in README.md."
 
   iphone:
     runs-on: macos-26
