@@ -1,5 +1,5 @@
 /* ---------- The screen: everything you see and touch ---------- */
-{
+(() => { // a function, not just a block: in one of those, Safari before iOS 17 loses sight of what is declared around its functions
   const M = Mahj, { KIND, JOKER, FLOWER } = M;
   const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const BOTS = ['', 'Pearl', 'Gus', 'Bea'], KEY = 'american-mahjong-1', FULL = [0, 1, 2, 3];
@@ -1294,4 +1294,4 @@ ${away ? `<div class="opt"><b>${host}’s table</b><small>${host}’s phone runs
   if (hot && hot.snapshot) hot.snapshot(keepOpen);
   if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
 /*[/claude]*//*[app]*/  boot({});
-/*[/app]*/}
+/*[/app]*/})();

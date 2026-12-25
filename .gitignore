@@ -6,3 +6,6 @@ local.properties
 .idea/
 game/node_modules/
 game/dist/
+Mahjong.ipa
+Mahjong.apk
+ios/**/xcuserdata/
