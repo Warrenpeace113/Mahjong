@@ -1,0 +1,9 @@
+ui at 239513 end 404936 " if (g && started) render(); }).observe(stage);\n  boot({});\n}\n</script>\n</"
+WebKit 16.4
+plain               none Can't find variable: prefs ReferenceError: Can't find variable: prefs     at boot (http://127.0.0.1:41973/:3336:51)
+in a function       p-title 
+strict function     p-title 
+var prefs           none Can't find variable: stats ReferenceError: Can't find variable: stats     at boot (http://127.0.0.1:41973/:3336:78)
+let prefs           none Can't find variable: prefs ReferenceError: Can't find variable: prefs     at boot (http://127.0.0.1:41973/:3336:51)
+boot as const       none Can't find variable: pg ReferenceError: Can't find variable: pg     at homeState (http://127.0.0.1:41973/:3041:17) | ReferenceError: Can't find variable: T Unhandled Promise Rejection: ReferenceError: Can't find variable: T     at meet (http://127.0.0.1:41973/:2800:99)
+no kind of boot     none Can't find variable: prefs ReferenceError: Can't find variable: prefs     at boot (http://127.0.0.1:41973/:3336:51)
