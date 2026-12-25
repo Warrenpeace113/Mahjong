@@ -5,7 +5,8 @@
   const HUES = { solo: '#f3b34c', multi: '#7fd0c8', cards: '#ffe6b3', looks: '#f5937f', set: '#b9a3e3' };
   const DRAW = { title: () => drawTitle(), main: () => drawMain(), solo: () => drawSolo(), multi: () => drawMulti(), cards: () => drawCards(), looks: () => drawLooks(), me: () => drawMe(), set: () => drawSet() };
   let at = 'title', trail = [], turning = false, over = false; // at: the screen that shows. trail: how we got there. over: the menus lie on top of a match
-  const pg = id => $('p-' + id), still = () => prefs.calm || matchMedia('(prefers-reduced-motion:reduce)').matches, pause = ms => new Promise(r => setTimeout(r, ms));
+  const pg = id => $('p-' + id), still = () => prefs.calm || document.hidden || matchMedia('(prefers-reduced-motion:reduce)').matches, // nothing moves while nobody can see it, and nothing would ever finish moving
+    done = (a, ms) => Promise.race([a.finished, pause(ms)]).catch(() => {}),  pause = ms => new Promise(r => setTimeout(r, ms));
   const hue = id => id === 'me' ? faceHue() : HUES[id] || getComputedStyle(document.documentElement).getPropertyValue('--table').trim();
   const SPRING = 'cubic-bezier(.25,1.4,.4,1)', GLIDE = 'cubic-bezier(.45,.05,.2,1)', move = (e, frames, o) => e.animate(frames, { fill: 'backwards', easing: SPRING, ...o });
 
@@ -38,12 +39,12 @@
     const r = tile.getBoundingClientRect(), W = innerWidth, H = innerHeight, f = $('flip'), e = document.createElement('div'), dx = W / 2 - r.left - r.width / 2, dy = H / 2 - r.top - r.height / 2, s = dx >= 0 ? 1 : -1, sx = W / r.width * 1.07, sy = H / r.height * 1.07;
     e.className = 'fl'; e.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; e.innerHTML = `<div class="${tile.className}">${tile.innerHTML}</div><div class="fb" style="background:${hue(id)}"></div>`; f.hidden = false; f.append(e); tile.style.visibility = 'hidden';
     const t = (k, a, m) => `translate(${dx * k}px,${dy * k}px) rotateY(${a * s}deg) scale(${1 + (sx - 1) * m},${1 + (sy - 1) * m})`, frames = [{ transform: t(0, 0, 0) }, { offset: .16, transform: t(.02, -9, .05) }, { offset: .56, transform: t(.55, 92, .3) }, { transform: t(1, 180, 1) }];
-    const a = e.animate(frames, { duration: out ? 620 : 520, easing: GLIDE, direction: out ? 'normal' : 'reverse', fill: 'both' }); try { await (out ? Promise.race([a.finished, pause(540)]) : a.finished); } catch { /* the screen was closed */ } // the last bit of growing happens off the screen
+    const a = e.animate(frames, { duration: out ? 620 : 520, easing: GLIDE, direction: out ? 'normal' : 'reverse', fill: 'both' }); await done(a, out ? 540 : 700); // the last bit of growing happens off the screen
     tile.style.visibility = '';
   }
   async function disc(x, y, color, out) {
     const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) * 1.04, f = $('flip'), e = document.createElement('div'); e.className = 'disc'; e.style.cssText = `left:${x - 200}px;top:${y - 200}px;width:400px;height:400px;background:${color}`; f.hidden = false; f.append(e);
-    try { await e.animate([{ transform: 'scale(0)' }, { transform: `scale(${R / 200})` }], { duration: out ? 430 : 360, easing: out ? 'cubic-bezier(.4,0,.6,1)' : 'cubic-bezier(.4,0,.7,1)', direction: out ? 'normal' : 'reverse', fill: 'both' }).finished; } catch { /* closed */ }
+    await done(e.animate([{ transform: 'scale(0)' }, { transform: `scale(${R / 200})` }], { duration: out ? 430 : 360, easing: out ? 'cubic-bezier(.4,0,.6,1)' : 'cubic-bezier(.4,0,.7,1)', direction: out ? 'normal' : 'reverse', fill: 'both' }), 700);
   }
   /* What is on a screen lands on it piece by piece, like tiles being dealt */
   function dealIn(id) {
@@ -127,7 +128,7 @@
   /* From a menu to the table: its color spreads from where you are, and then the tiles are dealt */
   async function ontoTable(x, y, then) {
     if (turning) return; if (still()) return then(); turning = true; Snd.slide(); await disc(x, y, getComputedStyle(document.documentElement).getPropertyValue('--deep').trim(), true); turning = false; const f = $('flip'); f.innerHTML = '<div style="position:absolute;inset:0;background:var(--deep)"></div>';
-    then(); if ($('home').hidden) try { await f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease-out' }).finished; } catch { /* closed */ } f.hidden = true; f.textContent = '';
+    then(); if ($('home').hidden) await done(f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease-out' }), 500); f.hidden = true; f.textContent = '';
   }
   const midTable = () => { const e = document.querySelector('.felt'), r = e && e.getBoundingClientRect(); return r && r.width ? [r.left + r.width / 2, r.top + r.height / 2] : [innerWidth / 2, innerHeight / 2]; };
 
