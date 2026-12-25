@@ -36,13 +36,21 @@ final class Finger: XCTestCase {
         let app = XCUIApplication(bundleIdentifier: o["app"] as? String ?? "com.warrenpeace113.mahjong"), text = o["text"] as? String ?? ""
         let n = { (k: String, or: Double) in (o[k] as? NSNumber)?.doubleValue ?? or }
         let spot = { (x: String, y: String) in app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: n(x, 0), dy: n(y, 0))) }
-        switch o["do"] as? String ?? "" {
+        let what = o["do"] as? String ?? ""
+        if what == "launch" { // the test has to start an app itself to be able to touch it
+            app.launchEnvironment = o["with"] as? [String: String] ?? [:]
+            app.launch()
+            return true
+        }
+        if what.isEmpty { return "ready" }
+        if !["open", "home", "turn"].contains(what), app.state != .runningForeground { return "it isn't in front" }
+        switch what {
         case "tap": spot("x", "y").tap()
         case "press": spot("x", "y").press(forDuration: n("s", 1))
         case "drag": spot("x", "y").press(forDuration: n("s", 0.05), thenDragTo: spot("x2", "y2"), withVelocity: XCUIGestureVelocity(rawValue: CGFloat(n("v", 500))), thenHoldForDuration: 0.1)
         case "type": app.typeText(text)
         case "button", "any": // by its name
-            let kind: XCUIElement.ElementType = o["do"] as? String == "any" ? .any : .button
+            let kind: XCUIElement.ElementType = what == "any" ? .any : .button
             let e = app.descendants(matching: kind).matching(NSPredicate(format: "label ==[c] %@ OR identifier ==[c] %@", text, text)).firstMatch
             if !e.waitForExistence(timeout: n("s", 5)) { return false }
             e.tap()

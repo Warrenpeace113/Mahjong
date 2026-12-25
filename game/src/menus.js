@@ -318,7 +318,7 @@ ${stats.hands ? '<button class="lnk mid-t" data-wipe>Start my record over</butto
   async function takeFace(file) {
     try {
       const p = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => createImageBitmap(file)), w = p.width, h = p.height, s = Math.min(w, h), y = h > w ? (h - w) * .32 : 0, draw = n => { const c = document.createElement('canvas'); c.width = c.height = n; const k = c.getContext('2d'); k.imageSmoothingQuality = 'high'; k.fillStyle = '#fff'; k.fillRect(0, 0, n, n); k.drawImage(p, (w - s) / 2, y, s, s, 0, 0, n, n); return c; };
-      const big = draw(320).toDataURL('image/jpeg', .82); let small = ''; for (const [n, q] of [[80, .6], [72, .5], [64, .45], [56, .4], [48, .35]]) { const c = draw(n); small = c.toDataURL('image/webp', q); if (!small.startsWith('data:image/webp')) small = c.toDataURL('image/jpeg', q); if (small.length <= 1700) break; }
+      const big = draw(320).toDataURL('image/jpeg', .82); let small = ''; for (const [n, q] of [[80, .6], [72, .5], [64, .45], [56, .4], [48, .35], [40, .3], [32, .25]]) { const c = draw(n); small = c.toDataURL('image/webp', q); if (!small.startsWith('data:image/webp')) small = c.toDataURL('image/jpeg', q); if (small.length <= 1700) break; }
       if (p.close) p.close(); photo = { big, small }; Store.set(FACE, JSON.stringify(photo)); told = ''; setFace('photo'); if (at === 'me') $('faceTold').textContent = FACETOLD;
     } catch { told = 'That picture couldn’t be opened. Choose a JPEG or PNG.'; if (at === 'me') drawMe(); }
   }

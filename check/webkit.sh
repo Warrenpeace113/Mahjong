@@ -8,7 +8,8 @@ mkdir -p /tmp/s; BAD=0
 try() { echo "== $*"; timeout 420 "$@" 2>&1 | tail -60; [ "${PIPESTATUS[0]}" = 0 ] || { BAD=1; echo "== that failed"; }; }
 {
   node -e "require('playwright-core').webkit.launch().then(async b => { console.log('WebKit', b.version()); await b.close(); })"
-  export PAGE=dist/app.html
+  mkdir -p dist/open && sed 's/<meta http-equiv="Content-Security-Policy"[^>]*>//' dist/app.html > dist/open/app.html # its rules keep Playwright's own scripts out, too
+  export PAGE=dist/open/app.html
   KIND=iPhone try node -r ./test/webkit.js test/menus.js
   KIND=iPad try node -r ./test/webkit.js test/menus.js ways keys solo
   unset PAGE; try node -r ./test/webkit.js test/menus.js profile
