@@ -2,20 +2,33 @@
 // Needs adb, and the three APKs from "gradle assembleRelease assembleDebug assembleTwin".
 const { execFileSync } = require('child_process'), fs = require('fs'), path = require('path'), assert = require('assert'), WebSocket = require('../game/node_modules/ws');
 const out = path.resolve(process.argv[2] || 'out'), APK = path.join(__dirname, '../app/build/outputs/apk'), APP = 'com.warrenpeace113.mahjong', wait = ms => new Promise(r => setTimeout(r, ms));
-fs.mkdirSync(out, { recursive: true }); const notes = [], say = t => { console.log(t); notes.push(t); fs.writeFileSync(out + '/notes.txt', notes.join('\n') + '\n'); };
-const raw = (...a) => execFileSync('adb', a, { maxBuffer: 5e7 }), adb = (...a) => raw(...a).toString(), sh = c => adb('shell', c).trim(), cap = () => raw('exec-out', 'screencap', '-p');
-/* A picture once the screen has stopped changing: an emulator without a graphics card is seconds behind. The menus never stand still, so there it only waits a little (most) */
-async function shot(n, most = 14) { let was = cap(); for (let i = 0; i < most; i++) { await wait(900); const now = cap(); if (now.equals(was) && i > 1) break; was = now; } fs.writeFileSync(`${out}/${n}.png`, was); }
+const T0 = Date.now(), clock = () => ((Date.now() - T0) / 1000).toFixed(0).padStart(4) + ' s  '; fs.mkdirSync(out, { recursive: true }); const notes = [], say = t => { console.log(t); notes.push(clock() + t); fs.writeFileSync(out + '/notes.txt', notes.join('\n') + '\n'); };
+/* A busy emulator sometimes drops off the line for a moment. Then it's picked up again and asked once more */
+const run = (a, ms = 120000) => execFileSync('adb', a, { maxBuffer: 5e7, timeout: ms, stdio: ['ignore', 'pipe', 'pipe'] });
+function raw(...a) { for (let i = 0; ; i++) try { return run(a); } catch (e) { const why = String(e.stderr || '') + e.message; if (i > 3 || !/device offline|no devices|device .{0,30}not found|: closed|ETIMEDOUT/.test(why)) throw e; say('the phone dropped off the line: ' + why.trim().split('\n').pop().slice(0, 120)); try { run(['reconnect', 'offline'], 20000); } catch { /* it may not know this one */ } try { run(['wait-for-device'], 60000); } catch { /* the next try tells */ } } }
+const adb = (...a) => raw(...a).toString(), sh = c => adb('shell', c).trim();
+/* The emulator takes the picture itself, so the phone inside has no work with it */
+function cap() {
+  const d = fs.mkdtempSync('/tmp/cap-'); try { run(['emu', 'screenrecord', 'screenshot', d], 20000); const f = fs.readdirSync(d).filter(x => /png$/.test(x))[0]; if (f) { const b = fs.readFileSync(path.join(d, f)); if (b.length > 1000) return b; } } catch { /* an older emulator */ } finally { fs.rmSync(d, { recursive: true, force: true }); }
+  return raw('exec-out', 'screencap', '-p');
+}
+/* A picture once the screen has stopped changing: an emulator without a graphics card is seconds behind. The menus never stand still, so there one is enough (most) */
+async function shot(n, most = 9) { if (most < 5) { await wait(1500); return fs.writeFileSync(`${out}/${n}.png`, cap()); } let was = cap(); for (let i = 0; i < most; i++) { await wait(1100); const now = cap(); if (now.equals(was) && i > 0) break; was = now; } fs.writeFileSync(`${out}/${n}.png`, was); }
 const front = () => (sh('dumpsys activity activities | grep -E "ResumedActivity" | head -1').match(/com\.[\w.]+|[\w.]*launcher[\w.]*/i) || [''])[0], key = k => sh('input keyevent ' + k);
 let port = 9300;
 /* The page inside a copy of the app that may be looked into */
 async function page(pkg) {
-  let pid = ''; for (let i = 0; i < 60 && !pid; i++) { try { pid = sh('pidof ' + pkg).split(' ')[0]; } catch { await wait(300); } }
-  const p = ++port; adb('forward', `tcp:${p}`, `localabstract:webview_devtools_remote_${pid}`); let list; for (let i = 0; i < 60; i++) { try { list = await (await fetch(`http://127.0.0.1:${p}/json`)).json(); if (list.some(x => /appassets/.test(x.url))) break; } catch { /* not yet */ } await wait(300); }
-  const ws = new WebSocket(list.find(x => /appassets/.test(x.url)).webSocketDebuggerUrl, { perMessageDeflate: false }); await new Promise((r, x) => { ws.on('open', r); ws.on('error', x); }); let n = 0; const open = new Map(), log = [];
-  ws.on('message', d => { const m = JSON.parse(d); if (m.id) { open.get(m.id)(m); open.delete(m.id); } else if (m.method === 'Runtime.exceptionThrown') log.push('error: ' + JSON.stringify(m.params.exceptionDetails).slice(0, 400)); else if (m.method === 'Log.entryAdded') log.push(m.params.entry.level + ': ' + m.params.entry.text); else if (m.method === 'Runtime.consoleAPICalled' && /error|warning/.test(m.params.type)) log.push(m.params.type + ': ' + m.params.args.map(a => a.value || a.description).join(' ')); else if (/^Network\.webSocket/.test(m.method)) wire.push([m.method.slice(17), m.params.url || (m.params.response || {}).status || '', Date.now()]); });
-  let gone = false; ws.on('close', () => { gone = true; for (const f of open.values()) f({ result: { exceptionDetails: 'the page is gone' } }); open.clear(); });
-  const wire = [], send = (method, params = {}) => gone ? Promise.reject(new Error(pkg + ' is gone')) : new Promise(r => { open.set(++n, r); ws.send(JSON.stringify({ id: n, method, params })); }); await send('Runtime.enable'); await send('Log.enable'); await send('Network.enable');
+  let ws = null, n = 0, gone = true; const open = new Map(), log = [], wire = [];
+  const put = (method, params = {}) => new Promise(r => { open.set(++n, r); ws.send(JSON.stringify({ id: n, method, params })); });
+  async function attach() {
+    let pid = ''; for (let i = 0; i < 60 && !pid; i++) { try { pid = sh('pidof ' + pkg).split(' ')[0]; } catch { await wait(300); } } if (!pid) throw new Error(pkg + ' is gone');
+    const p = ++port; adb('forward', `tcp:${p}`, `localabstract:webview_devtools_remote_${pid}`); let list = []; for (let i = 0; i < 60 && !list.some(x => /appassets/.test(x.url)); i++) { try { list = await (await fetch(`http://127.0.0.1:${p}/json`, { signal: AbortSignal.timeout(8000) })).json(); } catch { /* not yet */ } await wait(300); }
+    const at = list.find(x => /appassets/.test(x.url)); if (!at) throw new Error(pkg + ' has no page'); const w = ws = new WebSocket(at.webSocketDebuggerUrl, { perMessageDeflate: false }); await new Promise((r, x) => { w.on('open', r); w.on('error', x); });
+    w.on('message', d => { const m = JSON.parse(d); if (m.id) { const f = open.get(m.id); open.delete(m.id); if (f) f(m); } else if (m.method === 'Runtime.exceptionThrown') log.push('error: ' + JSON.stringify(m.params.exceptionDetails).slice(0, 400)); else if (m.method === 'Log.entryAdded') log.push(m.params.entry.level + ': ' + m.params.entry.text); else if (m.method === 'Runtime.consoleAPICalled' && /error|warning/.test(m.params.type)) log.push(m.params.type + ': ' + m.params.args.map(a => a.value || a.description).join(' ')); else if (/^Network\.webSocket/.test(m.method)) wire.push([m.method.slice(17), m.params.url || (m.params.response || {}).status || '', Date.now()]); });
+    w.on('close', () => { if (w !== ws) return; gone = true; for (const f of open.values()) f({ lost: true }); open.clear(); }); gone = false; await put('Runtime.enable'); await put('Log.enable'); await put('Network.enable');
+  }
+  await attach(); let closed = false;
+  const send = async (method, params) => { for (let i = 0; ; i++) { if (closed) throw new Error(pkg + ' was let go'); if (gone) await attach(); const r = await put(method, params); if (!r.lost) return r; if (i > 2) throw new Error('the line to ' + pkg + ' keeps breaking'); say('the line to the page broke, once more'); await wait(2000); } };
   const ev = async (f, ...a) => { const r = await send('Runtime.evaluate', { expression: `(${f})(${a.map(x => JSON.stringify(x)).join()})`, awaitPromise: true, returnByValue: true, userGesture: true }); if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 600)); return r.result.result.value; };
   const until = async (f, ms, what, ...a) => { const t = Date.now(); for (;;) { const v = await ev(f, ...a); if (v) return v; if (Date.now() - t > ms) throw new Error('waited too long for ' + what); await wait(80); } };
   /* Where the page lies on the screen. A first tap, which the page keeps to itself, tells: asking Android for it takes long while anything moves */
@@ -25,7 +38,7 @@ async function page(pkg) {
     return lies[k] || [0, 0];
   };
   const at = async s => { const b = await base(), r = await ev(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(x => x * devicePixelRatio); }, s); return { x: b[0] + r[0], y: b[1] + r[1], w: r[2], h: r[3] }; };
-  return { ev, until, at, wire, log, pkg, close: () => ws.close(), tap: async s => { const r = await at(s); sh(`input tap ${Math.round(r.x + r.w / 2)} ${Math.round(r.y + r.h / 2)}`); } };
+  return { ev, until, at, wire, log, pkg, close: () => { closed = true; ws.close(); }, tap: async s => { const r = await at(s); sh(`input tap ${Math.round(r.x + r.w / 2)} ${Math.round(r.y + r.h / 2)}`); } };
 }
 const start = pkg => sh(`am start -W -n ${pkg}/${APP}.MainActivity`), saved = p => p.ev(() => JSON.parse(Phone.read('american-mahjong-1') || '{}'));
 /* A move, the way the Hint button suggests it */

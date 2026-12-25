@@ -370,7 +370,7 @@ public class MainActivity extends Activity {
         View v = w.getDecorView();
         int dark = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR, below = View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR; // dark signs on a light bar
         int f = v.getSystemUiVisibility() & ~dark & ~below;
-        v.setSystemUiVisibility(f | (Color.luminance(top) > .5 ? dark : 0) | (Color.luminance(bottom) > .5 ? below : 0));
+        v.setSystemUiVisibility(f | (Color.luminance(top) > .3 ? dark : 0) | (Color.luminance(bottom) > .3 ? below : 0));
     }
 
     private void listen(boolean on) {

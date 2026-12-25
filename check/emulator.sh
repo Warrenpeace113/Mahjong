@@ -15,5 +15,9 @@ E=$!; sleep 5; kill -0 $E 2>/dev/null || { echo "the emulator did not start" | t
 timeout 120 adb wait-for-device
 for i in $(seq 1 200); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done
 [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] || { echo "Android $API did not start" | tee "$OUT/notes.txt"; timeout 20 adb logcat -d 2>&1 | tail -300 > "$OUT/log.txt"; exit 1; }
-node check/device.js "$OUT"; R=$?
-adb emu kill > /dev/null 2>&1; exit $R
+# what the phone says, kept outside of it as it comes, in case it stops answering
+(while kill -0 $E 2>/dev/null; do adb logcat -v time 2>/dev/null; sleep 2; done > /tmp/live.txt) & L=$!
+(while kill -0 $E 2>/dev/null; do echo "$(date +%T) $(timeout 10 adb shell 'cat /proc/loadavg; grep -E "MemAvailable|SwapFree" /proc/meminfo' 2>&1 | tr -s ' \n' ' ') host $(cut -d' ' -f1 /proc/loadavg) $(ps -o rss= -p $E | awk '{print int($1/1024)}')MB"; sleep 15; done > "$OUT/load.txt") & M=$!
+timeout 2300 node check/device.js "$OUT"; R=$?
+kill $L $M 2>/dev/null; tail -n 2500 /tmp/live.txt | cut -c1-400 > "$OUT/live.txt"; grep -E "ANR in|FATAL|Fatal signal|lowmemorykiller|Out of memory|died|onRenderProcessGone|warrenpeace" /tmp/live.txt | tail -n 400 | cut -c1-300 > "$OUT/trouble.txt"
+timeout 20 adb emu kill > /dev/null 2>&1; exit $R

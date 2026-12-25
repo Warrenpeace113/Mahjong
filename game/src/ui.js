@@ -957,7 +957,7 @@
   const seg = (name, now, list) => list.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}" id="${name}-${v}"${v === now ? ' checked' : ''}><span>${t}</span></label>`).join('');
   const LEVELS = [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']];
   function drawMenu() {
-    const away = kind === 'guest', host = away ? esc(folk[0]) : '', bots = g && g.in.some(p => p && !g.who[p]);
+    const away = kind === 'guest', host = away ? esc(folk[0]) : '', bots = g && g.in.some(p => p && !g.who[p]); $('hMenu').textContent = away || kind === 'host' ? 'Menu' : 'Paused'; // a table with several phones doesn't wait
     $('menu').innerHTML = `${g ? `<div class="stand">${seated().sort((a, b) => g.scores[b] - g.scores[a]).map(p => `<p class="${isYou(p) ? 'me' : ''}">${faceOf(p)}<b>${plus(g.scores[p])}</b><span>${isYou(p) ? esc(prefs.name || 'You') : H(p)}</span></p>`).join('')}</div>` : ''}
 <button class="btn go" data-close>Keep playing</button>
 <div class="pair"><button class="btn soft" data-open="dCard" data-view="play">The card</button><button class="btn soft" data-open="dSeen">Tile count</button><button class="btn soft" data-open="dHelp">How to play</button></div>
