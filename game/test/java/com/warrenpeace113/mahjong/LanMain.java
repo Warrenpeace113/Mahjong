@@ -21,6 +21,7 @@ public final class LanMain {
             Lan p = phones.computeIfAbsent(w[0], n -> new Lan(new Lan.Ear() {
                 public void heard(String text) { out(n + " heard " + text); }
                 public void wifi(boolean on) { out(n + " wifi " + on); }
+                public void door(int port) { out(n + " door " + port); }
             }, new Lan.Way() {
                 public void pick(DatagramSocket s) { }
                 public void pick(Socket s) { }

@@ -1,11 +1,12 @@
 /* ---------- The phone app ----------
-   How the game reaches other phones, in two ways:
-   phones on the same Wi-Fi talk to each other directly (Lan.java), and phones in different places go through
+   How the game reaches other phones, in two ways: phones on the same Wi-Fi talk to each other directly (Lan.java on
+   Android, Lan.swift on an iPhone, and either with the other), and phones in different places go through
    free public relays on the internet, with everything locked by a code that one player gave the other.
    Both do one simple thing: what one phone says, the others hear. A message always says how things stand now,
    so one that is lost, late or doubled never matters.                                                     */
 const App = (() => {
-  const phone = window.Phone || null;  // what the app around this page can do (MainActivity.java)
+  const phone = window.Phone || null;  // what the app around this page can do (MainActivity.java, or phone.js and Game.swift)
+  const apple = phone && phone.kind || ''; // 'iPhone' or 'iPad', and nothing on Android
   const RELAYS = [['wss://broker.emqx.io:8084/mqtt'], ['wss://public.cloud.shiftr.io:443/', 'public', 'public'], ['wss://broker.hivemq.com:8884/mqtt']]; // free for anyone to use, some with a name and password everyone knows
   const LINKS = 2;                     // of these three, so that any two phones have one in common
   const BEAT = 4000, TWICE = 900, NEAR = 7000, GONE = 10000, KEY = 'american-mahjong-people';
@@ -38,7 +39,7 @@ const App = (() => {
   /* ---------- Who is out there ---------- */
   const peers = new Map();             // the other games we hear: id -> { s: number of the last message, c: their card, f: their code, wifi, net: when we last heard them there }
   let onPeers = null, onUp = null, wasUp = null, last = Date.now();
-  let wifi = false, online = true, seeking = 0, slow = false; // seeking: since when we've been looking for a relay without finding one. slow: that has been a while
+  let wifi = false, barred = false, online = true, seeking = 0, slow = false; // seeking: since when we've been looking for a relay without finding one. slow: that has been a while
   const near = d => [...peers.values()].some(p => p.c && p.c.d === d && Date.now() - p.wifi < NEAR);
   const show = () => { if (onPeers) onPeers({ peers: [...peers.values()].filter(p => p.c).map(p => ({ sameTab: false, presence: { mj: p.c } })) }); };
   /* Whether other phones can be reached at all. The relays are only tried once there is a reason to. */
@@ -163,11 +164,13 @@ const App = (() => {
   return {
     use: async what => what === 'room' ? here : null, listen: f => { changed = f; },
     code: () => pretty(own), people: () => people.map(p => ({ ...p, code: pretty(p.code) })), add, forget: t => forget(clean(t)), renew,
-    ways: () => ({ wifi, net: links.some(l => l.up) || online && !slow }), version: () => ask('version') || '',
+    ways: () => ({ wifi, barred, net: links.some(l => l.up) || online && !slow }), version: () => ask('version') || '',
+    near: () => ask('near'),           // time to look for phones on the same Wi-Fi: an iPhone asks its owner first whether it may
+    kind: () => apple, settings: () => ask('settings'), buzzes: () => !apple || !!phone.buzz, buzz: apple ? ms => ask('buzz', ms) : ms => navigator.vibrate && navigator.vibrate(ms),
     copy: async t => phone ? phone.copy(t) : navigator.clipboard.writeText(t), paste: () => ask('paste') || '', share: t => phone ? phone.share(t) : navigator.share && navigator.share({ text: t }).catch(() => {}),
     look: (top, bottom) => tell('look', top, bottom), guard: (top, bottom) => tell('guard', top, bottom), awake: on => tell('awake', on),
     picture: snap => ask('picture', !!snap), pictures: f => { pictured = f; }, gotPicture: t => pictured(t), // a photo of yourself, from the camera or chosen. It comes as data:, or as a word on what went wrong
-    send: () => ask('send'),           // this app, as a file
-    fromWifi: t => hear(t, 'wifi'), onWifi: on => { wifi = !!on; settle(); },
+    send: () => ask('send'), link: () => apple ? ask('link') || '' : '', // this app: on Android as a file, on an iPhone as a link, if there is one
+    fromWifi: t => hear(t, 'wifi'), onWifi: on => { wifi = !!on; settle(); }, onBarred: on => { barred = !!on; changed(); }, // barred: the iPhone's settings keep the game from finding others nearby
   };
 })();

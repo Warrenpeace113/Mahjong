@@ -1,13 +1,14 @@
 // The menus: every screen and the way back, what is chosen there, your profile and where it shows, and leaving a
-// match and coming back to it. node test/menus.js [part ...]   With PAGE=dist/app.html it checks the app's page.
+// match and coming back to it. node test/menus.js [part ...]   With PAGE=dist/app.html it checks the app's page,
+// and with KIND=iPhone or KIND=iPad as well, the way it is in the iPhone app.
 const { at, menu, start, over, back, click, calm } = require('./nav.js');
-const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), assert = require('assert');
+const { chromium } = require('playwright-core'), { exe } = require('./bus.js'), fs = require('fs'), path = require('path'), assert = require('assert');
 const PAGE = path.resolve(process.env.PAGE || 'dist/index.html'), http = require('http'), KEY = 'american-mahjong-1', wait = ms => new Promise(r => setTimeout(r, ms)), ALL = ['solo', 'multi', 'cards', 'looks', 'set', 'me'], NAMES = { solo: 'Single player', multi: 'Multiplayer', cards: 'Cards', looks: 'Customize', set: 'Settings', me: 'Profile' };
 const APP = /app\.html$/.test(PAGE), PHONE = () => { window.Phone = { read: k => localStorage.getItem(k) || '', write: (k, v) => localStorage.setItem(k, v), join() {}, say() {}, copy(t) { window.__clip = t; }, paste: () => window.__clip || '', share() {}, look() {}, guard() {}, awake() {}, version: () => '1.0 (test)', online: () => false, picture() {}, send() {} }; };
 let b, errs = [], SITE = ''; // served from this machine: from a file, Chrome sometimes starts over with empty storage
 async function phone(state, o = {}) {
   const c = await b.newContext({ viewport: { width: o.W || 393, height: o.H || 760 }, hasTouch: true, isMobile: (o.W || 393) < 1000, deviceScaleFactor: 1.5, ...(o.still ? { reducedMotion: 'reduce' } : {}) }), p = await c.newPage(); p.on('pageerror', e => errs.push(e.message + (e.stack || '').split('\n')[1])); p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push('console: ' + m.text()); });
-  if (APP) await p.addInitScript(PHONE); await p.addInitScript(s => { let r = s; Math.random = () => (r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff; }, o.seed || 7); if (state) await c.addInitScript(([k, s]) => { if (!localStorage.set) { localStorage.set = 1; localStorage.setItem(k, s); } }, [KEY, JSON.stringify(state)]);
+  if (APP) await p.addInitScript(process.env.KIND ? require('./iphone.js')(process.env.KIND) : PHONE); await p.addInitScript(s => { let r = s; Math.random = () => (r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff; }, o.seed || 7); if (state) await c.addInitScript(([k, s]) => { if (!localStorage.set) { localStorage.set = 1; localStorage.setItem(k, s); } }, [KEY, JSON.stringify(state)]);
   await p.goto(SITE); await wait(250); return p;
 }
 const saved = p => p.evaluate(k => JSON.parse(localStorage[k] || '{}'), KEY), text = (p, s) => p.evaluate(s => { const e = document.querySelector(s); return e ? e.textContent : ''; }, s), seen = (p, s) => p.locator(s).first().isVisible(), shot = (p, n) => p.screenshot({ path: `/tmp/s/menus-${n}.png` });
@@ -98,7 +99,7 @@ const PARTS = {
   },
 };
 (async () => {
-  const root = '/opt/pw-browsers', dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d)), exe = ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync) || '/usr/bin/google-chrome'; b = await chromium.launch({ executablePath: exe, args: ['--no-proxy-server'] }); const bad = [], web = http.createServer((q, r) => { if (q.url !== '/') { r.writeHead(204); return r.end(); } r.writeHead(200, { 'content-type': 'text/html' }); r.end(fs.readFileSync(PAGE)); }); await new Promise(r => web.listen(0, '127.0.0.1', r)); SITE = `http://127.0.0.1:${web.address().port}/`;
+  b = await chromium.launch({ executablePath: exe(), args: ['--no-proxy-server'] }); const bad = [], web = http.createServer((q, r) => { if (q.url !== '/') { r.writeHead(204); return r.end(); } r.writeHead(200, { 'content-type': 'text/html' }); r.end(fs.readFileSync(PAGE)); }); await new Promise(r => web.listen(0, '127.0.0.1', r)); SITE = `http://127.0.0.1:${web.address().port}/`;
   for (const k of process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(PARTS)) { errs = []; const t = Date.now(); try { await PARTS[k](); console.log(`ok  ${k}, ${Math.round((Date.now() - t) / 1000)} s`); } catch (e) { bad.push(k); console.log(`FAILED ${k} ${e.message.slice(0, 3000)}\n${(e.stack || '').split('\n').filter(l => /menus\.js:/.test(l)).slice(0, 2).join('\n')}`); } if (errs.length) { bad.push(k); console.log('ERRORS\n' + [...new Set(errs)].slice(0, 8).join('\n')); } for (const c of b.contexts()) await c.close(); }
   console.log(bad.length ? 'FAILED ' + bad.join() : 'no errors'); await b.close(); process.exit(bad.length ? 1 : 0);
 })();

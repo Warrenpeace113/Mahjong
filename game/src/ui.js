@@ -1,5 +1,5 @@
 /* ---------- The screen: everything you see and touch ---------- */
-{
+(() => { // a function, not just a block: in one of those, Safari before iOS 17 loses sight of what is declared around its functions
   const M = Mahj, { KIND, JOKER, FLOWER } = M;
   const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const BOTS = ['', 'Pearl', 'Gus', 'Bea'], KEY = 'american-mahjong-1', FULL = [0, 1, 2, 3];
@@ -55,7 +55,7 @@
       if (!prefs.sound || document.hidden) return null;
       try {
         ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-        if (ac.state === 'suspended') ac.resume();
+        if (ac.state !== 'running') ac.resume().catch(() => {}); // an iPhone calls it 'interrupted' after a phone call
         if (!hiss) { hiss = ac.createBuffer(1, 2400, ac.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / 260); }
       } catch { ac = null; }
       return ac;
@@ -85,7 +85,7 @@
       lose: () => [440, 392, 330].forEach((f, i) => tone(f, i * .16, .3, .1)),
     };
   })();
-  const buzz = ms => { if (prefs.buzz && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) try { navigator.vibrate && navigator.vibrate(ms); } catch { /* not allowed here */ } };
+  const buzz = ms => { if (prefs.buzz && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) try { if (App) App.buzz(ms); else if (navigator.vibrate) navigator.vibrate(ms); } catch { /* not allowed here */ } };
 
   /* ---------- Small pictures and words ---------- */
   const pic = (k, o = {}) => `<span class="tt${o.no ? ' no' : ''}"${o.w ? ` style="--w:${o.w}px"` : ''}><svg viewBox="0 0 60 80"><use href="${Art.ref(k, o.mini, o.id || 0)}"/></svg></span>`;
@@ -1294,4 +1294,4 @@ ${away ? `<div class="opt"><b>${host}’s table</b><small>${host}’s phone runs
   if (hot && hot.snapshot) hot.snapshot(keepOpen);
   if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
 /*[/claude]*//*[app]*/  boot({});
-/*[/app]*/}
+/*[/app]*/})();

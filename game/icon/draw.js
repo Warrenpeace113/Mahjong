@@ -1,4 +1,4 @@
-// Draws the app's icon from the joker in src/art.js: node icon/draw.js <the app's res folder>
+// Draws the app's icon from the joker in src/art.js: node icon/draw.js <the Android app's res folder> <the iPhone app's AppIcon.appiconset>
 const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path');
 const exe = () => { const root = '/opt/pw-browsers', dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d)); return ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync) || '/usr/bin/google-chrome'; };
 const GLYPHS = JSON.parse(fs.readFileSync(path.join(__dirname, '../glyphs.json'), 'utf8')), Art = new Function('GLYPHS', fs.readFileSync(path.join(__dirname, '../src/art.js'), 'utf8') + '\nreturn Art;')(GLYPHS);
@@ -8,9 +8,12 @@ const front = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><g 
 const flat = cap.replace(/fill="(?!none)[^"]*"/g, 'fill="#000"').replace(/stroke="(?!none)[^"]*"/g, 'stroke="#fff"');
 const mono = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><mask id="m"><g transform="${turn}"><rect ${tile} fill="#fff"/><g transform="${put}">${flat}<path d="M30 11v37" stroke="#fff" stroke-width="1.600"/><path d="M23 30l-12 20M37 30l12 20" stroke="#fff" stroke-width="1.600" fill="none"/></g></g></mask><rect width="108" height="108" fill="#fff" mask="url(#m)"/></svg>`;
 (async () => {
-  const res = process.argv[2], b = await chromium.launch({ executablePath: exe() }), p = await b.newPage({ viewport: { width: 432, height: 432 } });
+  const res = process.argv[2], set = process.argv[3], b = await chromium.launch({ executablePath: exe() }), p = await b.newPage({ viewport: { width: 432, height: 432 } });
   const draw = async (svg, size, file) => { await p.setViewportSize({ width: size, height: size }); await p.setContent(`<body style="margin:0"><style>svg{display:block;width:${size}px;height:${size}px}</style>${svg}`); fs.mkdirSync(path.dirname(file), { recursive: true }); await p.screenshot({ path: file, omitBackground: true }); };
   for (const [d, k] of [['mdpi', 1], ['hdpi', 1.5], ['xhdpi', 2], ['xxhdpi', 3], ['xxxhdpi', 4]]) { await draw(front, 108 * k, `${res}/mipmap-${d}/ic_front.png`); await draw(mono, 108 * k, `${res}/mipmap-${d}/ic_mono.png`); }
+  // An iPhone rounds the corners by itself, and wants one more for its dark screens and one to color as you like
+  const apple = (svg, more) => svg.replace('viewBox="0 0 108 108">', `viewBox="19.500 20 69 69">${more}`), all = c => `<rect width="108" height="108" fill="${c}"/>`;
+  if (set) { await draw(apple(front, all('#8c2147')), 1024, `${set}/icon.png`); await draw(apple(front, ''), 1024, `${set}/dark.png`); await draw(apple(front, all('#000')).replace('<svg ', '<svg style="filter:grayscale(1)" '), 1024, `${set}/tinted.png`); }
   const look = r => `<div style="width:144px;height:144px;border-radius:${r};background:#8c2147;overflow:hidden;position:relative"><div style="position:absolute;inset:-36px">${front}</div></div>`, small = `<div style="width:48px;height:48px;border-radius:50%;background:#8c2147;overflow:hidden;position:relative"><div style="position:absolute;inset:-12px">${front}</div></div>`, tint = `<div style="width:144px;height:144px;border-radius:50%;background:#d8e2ff;overflow:hidden;position:relative"><div style="position:absolute;inset:-36px;background:#1b3a7a;-webkit-mask:url('data:image/svg+xml;utf8,${encodeURIComponent(mono)}') center/100%"></div></div>`;
   await p.setViewportSize({ width: 620, height: 176 }); await p.setContent(`<body style="margin:0;background:#dfe6ee"><style>svg{display:block;width:100%;height:100%}</style><div style="display:flex;gap:16px;padding:16px;align-items:center">${look('50%')}${look('28%')}${tint}${small}</div>`); await p.screenshot({ path: '/tmp/s/icon.png' }); await b.close();
 })();

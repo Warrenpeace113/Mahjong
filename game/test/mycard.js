@@ -1,12 +1,11 @@
 // National, House and Custom on a phone screen: fill National, make, edit, copy, rename and delete custom cards, play from each, reload, and the account copy.
 const { menu, start, over, back } = require('./nav.js');
-const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), assert = require('assert');
+const { chromium } = require('playwright-core'), { exe } = require('./bus.js'), fs = require('fs'), path = require('path'), assert = require('assert');
 const house = (() => { const src = ['card.js', 'engine.js', 'cards.js'].map(f => fs.readFileSync(path.join(__dirname, '../src', f), 'utf8')).join('\n'), m = { exports: {} }; new Function('module', src)(m); return m.exports; })();
 const LINES = (a, b) => house.Cards.write(house.HOUSE.lines.slice(a, b).map(h => ({ ...h, x: 'any', sec: house.HOUSE.sections[h.s], name: '' })));
 (async () => {
-  const [, , W = 393, H = 760, out = '/tmp/m'] = process.argv, root = '/opt/pw-browsers', dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d));
-  const exe = ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync) || '/usr/bin/google-chrome';
-  const b = await chromium.launch({ executablePath: exe }), c = await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: true, isMobile: +W < 700, deviceScaleFactor: 1.5 }), p = await c.newPage(), errs = [];
+  const [, , W = 393, H = 760, out = '/tmp/m'] = process.argv;
+  const b = await chromium.launch({ executablePath: exe() }), c = await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: true, isMobile: +W < 700, deviceScaleFactor: 1.5 }), p = await c.newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message + (e.stack || '').split('\n')[1])); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
   // a stand-in account database outside the page, so it survives reloads
   const docs = new Map(); await p.exposeFunction('dbAll', () => [...docs]); await p.exposeFunction('dbSet', (id, v) => { docs.set(id, v); }); await p.exposeFunction('dbDel', id => { docs.delete(id); });
@@ -15,7 +14,7 @@ const LINES = (a, b) => house.Cards.write(house.HOUSE.lines.slice(a, b).map(h =>
   const local = () => p.evaluate(() => JSON.parse(localStorage.getItem('american-mahjong-cards') || '{"cards":[]}')), playing = () => p.evaluate(() => Mahj.CARD.length), key = async (...ks) => { for (const k of ks) await p.tap(`#eKeys [data-key="${k}"]`); };
   await p.goto('file://' + path.resolve('dist/index.html')); await pause(300); await shot('home'); assert.deepStrictEqual((await p.evaluate(() => window.asked)).filter(x => x !== 'user'), [], 'nothing is asked of the account until a card of your own is wanted, only whose game this is');
   const cards = () => p.evaluate(() => [...document.querySelectorAll('#p-cards .card:not(.new) b')].map(e => e.textContent)), shut = async () => { await p.tap('#dCard [data-close]'); await pause(300); }, tapCard = async t => { await p.evaluate(t => [...document.querySelectorAll('#p-cards .card')].find(x => x.querySelector('b').textContent.startsWith(t)).click(), t); await pause(350); }, choose = async v => { await p.evaluate(v => document.querySelector('#m-card-' + v).click(), v); await pause(150); };
-  await menu(p, 'solo'); assert.deepStrictEqual(await p.evaluate(() => [...document.querySelectorAll('[name=m-card] + span')].map(e => e.innerText.replace('\n', ': '))), ['National: Add yours', 'House: 44 hands', 'Custom: Make one']);
+  await menu(p, 'solo'); assert.deepStrictEqual(await p.evaluate(() => [...document.querySelectorAll('[name=m-card] + span')].map(e => e.innerText.trim().replace('\n', ': '))), ['National: Add yours', 'House: 44 hands', 'Custom: Make one']);
   // National, from the start button
   await choose('national'); assert.strictEqual(await text('#bStart'), 'Add your card'); await p.tap('#bStart'); await pause(400); await shot('national0'); assert.strictEqual(await text('#hCard'), 'National card'); assert(/new card every year/.test(await text('#own')));
   await p.tap('[data-own=paste]'); await pause(); await p.fill('#pText', LINES(3, 24) + '\n[Oops]\nFF 111a 222b X 25'); await p.tap('#pAdd'); await pause(150); assert(/Added 21/.test(await text('#pWhy'))); await p.tap('#dPaste [data-close]'); await pause(300); assert(/21 hands/.test(await text('#own'))); await shot('national1');

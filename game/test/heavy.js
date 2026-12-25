@@ -1,8 +1,8 @@
 // How long the other players think with a full-size card of 52 hands, on a slow phone (work slowed 6 times)
-const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright-core'), { exe } = require('./bus.js'), fs = require('fs'), path = require('path');
 (async () => {
-  const root = '/opt/pw-browsers', dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d)), exe = ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync);
-  const b = await chromium.launch({ executablePath: exe }), p = await b.newPage(); await p.goto('file:///home/claude/mahj/dist/index.html');
+  
+  const b = await chromium.launch({ executablePath: exe() }), p = await b.newPage(); await p.goto('file:///home/claude/mahj/dist/index.html');
   const s = await p.context().newCDPSession(p); await s.send('Emulation.setCPUThrottlingRate', { rate: 6 });
   for (const f of ['look', 'card']) console.log(f, JSON.stringify(await p.evaluate(text => {
     const d = Cards.deck(Cards.read(text).lines, 'Test'); let t = performance.now(); Mahj.use(d.lines); const use = performance.now() - t, out = { hands: d.lines.length, versions: Mahj.TARGETS.length, use: Math.round(use) }, worst = {}, sum = {}, n = {};

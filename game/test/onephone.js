@@ -1,11 +1,10 @@
 // One phone, passed around: whole hands for two people with two computer players, two alone, three and four.
 // node test/onephone.js W H outPrefix [seed]
 const { menu, start, over, back } = require('./nav.js');
-const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), assert = require('assert');
+const { chromium } = require('playwright-core'), { exe } = require('./bus.js'), fs = require('fs'), path = require('path'), assert = require('assert');
 (async () => {
-  const [, , W = 393, H = 760, out = '/tmp/op', seed = 1] = process.argv, root = '/opt/pw-browsers', dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d));
-  const exe = ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync) || '/usr/bin/google-chrome';
-  const b = await chromium.launch({ executablePath: exe }), errs = []; let r = seed * 7919 + 1; const rand = k => (r = (r * 1103515245 + 12345) & 0x7fffffff, (r >> 8) % k);
+  const [, , W = 393, H = 760, out = '/tmp/op', seed = 1] = process.argv;
+  const b = await chromium.launch({ executablePath: exe() }), errs = []; let r = seed * 7919 + 1; const rand = k => (r = (r * 1103515245 + 12345) & 0x7fffffff, (r >> 8) % k);
   const GAMES = [['two', ['Ana', 'Bob'], 4], ['duel', ['Ana', 'Bob'], 2], ['three', ['Ana', '', 'Christopherson'], 3], ['four', ['Ana', 'Bob', 'Cy', 'Di'], 4], ['mixed', ['Ana', 'Bob'], 3]].filter(x => !process.env.ONLY || process.env.ONLY === x[0]);
   for (const [game, names, seats] of GAMES) {
     const c = await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: true, isMobile: +W < 700, deviceScaleFactor: 1.5 }), p = await c.newPage(); p.on('pageerror', e => errs.push(game + ': ' + e.message + (e.stack || '').split('\n')[1])); p.on('console', m => m.type() === 'error' && errs.push('console: ' + m.text()));
@@ -20,7 +19,7 @@ const { chromium } = require('playwright-core'), fs = require('fs'), path = requ
     const look = () => p.evaluate(() => { const s = JSON.parse(localStorage['american-mahjong-1']), hid = new Set(s.g.hands.flat()); return { g: s.g, me: s.me, folk: s.folk, kind: s.kind, stats: s.stats, acts: [...document.querySelectorAll('#acts .btn')].map(b => b.getAttribute('aria-label') || b.textContent), msg: document.querySelector('#msg').textContent, sign: document.querySelector('#sign').hidden ? '' : document.querySelector('#sign').textContent, slip: document.querySelector('#slip').textContent, call: getComputedStyle(document.querySelector('#call')).display === 'none' ? '' : document.querySelector('#call').className, end: document.querySelector('#dEnd').open, shut: document.querySelector('#app').classList.contains('shut'), hint: getComputedStyle(document.querySelector('#bHint')).display !== 'none',
       faces: [...document.querySelectorAll('.t')].filter(e => hid.has(+e.dataset.id) && !e.classList.contains('back')).map(e => +e.dataset.id), told: [...document.querySelectorAll('.t.back[aria-label]')].length, wide: document.documentElement.scrollWidth > innerWidth }; });
     let done = 0, idle = 0, turns = {}, last = '', i = 0; const holder = {}, want = +process.env.HANDS || 1; await p.evaluate(k => { window.rush = k; }, +process.env.RUSH || .25);
-    while (done < want && i++ < 6000) {
+    while (done < want && i++ < 20000) {
       const s = await look(), all = s.acts.join('|'), over = s.g.phase === 'over'; assert.strictEqual(s.kind, 'phone'); assert.deepStrictEqual(s.folk.filter(x => x).slice().sort(), full.slice().sort()); assert(!s.wide);
       if (!over) { // what this screen gives away: nothing while it is covered, and only one person's tiles after that
         if (s.shut) { assert.deepStrictEqual(s.faces, [], 'covered tiles show nothing'); assert.strictEqual(s.told, 0); assert(!s.hint); assert(!/away|Best bet/.test(s.slip)); } else assert(s.faces.every(id => s.g.hands[s.me].includes(id)), 'only the tiles of the one who holds the phone');

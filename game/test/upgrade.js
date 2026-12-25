@@ -1,10 +1,8 @@
 // A match started in either earlier version carries on in this one, with its cards.
 const { menu } = require('./nav.js');
-const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), assert = require('assert');
+const { chromium } = require('playwright-core'), { exe } = require('./bus.js'), fs = require('fs'), path = require('path'), assert = require('assert');
 (async () => {
-  const root = '/opt/pw-browsers', dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d));
-  const exe = ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync) || '/usr/bin/google-chrome';
-  const b = await chromium.launch({ executablePath: exe });
+  const b = await chromium.launch({ executablePath: exe() });
   for (const [file, own] of [['/tmp/v1.html', false], ['/tmp/v2.html', false], ['/tmp/v2.html', true], ['/tmp/v3.html', false], ['/tmp/v3.html', 'custom'], ['/tmp/v4.html', false], ['/tmp/v4.html', 'custom']]) {
     const p = await (await b.newContext({ viewport: { width: 393, height: 760 }, isMobile: true, hasTouch: true })).newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message)); const press = s => p.evaluate(s => { const e = [...document.querySelectorAll(s)].find(x => !x.disabled); if (e) e.click(); return !!e; }, s);

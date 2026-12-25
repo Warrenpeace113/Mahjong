@@ -10,10 +10,10 @@ android {
         applicationId 'com.warrenpeace113.mahjong'
         minSdk 26
         targetSdk 34
-        // Every build gets a higher number than the ones before it, wherever it is made, so new APKs install as updates:
-        // the minutes since the start of 2026.
-        versionCode(((System.currentTimeMillis() - 1767225600000L).intdiv(60000)) as Integer)
-        versionName "1.1 (${new Date().format('d MMM yyyy')})"
+        // The version is in the file VERSION, for the iPhone app as well. Every build gets a higher number than the ones
+        // before it, wherever it is made, so new APKs install as updates: the minutes since the start of 2026.
+        versionCode((System.getenv('BUILD') ?: (System.currentTimeMillis() - 1767225600000L).intdiv(60000)) as Integer)
+        versionName "${rootProject.file('VERSION').text.trim()} (${new Date().format('d MMM yyyy')})"
     }
 
     // A fixed key so every build can update the app already on your phone.

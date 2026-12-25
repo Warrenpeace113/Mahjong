@@ -1,7 +1,7 @@
 // The two switches: stopping when you can call (off unless you turn it on), and hints.
 // Uses real moments from simulated games: a computer player is about to throw the very tile you need.
 const { menu, start, over, back } = require('./nav.js');
-const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), assert = require('assert');
+const { chromium } = require('playwright-core'), { exe } = require('./bus.js'), fs = require('fs'), path = require('path'), assert = require('assert');
 const { M, T } = (() => { const src = ['card.js', 'engine.js', 'table.js'].map(f => fs.readFileSync(path.join(__dirname, '../src', f), 'utf8')).join('\n'), m = { exports: {} }; new Function('module', src)(m); return { M: m.exports.Mahj, T: m.exports.Table }; })();
 function moments() { // { win, good, bad }: the game just before the throw
   const out = {};
@@ -19,9 +19,8 @@ function moments() { // { win, good, bad }: the game just before the throw
   return out;
 }
 (async () => {
-  const [, , W = 393, H = 760, out = '/tmp/st'] = process.argv, root = '/opt/pw-browsers', dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d));
-  const exe = ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync) || '/usr/bin/google-chrome';
-  const b = await chromium.launch({ executablePath: exe }), errs = [], at = moments(); assert(at.win && at.good && at.bad);
+  const [, , W = 393, H = 760, out = '/tmp/st'] = process.argv;
+  const b = await chromium.launch({ executablePath: exe() }), errs = [], at = moments(); assert(at.win && at.good && at.bad);
   async function page(g, prefs) {
     const c = await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: true, isMobile: +W < 700, deviceScaleFactor: 1.5 }), p = await c.newPage(); p.on('pageerror', e => errs.push(e.message + (e.stack || '').split('\n')[1]));
     await p.goto('file://' + path.resolve('dist/index.html')); await p.evaluate(s => { localStorage.setItem('american-mahjong-1', s); }, JSON.stringify({ g, order: [], sortBy: 'suit', when: Date.now(), prefs: { sound: false, calm: true, ...prefs }, stats: {} })); await p.reload();

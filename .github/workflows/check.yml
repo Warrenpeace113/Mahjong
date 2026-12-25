@@ -1,12 +1,16 @@
 name: Try it out
 
-# Runs the app on Android emulators and plays over the real relays. Start it by hand under Actions, or push to "check".
-# A push only tries the newest Android. With [both] in its message it tries an older one, too, and with [relays] the relays.
+# Runs the app on Android emulators and simulated iPhones and plays over the real relays. Start it by hand under Actions, or
+# push to "check", or to "check-" and any name to have several going at once. A push only tries the newest Android. With [both] in its message it tries an older one, too, and with
+# [relays] the relays. With [webkit] it runs the page's own checks in the engine that iPhones have, and with [iphone] or
+# [iphone: some steps of check/iphone.js] the app on simulated iPhones, with [iphone18: ...] on one with iOS 18. These alone
+# leave Android out, unless it says [android] as well. A Mac costs ten times as much as the others, so it only runs when
+# asked for.
 # Pictures and notes end up in branches named results-…
 on:
   workflow_dispatch:
   push:
-    branches: [check]
+    branches: [check, 'check-*']
 
 permissions:
   contents: write
@@ -17,6 +21,7 @@ concurrency:
 
 jobs:
   phone:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[android]') || !contains(github.event.head_commit.message, '[iphone') && !contains(github.event.head_commit.message, '[webkit')
     runs-on: ubuntu-latest
     timeout-minutes: 28
     strategy:
@@ -87,3 +92,50 @@ jobs:
         run: |
           cd out && git init -q -b results && git add -A && git -c user.name=check -c user.email=check@localhost commit -qm "${{ github.sha }}" --allow-empty
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/results-relays
+
+  webkit:
+    if: contains(github.event.head_commit.message, '[webkit')
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: new, os: ubuntu-24.04, playwright: '' }
+          - { name: old, os: ubuntu-22.04, playwright: '1.33.0' } # WebKit 16.4, the oldest the app runs on
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: The page's checks in WebKit
+        run: check/webkit.sh out ${{ matrix.playwright }}
+      - name: Keep the pictures and notes
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out && cd out && git init -q -b results && git add -A && git -c user.name=check -c user.email=check@localhost commit -qm "${{ github.sha }}" --allow-empty
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/results-webkit-${{ matrix.name }}
+
+  iphone:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[iphone')
+    runs-on: ${{ contains(github.event.head_commit.message, '[iphone18') && 'macos-15' || 'macos-26' }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Try it on simulated iPhones
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+          IOS: ${{ contains(github.event.head_commit.message, '[iphone18') && '18.' || '' }}
+        run: |
+          python3 game/build.py && cp game/dist/app.html app/src/main/assets/index.html
+          (cd game && npm ci --no-audit --no-fund)
+          node check/iphone.js out $(printf '%s' "$MESSAGE" | sed -n 's/.*\[iphone1*8*: *\([a-z ]*\)\].*/\1/p' | head -1)
+      - name: Keep the pictures and notes
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out && cd out && git init -q -b results && git add -A && git -c user.name=check -c user.email=check@localhost commit -qm "${{ github.sha }}" --allow-empty
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/results-iphone

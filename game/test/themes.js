@@ -1,9 +1,7 @@
 const { menu, start, over, back } = require('./nav.js');
-const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright-core'), { exe } = require('./bus.js'), fs = require('fs'), path = require('path');
 (async () => {
-  const root = '/opt/pw-browsers', dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d));
-  const exe = ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync) || '/usr/bin/google-chrome';
-  const b = await chromium.launch({ executablePath: exe });
+  const b = await chromium.launch({ executablePath: exe() });
   for (const [i, t] of ['turquoise', 'midnight', 'walnut', 'evergreen', 'plum'].entries()) {
     const c = await b.newContext({ viewport: { width: 393, height: 760 }, deviceScaleFactor: 1.4, colorScheme: i ? 'dark' : 'light' }), p = await c.newPage(); p.on('pageerror', e => console.log('ERROR', e.message));
     await p.addInitScript(s => { let r = s; Math.random = () => (r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff; const o = window.setTimeout; window.setTimeout = (f, ms, ...a) => o(f, ms * .1, ...a); }, 71 + i * 9);

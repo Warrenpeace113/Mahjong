@@ -1,10 +1,9 @@
 // The Call button in real play: calls that work, calls that can't, "Uhh... Nevermind", pausing, quitting, and the three speeds.
 const { menu, start, over, back } = require('./nav.js');
-const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), assert = require('assert');
+const { chromium } = require('playwright-core'), { exe } = require('./bus.js'), fs = require('fs'), path = require('path'), assert = require('assert');
 (async () => {
-  const [, , W = 393, H = 760, out = '/tmp/c'] = process.argv, root = '/opt/pw-browsers', dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d));
-  const exe = ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync) || '/usr/bin/google-chrome';
-  const b = await chromium.launch({ executablePath: exe }), errs = [], seen = {}; const tally = k => { seen[k] = (seen[k] || 0) + 1; return seen[k]; };
+  const [, , W = 393, H = 760, out = '/tmp/c'] = process.argv;
+  const b = await chromium.launch({ executablePath: exe() }), errs = [], seen = {}; const tally = k => { seen[k] = (seen[k] || 0) + 1; return seen[k]; };
   for (const speed of ['fast', 'normal', 'slow']) {
     const c = await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: true, isMobile: +W < 700, deviceScaleFactor: 1.5 }), p = await c.newPage(); p.on('pageerror', e => errs.push(e.message + (e.stack || '').split('\n')[1]));
     await p.addInitScript(s => { let r = s; Math.random = () => (r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff; }, { fast: 505, normal: 99, slow: 7 }[speed]);
