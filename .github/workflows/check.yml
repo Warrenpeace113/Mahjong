@@ -1,7 +1,7 @@
 name: Try it out
 
 # Runs the app on Android emulators and simulated iPhones and plays over the real relays. Start it by hand under Actions, or
-# push to "check". A push only tries the newest Android. With [both] in its message it tries an older one, too, and with
+# push to "check", or to "check-" and any name to have several going at once. A push only tries the newest Android. With [both] in its message it tries an older one, too, and with
 # [relays] the relays. With [webkit] it runs the page's own checks in the engine that iPhones have, and with [iphone] or
 # [iphone: some steps of check/iphone.js] the app on simulated iPhones. These two alone leave Android out, unless it says
 # [android] as well. A Mac costs ten times as much as the others, so it only runs when asked for.
@@ -9,7 +9,7 @@ name: Try it out
 on:
   workflow_dispatch:
   push:
-    branches: [check]
+    branches: [check, 'check-*']
 
 permissions:
   contents: write
