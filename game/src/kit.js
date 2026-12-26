@@ -31,7 +31,7 @@ const Kit = (() => {
   /* The joker's cap with three points: the colors of its four parts, three bells (left, right, top), its band */
   const jester = (l, a, b, r, bells, band, more = '') => P('M13 50C6 44 1 33 7 21c5 6 11 9 16 9z', l) + P('M47 50c7-6 12-17 6-29-5 6-11 9-16 9z', r) + P('M11 50C14 32 22 20 30 11c8 9 16 21 19 39z', a) + P('M30 11c8 9 16 21 19 39H30z', b) + more + at(7, 19.5, 1, bells[0]) + at(53, 19.5, 1, bells[1]) + at(30, 9.5, 1.1, bells[2]) + band;
   /* A picture for the back of a tile, as a CSS background */
-  const back = (color, body) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 80" preserveAspectRatio="none">${body}</svg>`).replace(/%20/g, ' ').replace(/%3D/g, '=').replace(/%2F/g, '/').replace(/%3A/g, ':').replace(/%2C/g, ',')}") 0 0/100% 100% ${color}`;
+  const back = (color, body) => body.length ? `linear-gradient(${color},${color})` : `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 80" preserveAspectRatio="none">${body}</svg>`).replace(/%20/g, ' ').replace(/%3D/g, '=').replace(/%2F/g, '/').replace(/%3A/g, ':').replace(/%2C/g, ',')}") 0 0/100% 100% ${color}`;
 
   /* Where they go: x, y, height or radius, and which suit's color. s.bams and s.dots change some of the pictures. */
   const BAMS = [null,
