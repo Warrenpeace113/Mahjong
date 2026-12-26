@@ -100,10 +100,11 @@ final class Update {
     @SuppressWarnings("deprecation")
     private static long build(PackageInfo p) { return Build.VERSION.SDK_INT >= 28 ? p.getLongVersionCode() : p.versionCode; }
 
-    /** From here on it's between you and Android. The first time, it also asks whether this app may install others. */
+    /** From here on it's between you and Android. The first time, it also asks whether this app may install others. (Clear task: else, the next
+        time, Android may only bring back the screen where you allowed that.) */
     private void install() {
         Uri app = Shelf.uri(at, Shelf.NEW);
-        Intent i = new Intent(Intent.ACTION_VIEW).setDataAndType(app, Depot.APK).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+        Intent i = new Intent(Intent.ACTION_VIEW).setDataAndType(app, Depot.APK).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         i.setClipData(ClipData.newRawUri(Shelf.NEW, app));
         at.startActivity(i);
     }

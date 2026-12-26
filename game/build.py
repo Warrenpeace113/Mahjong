@@ -17,6 +17,10 @@ def page(kind, more):
         script = re.search(r'<script>(.*?)</script>', h, re.S).group(1)
         h = h.replace('%%CSP%%', '<meta http-equiv="Content-Security-Policy" content="' + rules % (base64.b64encode(hashlib.sha256(script.encode()).digest()).decode(), ' '.join(re.findall(r"wss://[\w.:]+", more['APP']))) + '">')
     return h
+# A gradient of four colors or more makes Android's emulators crash while they draw it (a pixel shader reads past its list of colors), so
+# there are none. A drawn picture does the same: Kit.back in src/kit.js
+for m in re.finditer(r'gradient\((?:[^()]|\([^()]*\))*\)', ''.join(r(f) for f in sorted(glob.glob('src/**/*.*', recursive=True)))):
+    assert len(re.findall(r'#[0-9a-f]{3,8}\b|var\(', m[0])) < 4, 'too many colors: ' + m[0]
 os.makedirs('dist', exist_ok=True)
 for name, h in {'index.html': page('claude', {'APP': 'const App = null; // only the phone app has one'}), 'app.html': page('app', {'APP': r('src/app.js')})}.items():
     open('dist/' + name, 'w', encoding='utf8').write(h); print(name, len(h) // 1024, 'KB')
