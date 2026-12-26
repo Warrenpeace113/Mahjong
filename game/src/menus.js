@@ -277,7 +277,7 @@ ${l.length ? `<div class="box">${l.map(p => `<div class="known"><span>${p.name ?
   let faces = 'classic'; // the set on the screen
   const TABLES = [['match', 'To match the tiles'], ['cranberry', 'Cranberry'], ['turquoise', 'Turquoise'], ['midnight', 'Midnight'], ['walnut', 'Walnut'], ['evergreen', 'Evergreen'], ['plum', 'Plum']];
   /* The sets of tiles. Some have to be earned: a trophy opens them (see ui.js) */
-  const SHELVES = [['Tiles', ['classic', 'nature', 'animals', 'ocean', 'princess', 'weather', 'western', 'astrology']], ['Holiday tiles', ['newyear', 'valentine', 'stpatrick', 'easter', 'july', 'halloween', 'thanksgiving', 'hanukkah', 'christmas']]], SETS = SHELVES.flatMap(x => x[1]);
+  const SHELVES = [['Tiles', ['classic']], ['Holiday tiles', ['christmas']]], SETS = SHELVES.flatMap(x => x[1]);
   const setName = n => Sets[n] ? Sets[n].name : 'Classic', setSays = n => Sets[n] ? Sets[n].says : 'Bamboos, characters and dots, the way they’ve always been.';
   const keyTo = n => TROPHIES.find(t => t[5] && t[5].opens === n), isOpen = n => { const t = keyTo(n); return !t || !!(stats.got || {})[t[0]]/*[claude]*/ || !!prefs.all/*[/claude]*/; };
   const worn = () => SETS.includes(prefs.tiles) && isOpen(prefs.tiles) ? prefs.tiles : 'classic', freshSets = () => SETS.filter(n => isOpen(n) && !(prefs.seen || []).includes(n));
