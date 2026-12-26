@@ -1,0 +1,37 @@
+07:13:38
+top - 07:13:44 up 9 min,  0 users,  load average: 3.85, 3.53, 1.82
+Threads: 111 total,   0 running, 111 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.1 us, 30.5 sy,  0.5 ni, 29.7 id, 39.2 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   7931.7 total,    227.7 free,   4721.6 used,   3385.2 buff/cache     
+MiB Swap:   3072.0 total,   3071.9 free,      0.1 used.   3210.1 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   3899 runner    20   0 5603816   3.8g 113844 S  24.9  49.2   0:09.46 RenderT+
+   2930 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.33 qemu-sy+
+   2932 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.11 qemu-sy+
+   2938 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.00 qemu-sy+
+   2944 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.00 qemu-sy+
+   2955 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.02 qemu-sy+
+   2956 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.01 qemu-sy+
+   2957 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.00 qemu-sy+
+   2958 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.00 qemu-sy+
+   2959 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.01 qemu-sy+
+   2960 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.47 qemu-sy+
+   2973 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.00 qemu-sy+
+   2974 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.00 qemu-sy+
+   2975 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.00 Thread<+
+   2976 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.00 Thread<+
+   2977 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.00 qemu-sy+
+   2978 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.00 qemu-sy+
+   2979 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.03 qemu-sy+
+   2980 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.02 qemu-sy+
+   2981 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.02 qemu-sy+
+   2982 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.03 qemu-sy+
+   2983 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.20 qemu-sy+
+   2985 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:11.52 qemu-sy+
+   2986 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:10.50 qemu-sy+
+   2991 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.00 qemu-sy+
+   2992 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.01 qemu-sy+
+   2993 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   0:00.00 qemu-sy+
+   2994 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   3:23.76 qemu-sy+
+   2995 runner    20   0 5603816   3.8g 113844 I   0.0  49.2   3:20.37 qemu-sy+
