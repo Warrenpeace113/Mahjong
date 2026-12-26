@@ -13,6 +13,8 @@ try() { echo "== $*"; timeout 420 "$@" 2>&1 | tail -60; [ "${PIPESTATUS[0]}" = 0
   KIND=iPhone try node -r ./test/webkit.js test/menus.js
   KIND=iPad try node -r ./test/webkit.js test/menus.js ways keys solo
   unset PAGE; [ -n "$2" ] || try node -r ./test/webkit.js test/menus.js profile # a photo. The old one can't make it as small here as an iPhone does
+  PAGE=dist/open/app.html KIND=iPhone try node -r ./test/webkit.js test/sets.js
+  try node -r ./test/webkit.js test/closed.js
   try node -r ./test/webkit.js test/play.js 393 760 /tmp/s/play 2
   for g in two duel mixed; do ONLY=$g try node -r ./test/webkit.js test/onephone.js; done
   try node -r ./test/webkit.js test/calls.js

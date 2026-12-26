@@ -36,6 +36,10 @@ const PARTS = {
     }
     assert.strictEqual(ids.size, 1, 'every set has the same drawings'); assert(!bad.length, '\n' + bad.join('\n')); const list = [...ids][0].split(','); assert(list.includes('f34d') && list.includes('m35') && list.includes('cap')); console.log(`ok  ${ALL.length} sets, ${n} drawings`);
   },
+  async shown() { // a picture of every set, tile by tile, and on the table it matches
+    const p = await phone({ prefs: { ...PREFS, table: 'match', all: true, seen: ALL }, stats: { got: Object.fromEntries(Object.keys(KEYS).map(k => [k, 1])) } }, { W: 430, H: 900 }); await menu(p, 'looks');
+    for (const x of ALL) { await click(p, `#tiles-${x}`); await p.waitForFunction(x => document.documentElement.dataset.faces === x, x, { timeout: 5000 }); await p.evaluate(() => { document.querySelector('#p-looks .in').scrollTop = 0; document.querySelector('#setSays [data-set]').click(); }); await wait(250); await p.screenshot({ path: `/tmp/s/set-${x}.png` }); await click(p, '#dSet [data-close]'); await wait(80); } console.log(`ok  ${ALL.length} pictures`);
+  },
   async locks() { // what a new player finds, and what each trophy opens
     const p = await phone(); await menu(p); assert.strictEqual(await p.locator('#p-main [data-go=looks] em').count(), 0, 'nothing is new on a new phone'); await menu(p, 'looks'); same(await opened(p), FREE); same(await locked(p), Object.values(KEYS)); assert.strictEqual(await p.locator('#f-all').count(), APP ? 0 : 1, 'the switch for testing'); assert.strictEqual(await p.locator('.setpick em').count(), 0);
     const goals = await p.evaluate(() => [...document.querySelectorAll('.setpick [data-set]')].map(e => e.querySelector('small').textContent.trim())); assert.strictEqual(goals.filter(g => g.length > 5).length, 9); assert.strictEqual(new Set(goals).size, 9);

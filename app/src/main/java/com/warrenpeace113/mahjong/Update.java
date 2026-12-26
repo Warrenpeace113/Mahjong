@@ -71,6 +71,7 @@ final class Update {
                 install();
             } catch (Exception e) {
                 Log.w("Mahjong", "no update: " + e);
+                offer = null;                               // the next try starts with what's there by then
                 say("bad", null);
             }
         });

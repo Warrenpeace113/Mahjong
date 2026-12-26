@@ -346,7 +346,7 @@ ${grp('Sound and motion', `<div class="box">${flip('sound', 'Sound', 'Tile clack
   }
   function drawNew(s = '', part = 0) {
     const l = String(next.news || '').split('\n').map(t => t.trim()).filter(Boolean), b = $('bUpdate'); $('hNew').textContent = `Version ${next.version} is here`;
-    $('news').innerHTML = `<p class="legend">You have version ${esc(shortV(App.version()))}. Your cards, your record and your match stay as they are.</p>${l.length ? `<ul class="news">${l.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<p class="why" id="newWhy" role="status">${s === 'bad' ? 'That didn’t work. Check your internet and try again.' : s === 'ready' ? 'Your phone takes it from here. When it’s done, tap Open.' : App.mayInstall() ? '' : 'The first time, your phone asks whether Mahjong may install apps. Turn that on, then come back.'}</p>`;
+    $('news').innerHTML = `<p class="legend">You have version ${esc(shortV(App.version()))}. Your cards, your record and your match stay as they are.</p>${l.length ? `<ul class="news">${l.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<p class="why" id="newWhy" role="status">${s === 'bad' ? 'That didn’t work. Check your internet and try again.' : s === 'ready' ? 'Your phone takes it from here. When it’s done, tap Open.' : App.mayInstall() ? '' : 'The first time, your phone asks whether Mahjong may install apps. Tap Settings, turn it on, then go back.'}</p>`;
     b.disabled = s === 'loading'; b.innerHTML = s === 'loading' ? `Getting it, ${Math.round(part)}%` : s === 'ready' ? 'Install' : s === 'bad' ? 'Try again' : 'Update now';
   }
   $('bUpdate').onclick = () => { drawNew('loading', 0); App.update(); };
