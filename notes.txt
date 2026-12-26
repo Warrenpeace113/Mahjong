@@ -1,0 +1,18 @@
+ 124 s  settled: 38.18 17.68 6.68 18/2816 4526
+ 129 s  network: --- prod-blue.public-broker.com ping statistics --- 2 packets transmitted, 0 received, 100% packet loss, time 1018ms / DnsAddresses: [ /10.0.2.3,/10.0.2.4 ] DnsAddresses: [ /10.0.2.3 ] DnsAddresses: [10.0.2.3]
+ 131 s  Android 16, API 36, versionName=133.0.6943.137
+ 151 s  page: {"secure":true,"crypto":true,"squeeze":"function","fonts":true,"size":[412,818,1.75],"code":"UNG5-2BTE","version":"1.3 (26 Dec 2026)","online":true,"agent":"Chrome/133.0.6943.137","ways":{"wifi":true,"barred":false,"net":true}}
+ 163 s  from Play to the main menu: 2155 ms, 5 frames, half of them within 700 ms
+ 173 s  solo opens
+ 179 s  multi opens
+ 185 s  cards opens
+ 190 s  set opens
+ 196 s  me opens
+ 208 s  looks opens
+ 236 s  opening, in ms: {"answer":624.1000000000058,"ready":3963.2000000000116,"drawn":10476}
+ 238 s  swiping a tile from the edge moved it: true
+ 240 s  a swipe from the edge of the table opens the menu: true
+ 283 s  the line to the page broke, once more
+ 285 s  the phone dropped off the line: adb: no devices/emulators found
+ 311 s  the phone dropped off the line: adb: no devices/emulators found
+ 336 s  the emulator is gone
