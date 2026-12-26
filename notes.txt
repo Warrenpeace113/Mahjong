@@ -1,0 +1,22 @@
+ 123 s  settled: 30.85 14.87 5.68 9/2750 4603
+ 129 s  network: --- prod-blue.public-broker.com ping statistics --- 2 packets transmitted, 0 received, 100% packet loss, time 1002ms / DnsAddresses: [ /10.0.2.3,/10.0.2.4 ] DnsAddresses: [ /10.0.2.3 ] DnsAddresses: [10.0.2.3]
+ 131 s  Android 16, API 36, versionName=133.0.6943.137
+ 154 s  page: {"secure":true,"crypto":true,"squeeze":"function","fonts":true,"size":[412,818,1.75],"code":"ZR83-Q5DC","version":"1.3 (26 Dec 2026)","online":true,"agent":"Chrome/133.0.6943.137","ways":{"wifi":true,"barred":false,"net":true}}
+ 172 s  from Play to the main menu: 2589 ms, 6 frames, half of them within 150 ms
+ 179 s  solo opens
+ 184 s  multi opens
+ 191 s  cards opens
+ 195 s  set opens
+ 200 s  me opens
+ 212 s  looks opens
+ 242 s  opening, in ms: {"answer":749.6000000000058,"ready":4743.6999999999825,"drawn":5776}
+ 245 s  swiping a tile from the edge moved it: true
+ 246 s  a swipe from the edge of the table opens the menu: true
+ 263 s  moves: Pick 3 tiles / Pass 3 blind / vote / No trade / Pick a tile
+ 290 s  ok  the match is still there after the app was killed
+ 290 s  OK play
+ 290 s  no traces: Command failed: adb shell cat /data/anr/anr_2026-12-26-07-44-32-698
+cat: /data/anr/anr_2026-12-26-07-44-32-698: Permission denied
+
+ 290 s  others that did not respond on this slow emulator: 0
+ 290 s  all fine
