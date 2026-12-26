@@ -8,6 +8,8 @@
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- The app offers new versions of itself. Android asks before it installs one -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <uses-feature android:name="android.hardware.wifi" android:required="false" />
 
@@ -32,7 +34,7 @@
             </intent-filter>
         </activity>
 
-        <!-- The camera puts a picture for the profile here, and the app can be sent to a friend from here -->
+        <!-- The camera puts a picture for the profile here, the app can be sent to a friend from here, and Android takes a new version from here -->
         <provider
             android:name=".Shelf"
             android:authorities="${applicationId}.shelf"

@@ -12,7 +12,7 @@ const App = (() => {
   const BEAT = 4000, TWICE = 900, NEAR = 7000, GONE = 10000, KEY = 'american-mahjong-people';
   const sub = window.crypto && crypto.subtle, bytes = t => new TextEncoder().encode(t), some = n => crypto.getRandomValues(new Uint8Array(n)), hex = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
   const me = hex(some(8));             // new every time the game is opened
-  let changed = () => {}, pictured = () => {};
+  let changed = () => {}, pictured = () => {}, newer = () => {};
   const ask = (what, ...a) => { try { return phone ? phone[what](...a) : undefined; } catch { return undefined; } };
   const told = {}, tell = (what, ...a) => { if (told[what] !== a.join()) { told[what] = a.join(); ask(what, ...a); } }; // only when it's news
 
@@ -170,6 +170,8 @@ const App = (() => {
     copy: async t => phone ? phone.copy(t) : navigator.clipboard.writeText(t), paste: () => ask('paste') || '', share: t => phone ? phone.share(t) : navigator.share && navigator.share({ text: t }).catch(() => {}),
     look: (top, bottom) => tell('look', top, bottom), guard: (top, bottom) => tell('guard', top, bottom), awake: on => tell('awake', on),
     picture: snap => ask('picture', !!snap), pictures: f => { pictured = f; }, gotPicture: t => pictured(t), // a photo of yourself, from the camera or chosen. It comes as data:, or as a word on what went wrong
+    /* A newer version of the app, from GitHub (Update.java). It says how things stand: lost, same, new, loading, ready or bad. iPhones get theirs from TestFlight */
+    updates: !apple && !!(phone && phone.check), check: () => ask('check'), update: () => ask('update'), mayInstall: () => ask('mayInstall') !== false, onNew: f => { newer = f; }, fromStore: x => newer(x),
     send: () => ask('send'), link: () => apple ? ask('link') || '' : '', // this app: on Android as a file, on an iPhone as a link, if there is one
     fromWifi: t => hear(t, 'wifi'), onWifi: on => { wifi = !!on; settle(); }, onBarred: on => { barred = !!on; changed(); }, // barred: the iPhone's settings keep the game from finding others nearby
   };

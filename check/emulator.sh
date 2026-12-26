@@ -1,6 +1,6 @@
 #!/bin/bash
-# Starts an Android emulator and runs device.js on it: check/emulator.sh <API level> <folder for pictures and notes>
-API=$1; OUT=$2; mkdir -p "$OUT"
+# Starts an Android emulator and runs device.js on it: check/emulator.sh <API level> <folder for pictures and notes> [steps of device.js]
+API=$1; OUT=$2; shift 2; mkdir -p "$OUT"
 export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p "$ANDROID_AVD_HOME"
 export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
 IMAGE="system-images;android-$API;google_apis;x86_64"
@@ -19,6 +19,6 @@ for i in $(seq 1 200); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null 
 # what the phone says, kept outside of it as it comes, in case it stops answering
 (while kill -0 $E 2>/dev/null; do adb logcat -v time 2>/dev/null; sleep 2; done > /tmp/live.txt) & L=$!
 (while kill -0 $E 2>/dev/null; do echo "$(date +%T) $(timeout 10 adb shell 'cat /proc/loadavg; grep -E "MemAvailable|SwapFree" /proc/meminfo' 2>&1 | tr -s ' \n' ' ') host $(cut -d' ' -f1 /proc/loadavg) $(ps -o rss= -p $E | awk '{print int($1/1024)}')MB of $(free -m | awk '/Mem/{print $7}') free"; sleep 15; done > "$OUT/load.txt") & M=$!
-timeout 1200 node check/device.js "$OUT"; R=$?
+timeout 1200 node check/device.js "$OUT" "$@"; R=$?
 kill $L $M 2>/dev/null; tail -n 2500 /tmp/live.txt | cut -c1-400 > "$OUT/live.txt"; grep -E "ANR in|FATAL|Fatal signal|lowmemorykiller|Out of memory|died|onRenderProcessGone|warrenpeace" /tmp/live.txt | tail -n 400 | cut -c1-300 > "$OUT/trouble.txt"
 timeout 20 adb emu kill > /dev/null 2>&1; exit $R

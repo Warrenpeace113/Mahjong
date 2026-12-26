@@ -63,6 +63,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private Keep keep;
     private Lan lan;
+    private Update update;
     private ConnectivityManager net;
     private ClipboardManager clip;
     private WifiManager.MulticastLock hearing;
@@ -103,6 +104,7 @@ public class MainActivity extends Activity {
                 if (n != null) n.bindSocket(s);
             }
         });
+        update = new Update(this, getString(R.string.depot), x -> tell("fromStore", x));
         WifiManager w = (WifiManager) getApplicationContext().getSystemService(WIFI_SERVICE);
         if (w != null) {
             hearing = w.createMulticastLock("mahjong"); // without it, a phone may not notice calls meant for everyone
@@ -251,6 +253,18 @@ public class MainActivity extends Activity {
                 startActivity(Intent.createChooser(i, null));
             });
         }
+
+        /** Is there a newer version of the app? The answer comes through App.fromStore, and so does how far it is with update. */
+        @JavascriptInterface
+        public void check() { update.look(); }
+
+        /** Get the newer version and install it. */
+        @JavascriptInterface
+        public void update() { update.get(); }
+
+        /** Whether Android lets this app install one, or will ask first. */
+        @JavascriptInterface
+        public boolean mayInstall() { return getPackageManager().canRequestPackageInstalls(); }
 
         /** A picture for the profile, from the camera or from the ones on the phone. It comes back through App.gotPicture. */
         @JavascriptInterface
@@ -451,6 +465,7 @@ public class MainActivity extends Activity {
         main.removeCallbacksAndMessages(null);
         listen(false);
         sign(0);
+        update.close();
         if (asleep) web.resumeTimers(); // this one is shared by everything in the app
         web.destroy();
         web = null;

@@ -1,7 +1,10 @@
-/* ---------- The Christmas tiles ----------
-   The same 36 kinds as in art.js, on the same 60 x 80 tile: Bams are candy canes, Craks are presents, Dots are
-   ornaments. Every suit keeps its color and every tile its number, so a hand reads the same way as before. */
-const Christmas = ({ glyph, text, around, mid, small }) => {
+/* Christmas: Bams are candy canes, Craks are presents, Dots are ornaments. The first set after the classic one, drawn before the kit was. */
+Sets.christmas = { name: 'Christmas', says: 'Bams are candy canes, Craks are presents and Dots are ornaments.',
+  falls: () => [], how: 'snow', // what drifts over the menus
+  look: { face: '#fbfcf8', rim: '#17693f', lining: '#fbfcf8', gloss: '#ffffff2e', hair: '#17693f33', table: '#1f5b41', deep: '#123b2a', well: '#0b281c', teal: '#7fd8cf',
+  back: () => 'linear-gradient(90deg,#0000 39%,#d92b3a 0 61%,#0000 0),linear-gradient(#0000 41%,#d92b3a 0 59%,#0000 0),linear-gradient(135deg,#2a8a58,#17693f 60%,#1f7a4b)' },
+  drawn({ glyph, text, mid, small }) {
+  const around = (n, f) => Array.from({ length: n }, (_, i) => f(360 / n * i)).join('');
   const SNOW = '#fbfcf8', PINE = '#17693f', NIGHT = '#0f4a2c', BERRY = '#c31f30', WINE = '#8f1222', ICE = '#2a6fb0', FROST = '#cfe4f2', GOLD = '#e2a32c', INK = '#2b1722', COOKIE = '#b5703a', CRUST = '#85481c', LIME = '#6aa05a';
   const index = (s, fill) => text(s, 5, 19.5, 20, fill), n1 = v => +v.toFixed(2);
 
@@ -95,4 +98,4 @@ const Christmas = ({ glyph, text, around, mid, small }) => {
   mini.push('', `<rect width="60" height="80" fill="#ffe08a"/><g transform="translate(3 -2) scale(.9)">${CAP}</g>` + text('J', 30, 76, 28, INK, mid));
   const F = '#b47a12', flower = b => `<g transform="translate(32 45) scale(1.120)">${b}</g>` + index('F', F), miniFlower = b => `<g transform="translate(30 40) scale(1.200)">${b}</g>`;
   return { full, mini, BLOOMS, flower, miniFlower, CAP, BIRD };
-};
+  } };

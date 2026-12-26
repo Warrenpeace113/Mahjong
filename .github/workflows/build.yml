@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  packages: write
 
 jobs:
   android:
@@ -31,8 +32,10 @@ jobs:
 
       - name: Build the APK
         run: |
+          export BUILD=$(( ($(date +%s) - 1767225600) / 60 )) # the minutes since the start of 2026, see app/build.gradle
           gradle assembleRelease --no-daemon --stacktrace
           cp app/build/outputs/apk/release/app-release.apk Mahjong.apk
+          echo "BUILD=$BUILD" >> "$GITHUB_ENV"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -46,7 +49,12 @@ jobs:
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest Mahjong.apk \
             --title "Mahjong $(cat VERSION) (build ${{ github.run_number }})" \
-            --notes "On your Android phone, download Mahjong.apk and open it to install or update. How the app gets onto iPhones is in README.md."
+            --notes "$(printf '%s\n\nOn your Android phone, download Mahjong.apk and open it to install or update. From version 1.3 on, the app finds new versions by itself. How it gets onto iPhones is in README.md.' "$([ "$(head -1 NEWS)" = "$(cat VERSION)" ] && tail -n +2 NEWS | sed 's/^/- /')")"
+
+      - name: Put it where the app looks for new versions
+        env:
+          TOKEN: ${{ github.token }}
+        run: node app/offer.js Mahjong.apk "$BUILD" "$(cat VERSION)"
 
   iphone:
     runs-on: macos-26

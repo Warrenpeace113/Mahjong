@@ -12,7 +12,7 @@
 
   function bring(id) { // this screen and no other
     for (const p of document.querySelectorAll('.page')) { const on = p.id === 'p-' + id; if (!on && !p.hidden) { p.hidden = true; if (p.classList.contains('sub')) p.innerHTML = ''; } if (on) p.hidden = false; }
-    at = id; if (id !== 'title') clearInterval(idle); dress();
+    at = id; if (id !== 'title') clearInterval(idle); dress();/*[app]*/ if (id === 'main') setTimeout(offer, 900);/*[/app]*/
   }
   const fill = id => { DRAW[id](); pg(id).style.setProperty('--k', hue(id)); };
   /* from: the thing that was pressed */
@@ -53,8 +53,11 @@
     rest.forEach((e, i) => move(e, [{ transform: `translateY(80px) rotate(${i % 2 ? 3 : -3}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 460, delay: 70 + i * 48 }));
   }
 
-  /* It snows on the title and the main menu while the Christmas tiles are out */
-  const snow = () => prefs.tiles !== 'christmas' ? '' : `<div class="snow" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => `<i style="left:${i * 41 % 101}%;--s:${3 + i % 4 * 1.5}px;animation-duration:${8 + i % 5 * 1.9}s;animation-delay:-${(i * 2.37 % 15).toFixed(1)}s"></i>`).join('')}</div>`;
+  /* Something of the set in use drifts over the title and the main menu: snow at Christmas, bubbles in the ocean */
+  const snow = () => {
+    const n = worn(), t = Sets[n], l = t ? t.falls(Kit) : 0; if (!t) return ''; const how = t.how || 'drift', many = { snow: 26, rain: 30, glow: 26 }[how] || 17;
+    return `<div class="snow ${how}" data-of="${n}" aria-hidden="true">${Array.from({ length: many }, (_, i) => `<i style="left:${i * 41 % 101}%;${how === 'glow' ? `top:${(i * 29 + 3) % 97}%;` : ''}--s:${how === 'snow' ? 3 + i % 4 * 1.5 : how === 'rain' ? 15 + i % 3 * 5 : how === 'glow' ? 7 + i % 4 * 4 : 13 + i % 4 * 5}px;--x:${(i * 53 % 90) - 45}px;--r:${(i % 2 ? 1 : -1) * (120 + i * 47 % 260)}deg;animation-duration:${how === 'rain' ? 1.5 + i % 4 * .3 : how === 'glow' ? 2.2 + i % 5 * .7 : 8 + i % 5 * 1.9}s;animation-delay:-${(i * 2.37 % 15).toFixed(1)}s">${l.length ? `<svg viewBox="-10 -10 20 20">${l[i % l.length]}</svg>` : ''}</i>`).join('')}</div>`;
+  };
 
   /* ---------- The title screen ---------- */
   let idle = 0;
@@ -68,7 +71,7 @@
       h += `<div class="wt${i % 5 === 2 ? ' up' : ''}" style="transform:translate(${(x0 + c * tw - odd).toFixed(1)}px,${(y0 + r * th).toFixed(1)}px)"><div class="wi"><span class="bk"></span><span class="fc"><svg viewBox="0 0 60 80"><use href="#f${SHOWN[i++ % SHOWN.length]}"/></svg></span></div></div>`;
     }
     const word = (w, n) => `<span>${[...w].map((c, k) => `<i style="--i:${n + k}">${c}</i>`).join('')}</span>`;
-    p.innerHTML = `${snow()}<h1 aria-label="American Mahjong">${word('American', 0)}${word('Mahjong', 8)}</h1><div id="wall">${h}</div><button id="bPlay" aria-label="Play" style="transform:translate(${(x0 + (pc + (odd ? .5 : 0)) * tw).toFixed(1)}px,${(y0 + pr * th).toFixed(1)}px)"><svg viewBox="0 0 60 80"><use href="#cap" width="60" height="80"/><text x="30" y="72.500" font-size="20" fill="#2b1722" text-anchor="middle" textLength="45" lengthAdjust="spacingAndGlyphs">PLAY</text></svg></button>`;
+    p.innerHTML = `${snow()}<h1 aria-label="American Mahjong">${word('American', 0)}${word('Mahjong', 8)}</h1><div id="wall">${h}</div><button id="bPlay" aria-label="Play" style="transform:translate(${(x0 + (pc + (odd ? .5 : 0)) * tw).toFixed(1)}px,${(y0 + pr * th).toFixed(1)}px)"><svg viewBox="0 0 60 80"><use href="#cap" width="60" height="80"/><text x="30" y="72.500" font-size="20" fill="var(--print)" text-anchor="middle" textLength="45" lengthAdjust="spacingAndGlyphs">PLAY</text></svg></button>`;
     clearInterval(idle); idle = setInterval(() => { if (document.hidden || still()) return; const l = p.querySelectorAll('.wt'); if (l.length) l[Math.floor(Math.random() * l.length)].classList.toggle('up'); }, 700);
   }
   /* Play: the wall comes down, the name flies up, and the main menu is dealt onto the empty table */
@@ -106,7 +109,7 @@
   ];
   const streakLine = () => stats.streak > 1 ? `${stats.streak} wins in a row` : stats.wins ? `${stats.wins} ${stats.wins === 1 ? 'win' : 'wins'}` : prefs.name ? 'No wins yet' : 'Tap to set up your profile';
   function drawMain() {
-    const m = pg('main'); if (!m.firstChild) m.innerHTML = `<header><button class="mine-b" id="bMe" data-go="me"></button><button class="ic" data-open="dHelp" aria-label="How to play">?</button></header><h1 aria-label="American Mahjong"><span>American</span><span>Mahjong</span></h1><div id="bans"><button class="ban" id="bGoOn" hidden></button><button class="ban" id="knock" hidden></button></div><nav id="mts">${MT.map(([id, t, c, art]) => `<button class="mt${c}" data-go="${id}">${art}<b>${t}</b></button>`).join('')}</nav>`;
+    const m = pg('main'); if (!m.firstChild) m.innerHTML = `<header><button class="mine-b" id="bMe" data-go="me"></button><button class="ic" data-open="dHelp" aria-label="How to play">?</button></header><h1 aria-label="American Mahjong"><span>American</span><span>Mahjong</span></h1><div id="bans"><button class="ban" id="bGoOn" hidden></button><button class="ban" id="knock" hidden></button>/*[app]*/<button class="ban" id="bNew" hidden></button>/*[/app]*/</div><nav id="mts">${MT.map(([id, t, c, art]) => `<button class="mt${c}" data-go="${id}">${art}<b>${t}</b></button>`).join('')}</nav>`;
     homeState();
   }
   /* Now and then one of the tiles comes to life */
@@ -115,10 +118,12 @@
   /* What changes on the menus while they are open: your picture, the match you left, other tables, the cards */
   function homeState() {
     const m = pg('main'); if (m.firstChild) {
-      const s = m.querySelector('.snow'); if (!s !== (prefs.tiles !== 'christmas')) { if (s) s.remove(); else m.insertAdjacentHTML('afterbegin', snow()); }
+      const s = m.querySelector('.snow'), of = Sets[worn()] ? worn() : ''; if ((s ? s.dataset.of : '') !== of) { if (s) s.remove(); if (of) m.insertAdjacentHTML('afterbegin', snow()); }
+      { const t = m.querySelector('[data-go=looks]'), e = t.querySelector('em'), on = freshSets().length > 0; if (!e === on) { if (e) e.remove(); else t.insertAdjacentHTML('beforeend', '<em>New</em>'); } }
       const me = $('bMe'), h = `${myFace()}<span><b>${esc(prefs.name || 'Player')}</b><small>${streakLine()}</small></span>`; if (me.was !== h) { me.innerHTML = me.was = h; me.setAttribute('aria-label', `Your profile. ${prefs.name || 'Player'}, ${streakLine()}`); }
       const go = $('bGoOn'), k = parked && parked.G; go.hidden = !k; if (k) go.innerHTML = `<span class="faces">${k.in.filter(p => p).map(p => k.who[p] ? badge((parked.folk || [])[p] || '?', p) : Art.face((k.cast || FULL)[p])).join('')}</span><span><b>Back to your match</b>${k.phase === 'over' ? `Hand ${k.no} is over` : `Hand ${k.no}, ${k.wall.length} tiles left`}</span><i class="go-on"></i>`;
       const t = m.querySelector('[data-go=multi]'), e = t.querySelector('em'), say = T ? hosting() ? 'Table open' : 'Seated' : ''; if ((e ? e.textContent : '') !== say) { if (e) e.remove(); if (say) t.insertAdjacentHTML('beforeend', `<em>${say}</em>`); } knock();
+      /*[app]*/{ const b = $('bNew'), h = next ? `<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg><span><b>Version ${esc(next.version)} is here</b>Tap to update</span><i class="go-on"></i>` : ''; b.hidden = !h; if (b.was !== h) b.innerHTML = b.was = h; }/*[/app]*/
     }
     for (const e of document.querySelectorAll('[data-under]')) e.textContent = under(e.dataset.under);
     const b = $('bStart'); if (b) { b.textContent = playable() ? 'Deal me in' : prefs.card === 'national' ? 'Add your card' : customId() ? 'Add more hands' : 'Make a card'; $('soloNote').textContent = parked && playable() ? 'This ends the match you left.' : ''; }
@@ -269,15 +274,40 @@ ${l.length ? `<div class="box">${l.map(p => `<div class="known"><span>${p.name ?
 /*[claude]*/  const waiting = () => reading || found.length ? `<button class="waits" data-photo>${CAM}<span><b>${reading ? 'Reading your picture' : `${many(found.length)} from your picture`}</b>${reading ? 'This can take a minute or two.' : 'Tap to check and add them.'}</span></button>` : '';
 /*[/claude]*/
   /* ---------- Customize ---------- */
-  const TILES = [['classic', 'Classic'], ['christmas', 'Christmas']]; let faces = 'classic'; // the sets of tiles, and the one on the screen
-  const TABLES = [['cranberry', 'Cranberry', '#8c2147'], ['turquoise', 'Turquoise', '#14686f'], ['midnight', 'Midnight', '#2b3767'], ['walnut', 'Walnut', '#6b4430'], ['evergreen', 'Evergreen', '#1f5b41'], ['plum', 'Plum', '#5b3271']];
+  let faces = 'classic'; // the set on the screen
+  const TABLES = [['match', 'To match the tiles'], ['cranberry', 'Cranberry'], ['turquoise', 'Turquoise'], ['midnight', 'Midnight'], ['walnut', 'Walnut'], ['evergreen', 'Evergreen'], ['plum', 'Plum']];
+  /* The sets of tiles. Some have to be earned: a trophy opens them (see ui.js) */
+  const SHELVES = [['Tiles', ['classic', 'nature', 'animals', 'ocean', 'princess', 'weather', 'western', 'astrology']], ['Holiday tiles', ['newyear', 'valentine', 'stpatrick', 'easter', 'july', 'halloween', 'thanksgiving', 'hanukkah', 'christmas']]], SETS = SHELVES.flatMap(x => x[1]);
+  const setName = n => Sets[n] ? Sets[n].name : 'Classic', setSays = n => Sets[n] ? Sets[n].says : 'Bamboos, characters and dots, the way they’ve always been.';
+  const keyTo = n => TROPHIES.find(t => t[5] && t[5].opens === n), isOpen = n => { const t = keyTo(n); return !t || !!(stats.got || {})[t[0]]/*[claude]*/ || !!prefs.all/*[/claude]*/; };
+  const worn = () => SETS.includes(prefs.tiles) && isOpen(prefs.tiles) ? prefs.tiles : 'classic', freshSets = () => SETS.filter(n => isOpen(n) && !(prefs.seen || []).includes(n));
+  const FAN = [0, 13, 32, JOKER], LOCK = '<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 11V8a4.500 4.500 0 0 1 9 0v3"/><rect x="4.500" y="10.500" width="15" height="10.500" rx="3"/></svg>';
+  const goalBar = t => { const f = t[5].so; if (!f) return ''; const [n, of] = f(), k = Math.min(n, of); return `<i class="goal" style="--p:${k / of}"><u></u>${k} of ${of}</i>`; };
+  const setCard = (n, now, isNew) => isOpen(n) ? `<label data-faces="${n}"><input type="radio" name="tiles" value="${n}" id="tiles-${n}"${n === now ? ' checked' : ''}><span><u>${FAN.map(k => `<i class="tt">${Art.one(n, k)}</i>`).join('')}</u><b>${setName(n)}</b></span>${isNew ? '<em>New</em>' : ''}</label>`
+    : `<button data-faces="${n}" data-set="${n}" aria-label="${setName(n)}, locked. ${keyTo(n)[5].soon}"><span><u>${'<i class="tt bkt"></i>'.repeat(FAN.length)}${LOCK}</u><b>${setName(n)}</b><small>${keyTo(n)[5].soon}</small>${goalBar(keyTo(n))}</span></button>`;
   const demo = () => { const m = prefs.big; return `<div id="demo"><div class="mat"><p class="row">${'<span class="tt bkt"></span>'.repeat(7)}</p><p class="thrown">${[13, 24, 27].map(k => pic(k, { mini: true })).join('')}</p></div><p class="hand">${[0, 4, 9, 22, 31, FLOWER, JOKER].map(k => pic(k, { mini: m })).join('')}</p></div>`; };
+  const saysNow = () => `<p>${setSays(worn())}</p><button class="btn" data-set="${worn()}" aria-label="See every tile">See all</button>`;
   function drawLooks() {
-    page('looks', 'Customize', `${demo()}
-${grp('Tiles', `<div class="setpick">${TILES.map(([v, t]) => `<label data-faces="${v}"><input type="radio" name="tiles" value="${v}" id="tiles-${v}"${v === prefs.tiles ? ' checked' : ''}><span><u>${[0, 24, 31, JOKER].map(k => `<i class="tt">${Art.one(v, k)}</i>`).join('')}</u><b>${t}</b></span></label>`).join('')}</div>`)}
-${grp('Table', `<div class="tabpick">${TABLES.map(([v, t, k]) => `<label><input type="radio" name="table" value="${v}" id="table-${v}"${v === prefs.table ? ' checked' : ''}><i style="--c:${k}"></i>${t}</label>`).join('')}</div>`)}
-<div class="box">${flip('big', 'Large print tiles', 'Big numbers instead of the traditional pictures.')}</div>`);
+    const now = worn(), isNew = freshSets(); prefs.seen = SETS.filter(isOpen);
+    page('looks', 'Customize', `${demo()}<div class="say" id="setSays">${saysNow()}</div>
+<section class="grp"><div class="hd"><h3>Table</h3><span id="tabName">${(TABLES.find(t => t[0] === prefs.table) || TABLES[0])[1]}</span></div><div class="tabpick">${TABLES.map(([v, t]) => `<label data-table="${v}" data-faces="${now}"><input type="radio" name="table" value="${v}" id="table-${v}" aria-label="${t}"${v === prefs.table ? ' checked' : ''}><i></i></label>`).join('')}</div></section>
+${SHELVES.map(([t, l], i) => `<section class="grp"><div class="hd"><h3>${t}</h3>${i ? '' : `<label class="flip bare"><span>Large print</span><input type="checkbox" role="switch" id="f-big" data-pref="big"${prefs.big ? ' checked' : ''}></label>`}</div><div class="setpick">${l.map(n => setCard(n, now, isNew.includes(n))).join('')}</div></section>`).join('')}
+/*[claude]*/<div class="box">${flip('all', 'Open every set', 'For testing. Players of the app don’t have this switch.')}</div>/*[/claude]*/`);
   }
+  /* Every tile of one set, and what opens it */
+  function showSet(n) {
+    const t = keyTo(n), on = isOpen(n), use = worn() === n, m = prefs.big, one = (k, i = 0) => `<span class="tt"><svg viewBox="0 0 60 80">${Art.any(n, k, m, i)}</svg></span>`;
+    $('hSet').textContent = setName(n); $('theSet').innerHTML = `<p class="legend">${setSays(n)}</p>${on ? '' : `<div class="earn">${LOCK}<p><b>${t[3].replace(/\.$/, '')}</b> to open this set.</p>${goalBar(t)}</div>`}<div class="all" data-faces="${n}">${Array.from({ length: 34 }, (_, k) => one(k)).join('')}${[0, 1, 2, 3].map(i => one(FLOWER, i)).join('')}${one(JOKER)}<span class="tt bkt"></span></div>`;
+    $('setFoot').hidden = !on; $('setFoot').innerHTML = on ? `<button class="btn go" data-wear="${n}"${use ? ' disabled' : ''}>${use ? 'In use' : 'Use these tiles'}</button>` : ''; open('dSet');
+  }
+  /* Play with this set from now on. b: the button that said so */
+  function wear(n, b) {
+    if (!isOpen(n)) return; prefs.tiles = n; prefs.seen = [...new Set([...(prefs.seen || []), n])]; buzz(12); const looks = at === 'looks' && !$('home').hidden;
+    if (looks) { $('dSet').close(); const i = $('tiles-' + n); if (i) i.checked = true; redress(() => { apply(); dressed(); }); } else { apply(); Snd.shuffle(); if (b) { b.textContent = 'In use'; b.disabled = true; move(b, [{ transform: 'scale(1.1)' }, { transform: 'none' }], { duration: 300 }); } if (g && started) render(); }
+    save();
+  }
+  /* The rest of the screen follows the set: its line of text, and the table that matches */
+  function dressed() { const p = $('setSays'); if (!p) return; p.innerHTML = saysNow(); for (const e of pg('looks').querySelectorAll('.tabpick label')) e.dataset.faces = worn(); }
   /* The tiles in the little scene turn over one by one, into the new set */
   function redress(then) {
     const l = [...pg('looks').querySelectorAll('#demo .tt')]; if (still() || !l.length) return then();
@@ -292,9 +322,34 @@ ${grp('Table', `<div class="tabpick">${TABLES.map(([v, t, k]) => `<label><input 
     page('set', 'Settings', `${away ? '' : grp('Speed', pick('speed', prefs.speed, [['slow', B('Slow')], ['normal', B('Normal')], ['fast', B('Fast')]]))}
 ${grp('Help while you play', `<div class="box">${flip('hints', 'Hints', 'The Hint button suggests what to pass, throw or call.')}${flip('coach', 'Coach', 'Shows your best bet and underlines the tiles that fit it.')}${flip('stop', 'Stop when I can call', prefs.stop ? 'The game waits when a call would help you.' : 'The game keeps moving, even when someone throws your last tile. Watch for it and press Call.')}${prefs.stop ? flip('askAll', 'Stop for every legal call', 'Even the ones that don’t help you.') : ''}</div>`)}
 ${grp('Sound and motion', `<div class="box">${flip('sound', 'Sound', 'Tile clacks and chimes.')}${App && !App.buzzes() ? '' : flip('buzz', 'Vibration', 'A nudge when something needs you.')}${flip('calm', 'Less motion', 'The menus change without the show.')}</div>`)}
-<div class="box"><button class="line-b" data-open="dHelp">How to play</button>/*[app]*/${App.kind() && !App.link() ? '' : `<button class="line-b" data-tell>Send the app to a friend<small>${App.kind() ? 'They get a link that opens on their iPhone.' : 'They open the file on their Android phone to install it.'}</small></button>`}/*[/app]*/</div><p class="say mid-t">/*[app]*/Version ${esc(App.version())}/*[/app]*//*[claude]*/Test version, %%DAY%%/*[/claude]*/</p>`);
+<div class="box"><button class="line-b" data-open="dHelp">How to play</button>/*[app]*/${App.kind() && !App.link() ? '' : `<button class="line-b" data-tell>Send the app to a friend<small>${App.kind() ? 'They get a link that opens on their iPhone.' : 'They open the file on their Android phone to install it.'}</small></button>`}${App.updates ? `<button class="line-b" data-news id="bCheck">${next ? `Update to version ${esc(next.version)}` : 'Check for a new version'}<small id="checked">${next ? 'You have version ' + esc(shortV(App.version())) + '.' : 'The app also looks by itself when you open it.'}</small></button>` : ''}/*[/app]*/</div><p class="say mid-t">/*[app]*/Version ${esc(App.version())}/*[/app]*//*[claude]*/Test version, %%DAY%%/*[/claude]*/</p>`);
   }
 
+/*[app]*/  /* ---------- A newer version of the app ----------
+     Android phones look on GitHub when the game is opened (Update.java). What they find is offered once a day on the title
+     screen or the main menu, never in the middle of a game, and waits on the main menu until it's installed. */
+  let next = null, asking = false, lookedAt = 0, offered = false; // next: { version, news } that's newer than this one. asking: someone pressed the button
+  const shortV = v => String(v).split(' ')[0];
+  function look4(now) { if (!App.updates) return; asking = !!now; lookedAt = Date.now(); App.check(); }
+  App.onNew(x => {
+    const s = x.state; if (s === 'new') { next = x; homeState(); if (asking || $('dNew').open) offer(true); else offer(); } else if (s === 'same') { next = null; homeState(); }
+    if (asking && (s === 'same' || s === 'lost')) { const e = $('checked'); if (e) e.textContent = s === 'same' ? 'You have the newest version.' : 'GitHub can’t be reached right now. Try again later.'; } if (['new', 'same', 'lost'].includes(s)) asking = false;
+    if ($('dNew').open && ['loading', 'ready', 'bad'].includes(s)) drawNew(s, x.part);
+  });
+  /* On the title screen or the main menu, with nothing else open, and not again on the day someone said later */
+  function offer(sure) {
+    if (!next || !sure && (offered || pile.length || turning || $('home').hidden || !['title', 'main'].includes(at) || T || prefs.later && prefs.later[0] === next.version && Date.now() - prefs.later[1] < 20 * 36e5)) return;
+    offered = true; drawNew(); open('dNew');
+  }
+  function drawNew(s = '', part = 0) {
+    const l = String(next.news || '').split('\n').map(t => t.trim()).filter(Boolean), b = $('bUpdate'); $('hNew').textContent = `Version ${next.version} is here`;
+    $('news').innerHTML = `<p class="legend">You have version ${esc(shortV(App.version()))}. Your cards, your record and your match stay as they are.</p>${l.length ? `<ul class="news">${l.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<p class="why" id="newWhy" role="status">${s === 'bad' ? 'That didn’t work. Check your internet and try again.' : s === 'ready' ? 'Your phone takes it from here. When it’s done, tap Open.' : App.mayInstall() ? '' : 'The first time, your phone asks whether Mahjong may install apps. Turn that on, then come back.'}</p>`;
+    b.disabled = s === 'loading'; b.innerHTML = s === 'loading' ? `Getting it, ${Math.round(part)}%` : s === 'ready' ? 'Install' : s === 'bad' ? 'Try again' : 'Update now';
+  }
+  $('bUpdate').onclick = () => { drawNew('loading', 0); App.update(); };
+  $('dNew').addEventListener('close', () => { if (next) { prefs.later = [next.version, Date.now()]; save(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lookedAt > 6 * 36e5) look4(); });
+/*[/app]*/
   /* ---------- Your profile ---------- */
   const FACETOLD = 'The people you play with see your name and picture.'; let picking = false, told = '';
   const count2 = d => d.lines.filter(h => stats.won[wonKey(h)]).length;
@@ -332,8 +387,10 @@ ${stats.hands ? '<button class="lnk mid-t" data-wipe>Start my record over</butto
     if (d.face !== undefined) { picking = !picking; const p = $('facepick'); p.hidden = !picking; b.setAttribute('aria-expanded', picking); Snd.slide(); if (picking && !still()) p.querySelectorAll('.faces16 button').forEach((x, i) => move(x, [{ transform: 'scale(0) rotate(-40deg)' }, { transform: 'none' }], { duration: 320, delay: i * 18 })); return; }
     if (d.pic) return setFace(d.pic + '.' + ((Faces.parse(prefs.face) || [0, 0])[1])); if (d.hue) return setFace(((Faces.parse(prefs.face) || ['bird'])[0]) + '.' + d.hue);
     if (d.snap !== undefined) return /*[app]*/App.picture(true)/*[/app]*//*[claude]*/$('fFaceSnap').click()/*[/claude]*/; if (d.choose !== undefined) return /*[app]*/App.picture(false)/*[/app]*//*[claude]*/$('fFace').click()/*[/claude]*/;
-    if (d.trophy) { const t = TROPHIES.find(x => x[0] === d.trophy), got = (stats.got || {})[t[0]]; $('trophyIs').innerHTML = `<b>${t[2]}.</b> ${t[3]}${got ? ` You did it on ${day(got)}.` : ''}`; Snd.soft(); return move(b, [{ transform: 'rotate(-9deg) scale(1.1)' }, { transform: 'none' }], { duration: 400 }); }
-    if (d.wipe !== undefined) { if (twice(b, 'Tap again. This can’t be undone.')) { Object.assign(stats, { hands: 0, wins: 0, streak: 0, longest: 0, best: 0, bestName: '', won: {}, got: {} }); save(); drawMe(); toastHome('Your record starts fresh.'); } return; }
+/*[app]*/    if (b.id === 'bNew' || d.news !== undefined && next) return offer(true); if (d.news !== undefined) { $('checked').textContent = 'Looking…'; return look4(true); }
+/*[/app]*/    if (d.set) return showSet(d.set);
+    if (d.trophy) { const t = TROPHIES.find(x => x[0] === d.trophy), got = (stats.got || {})[t[0]]; $('trophyIs').innerHTML = `<b>${t[2]}.</b> ${t[3]}${got ? ` You did it on ${day(got)}.` : ''}${t[5] ? ` It ${got ? 'opened' : 'opens'} the ${setName(t[5].opens)} tiles.` : ''}`; Snd.soft(); return move(b, [{ transform: 'rotate(-9deg) scale(1.1)' }, { transform: 'none' }], { duration: 400 }); }
+    if (d.wipe !== undefined) { if (twice(b, 'Tap again. Trophies and the tiles they opened go too.')) { Object.assign(stats, BLANK()); prefs.seen = SETS.filter(isOpen); apply(); save(); drawMe(); toastHome('Your record starts fresh.'); } return; }
 /*[app]*/    if (d.tell !== undefined) return App.send();
 /*[/app]*/    const what = d.tb; if (what === 'send') return App.share(`Let’s play mahjong! In the Mahjong app, tap Multiplayer, then Online, and add my code: ${App.code()}`); if (what === 'settings') return App.settings(); if (what === 'code') return addCode(); if (what === 'renew') { if (twice(b, 'Tap again. The old code stops working.')) App.renew(); return; }
     if (what === 'more') { prefs.mates = [...mates(), '']; drawTable(); return $('fk' + mates().length).focus(); } if (what === 'phone') return startPhone(); if (what === 'host') return openTable(); if (what === 'deal') return startTable(); if (what === 'leave') return leaveTable();
@@ -342,17 +399,17 @@ ${stats.hands ? '<button class="lnk mid-t" data-wipe>Start my record over</butto
   $('home').addEventListener('keydown', e => { const t = e.target; if (e.key === 'Enter' && t.type === 'text') { e.preventDefault(); if (t.id === 'fkCode') return addCode(); const next = t.dataset.folk && $('fk' + (+t.dataset.folk + 2)); if (next) next.focus(); else t.blur(); } });
   $('home').addEventListener('change', e => {
     const t = e.target, v = t.value; if (t.type === 'text') { prefs.name = short(prefs.name); return save(); } if (t.type === 'file') return; if (t.type === 'radio') { if (!['tiles'].includes(t.name)) Snd.soft(); buzz(8); }
-    if (t.dataset.pref) { prefs[t.dataset.pref] = t.checked; settled(t.dataset.pref); if (t.dataset.pref === 'big') redress(() => { $('demo').outerHTML = demo(); }); if (t.dataset.pref === 'stop') { const y = pg('set').querySelector('.in').scrollTop; drawSet(); pg('set').querySelector('.in').scrollTop = y; $('f-stop').focus({ preventScroll: true }); } }
+    if (t.dataset.pref) { prefs[t.dataset.pref] = t.checked; settled(t.dataset.pref); if (t.dataset.pref === 'big') redress(() => { $('demo').outerHTML = demo(); });/*[claude]*/ if (t.dataset.pref === 'all') { const i = pg('looks').querySelector('.in'), y = i.scrollTop; prefs.seen = SETS; drawLooks(); pg('looks').querySelector('.in').scrollTop = y; $('f-all').focus({ preventScroll: true }); }/*[/claude]*/ if (t.dataset.pref === 'stop') { const y = pg('set').querySelector('.in').scrollTop; drawSet(); pg('set').querySelector('.in').scrollTop = y; $('f-stop').focus({ preventScroll: true }); } }
     if (t.name === 'm-seats') { prefs.seats = +v; $('gRival').hidden = prefs.seats !== 2; setPic(soloPic()); setTimeout(() => chat(v), 330); }
     if (t.name === 'm-rival') { prefs.rival = +v; setPic(soloPic()); setTimeout(() => speak(2, LINES[2][+v]), 380); }
     if (t.name === 'm-level') { prefs.level = v; if (at === 'solo') chat(v); if (kind === 'host') share(); }
     if (t.name === 'm-card') { prefs.card = v; if (v !== 'house') Library.connect(); setPic(at === 'solo' ? soloPic() : multiPic()); }
     if (t.name === 'm-mseats') prefs.mseats = +v; if (t.name === 'm-where') { prefs.where = v; } if (t.name === 'm-party') prefs.party = v; if (at === 'multi') { reach(); if (/m-(mseats|where|party|card)/.test(t.name)) { if (hosting()) { if (t.name === 'm-mseats') reseat(); else publish(); } drawTable(); } }
-    if (t.name === 'speed') prefs.speed = v; if (t.name === 'table') { const r = t.closest('label').querySelector('i').getBoundingClientRect(); prefs.table = v; repaint(r); } if (t.name === 'tiles') { prefs.tiles = v; redress(apply); }
+    if (t.name === 'speed') prefs.speed = v; if (t.name === 'table') { prefs.table = v; $('tabName').textContent = TABLES.find(x => x[0] === v)[1]; repaint(); } if (t.name === 'tiles') { prefs.tiles = v; redress(() => { apply(); dressed(); }); }
     if (t.name !== 'tiles') apply(); if (g && over) render(); if (kind === 'host') { poke(); share(); } save();
   });
   /* The new color of the table spreads over the little scene */
-  function repaint(r) { const m = pg('looks').querySelector('.mat'); if (!m || still()) return; const q = m.getBoundingClientRect(), i = document.createElement('i'); i.className = 'wash'; i.style.cssText = `background:${getComputedStyle(document.documentElement).getPropertyValue('--table')}`; m.prepend(i); i.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380 }).onfinish = () => i.remove(); move(m, [{ transform: 'scale(.985)' }, { transform: 'none' }], { duration: 300 }); Snd.soft(); }
+  function repaint() { const m = pg('looks').querySelector('.mat'); if (!m || still()) return; const i = document.createElement('i'); i.className = 'wash'; i.style.cssText = `background:${getComputedStyle(document.documentElement).getPropertyValue('--table')}`; m.prepend(i); i.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380 }).onfinish = () => i.remove(); move(m, [{ transform: 'scale(.985)' }, { transform: 'none' }], { duration: 300 }); Snd.soft(); }
 /*[claude]*/  for (const f of ['fFace', 'fFaceSnap']) $(f).onchange = e => { const l = e.target.files; if (l.length) takeFace(l[0]); e.target.value = ''; };
 /*[/claude]*//*[app]*/  App.pictures(t => {
     if (/^data:/.test(t)) return void takeFace(new Blob([Uint8Array.from(atob(t.slice(t.indexOf(',') + 1)), c => c.charCodeAt(0))], { type: 'image/jpeg' }));
