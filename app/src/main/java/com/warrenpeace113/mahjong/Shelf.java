@@ -12,18 +12,24 @@ import android.provider.OpenableColumns;
 import java.io.File;
 import java.io.FileNotFoundException;
 
-/** Where other apps can reach one file, when they are asked to: the camera puts a picture here, and the app itself can be sent to a friend from here. */
+/**
+ * Where other apps can reach one file, when they are asked to: the camera puts a picture here, the app itself can be sent to a friend
+ * from here, and Android takes a new version of it from here.
+ */
 public class Shelf extends ContentProvider {
-    static final String PHOTO = "me.jpg", APP = "Mahjong.apk";
+    static final String PHOTO = "me.jpg", APP = "Mahjong.apk", NEW = "Mahjong-new.apk";
 
     static Uri uri(Context c, String name) { return Uri.parse("content://" + c.getPackageName() + ".shelf/" + name); }
 
     static File photo(Context c) { return new File(c.getCacheDir(), PHOTO); }
 
+    static File fresh(Context c) { return new File(c.getCacheDir(), NEW); }
+
     private File file(Uri uri) throws FileNotFoundException {
         String name = uri.getPath() == null ? "" : uri.getPath().substring(1);
         if (PHOTO.equals(name)) return photo(getContext());
         if (APP.equals(name)) return new File(getContext().getApplicationInfo().sourceDir);
+        if (NEW.equals(name)) return fresh(getContext());
         throw new FileNotFoundException(name);
     }
 
@@ -34,7 +40,7 @@ public class Shelf extends ContentProvider {
     }
 
     @Override
-    public String getType(Uri uri) { return ("/" + APP).equals(uri.getPath()) ? "application/vnd.android.package-archive" : "image/jpeg"; }
+    public String getType(Uri uri) { return ("/" + PHOTO).equals(uri.getPath()) ? "image/jpeg" : Depot.APK; }
 
     /** Its name and size, which the other app may show. */
     @Override

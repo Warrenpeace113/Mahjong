@@ -10,7 +10,9 @@ Every push to `main` builds a new APK with GitHub Actions and attaches it to the
 
 1. On your phone, open **Releases → latest** in this repo and download `Mahjong.apk`.
 2. Open the file. If Android asks, allow your browser to install unknown apps.
-3. To update, download the newest APK the same way. It installs over the old one and keeps your cards, your record and your match.
+3. From version 1.3 on, the app updates itself: when you open it, it looks for a new version here on GitHub and offers to install it. The first time, Android asks whether Mahjong may install apps. To get from an older version to 1.3, download the APK once more the same way. It installs over the old one and keeps your cards, your record and your match.
+
+**So that the app can see new versions**, the package they lie in has to be public, once. This repository stays private: only the finished app can be downloaded, not the code. Open the [package's settings](https://github.com/users/Warrenpeace113/packages/container/mahjong/settings), go to **Danger Zone → Change visibility**, choose **Public** and type `mahjong`. GitHub doesn't let you make it private again.
 
 Everyone who plays along on their own phone needs the app too. **Settings → Send the app to a friend** hands them the file, for example with Quick Share.
 
@@ -38,7 +40,7 @@ Without the Developer Program, every build leaves an unsigned `Mahjong.ipa` unde
 - **Single player**: against three, two or one of the computer players, the card, and how hard it gets.
 - **Multiplayer**: local (one phone passed around, or a phone each on the same Wi-Fi) or online, with the same choices.
 - **Cards**: the House card, the National card you own, and as many custom cards as you like.
-- **Customize**: the tiles (Classic or Christmas) and the table. Each phone keeps its own, so two people at one table can have different tiles.
+- **Customize**: 17 sets of tiles, some of which a trophy opens, and the table. Each phone keeps its own, so two people at one table can have different tiles.
 - **Profile**: your name, picture, record, trophies and the hands you've made. Name and picture show at the table, on the other phones too.
 - **Settings**: speed, hints, coach, stopping for calls, sound, vibration, less motion.
 
@@ -55,12 +57,12 @@ Cards, profile, record, settings and the match you're in are kept on the phone, 
 ## Project layout
 
 - `game/` is the game itself. `python3 game/build.py` puts it together as one page, `game/dist/app.html` (and `index.html`, the test version).
-- `VERSION` is the version of both apps.
+- `VERSION` is the version of both apps. `NEWS` says what's new in it, for the offer to update: the version on the first line, then a line for each thing.
 - `app/src/main/assets/index.html` is that page inside both apps. The build makes it fresh each time.
-- `app/` is the Android app. `MainActivity.java` shows the page on the whole screen. `Lan.java` connects phones on the same Wi-Fi. `Keep.java` saves the game's files. `Shelf.java` lets the camera hand over a picture for the profile, and other apps take this app to a friend. The relays are in `game/src/app.js`.
+- `app/` is the Android app. `MainActivity.java` shows the page on the whole screen. `Lan.java` connects phones on the same Wi-Fi. `Keep.java` saves the game's files. `Shelf.java` lets the camera hand over a picture for the profile, and other apps take this app to a friend. `Update.java` and `Depot.java` look for a new version, in the package on GitHub that `app/offer.js` fills with every release. The relays are in `game/src/app.js`.
 - `ios/` is the iPhone app. `Game.swift` shows the page, and `phone.js` is what the page can ask it for. `Lan.swift` and `Keep.swift` do what the Java files of the same name do. `build.sh` builds it on a Mac and sends it to TestFlight, and `testflight.js` hands a new build to everyone who has the link.
 - `game/src/ui.js` is the table and everything around a match, `game/src/menus.js` and `menus.css` the menus, `game/src/faces.js` the pictures for the profile.
-- `game/src/art.js` draws the Classic tiles and `game/src/christmas.js` the Christmas ones. The colors of the tiles' edges and backs are at the top of `game/src/page.html`.
+- `game/src/art.js` draws the Classic tiles. Every other set is a file in `game/src/sets`, drawn with what is in `game/src/kit.js`: its name, its colors, its few drawings, and what drifts over the menus. `SHELVES` in `game/src/menus.js` puts the sets in order, and `TROPHIES` in `game/src/ui.js` says which of them have to be earned.
 - `game/icon/draw.js` draws the icons from the game's own joker.
 - `app/mahjong.keystore` signs every APK with the same key so updates install over each other. Keep this repo private.
 - **Actions → Try it out** runs the app on Android emulators and simulated iPhones and plays over the real relays. Pictures and notes end up in branches named `results-…`. The top of `.github/workflows/check.yml` says how to start each part.

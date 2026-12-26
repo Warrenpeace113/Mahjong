@@ -1,0 +1,4 @@
+<resources>
+    <!-- Where the app looks for new versions of itself -->
+    <string name="depot" translatable="false">https://ghcr.io/warrenpeace113/mahjong</string>
+</resources>

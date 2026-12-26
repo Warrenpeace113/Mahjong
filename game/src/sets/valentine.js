@@ -1,0 +1,34 @@
+/* Valentine: Bams are roses, Craks are love letters, Dots are diamond rings */
+Sets.valentine = { name: 'Valentine’s', says: 'Bams are roses, Craks are love letters and Dots are diamond rings.',
+  falls: K => ['#ffc9d6', '#fff3f3', '#f07f9c'].map(c => K.heart(0, 0, 8.500, c)), // what drifts over the menus
+  look: { face: '#fff3f3', rim: '#c4284f', lining: '#fff3f3', gloss: '#ffc9d62e', hair: '#c4284f1f', table: '#a8456a', deep: '#7a2b49', well: '#52192f', teal: '#ffe2c0',
+  back: () => Kit.back('#c4284f', `<defs><pattern id="p" width="15" height="16" patternUnits="userSpaceOnUse"><path id="h" d="M4 8.200C1.800 6.500.2 5 .2 3.200.2 1.900 1.200 1.200 2.200 1.200 3 1.200 3.700 1.600 4 2.300 4.300 1.600 5 1.200 5.800 1.200 6.800 1.200 7.800 1.900 7.800 3.200 7.800 5 6.200 6.500 4 8.200z" fill="#f08aa4"/><path transform="translate(7.500 8)" d="M4 8.200C1.800 6.500.2 5 .2 3.200.2 1.900 1.200 1.200 2.200 1.200 3 1.200 3.700 1.600 4 2.300 4.300 1.600 5 1.200 5.800 1.200 6.800 1.200 7.800 1.900 7.800 3.200 7.800 5 6.200 6.500 4 8.200z" fill="#e35a7c"/></pattern></defs><rect width="60" height="80" fill="#c4284f"/><rect width="60" height="80" fill="url(#p)"/>`) },
+  draw({ P, L, C, O, E, R, at, around, star, spark, heart, leaf, petals, glyph, letter, jester }) {
+    const GREEN = '#2b7f4c', RED = '#cf2547', VIOLET = '#6c52b8', INK = '#5c1734', CREAM = '#fffafa', PINK = '#ee86a3', PALE = '#fbcfd9', DARK = '#99183a', GOLD = '#e5a93c', ROSES = [RED, PINK, '#8d6fd0'], SHADE = [DARK, '#d2577a', VIOLET];
+    const rose = (c, k) => L('M0 12V-4', GREEN, 1.700) + at(0, 7, 1, leaf(7, 4.500, GREEN), -55) + at(0, 3, 1, leaf(7, 4.500, GREEN), 55) + P('M-4.300-8C-4.300-3-2.500-2 0-2S4.300-3 4.300-8C3-7.500 2-8.500 0-12-2-8.500-3-7.500-4.300-8z', ROSES[k]) + P('M-3.300-10.700C-1.500-12.500 1.500-12.500 3.300-10.700 3-7.500 1.500-6 0-5.500-1.500-6-3-7.500-3.300-10.700z', SHADE[k]) + L('M-1.200-9.600q1.200-1 2.400 0', ROSES[k], .9);
+    const ring = (c, k) => O(0, 3.500, 6, c, 2.600) + P('M-4.500-10H4.500L6.300-7.200 0-1-6.300-7.200z', ['#a9dcc0', '#f7b3c3', '#c8bdf2'][k]) + L('M-4.500-10H4.500L6.300-7.200 0-1-6.300-7.200zM-6.300-7.200H6.300M-2-7.200L0-1 2-7.200', c, .9);
+    const note = R(14, 37, 34, 26, CREAM, 2) + `<rect x="14" y="37" width="34" height="26" rx="2" fill="none" stroke="${PINK}" stroke-width="1.200"/>`, mail = P('M10 51L31 64 52 51V73a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z', RED) + L('M11.500 75L25 62.500M50.500 75L37 62.500', DARK, 1.300) + heart(31, 66.500, 5, PALE);
+    const lovebird = (a, b, c) => P('M2 23L-3 33l5 1.500 5-9z', b) + P('M-3 4C-3-5 3-11 10-10.500 17-10 20-5 19 1 18 6 17 9 16.500 13 15.500 21 9 27 2 25-3 23-4 13-3 4z', a) + P('M-2 10C2 6 8 7 11 12 10 19 5 24 0 23-3 20-3 14-2 10z', b) + L('M1 13q4-1 7 2M1.500 17q3 0 5 1.500', c, 1.100) + P('M18.500-4.500C22-5 23.500-2 21.500 1.500 20.500 .5 19 .3 17.800.3z', GOLD) + C(13.500, -4, 1.500, INK) + C(14, -4.500, .5, CREAM) + E(11, .5, 2.200, 1.300, c);
+    const pair = L('M3 72C18 69 42 69 58 72', '#8a5236', 3.200) + at(47, 71, 1, leaf(9, 5, GREEN), 35) + at(9, 71, 1, leaf(9, 5, GREEN), -140) + at(8.500, 44, .98, lovebird('#4fae7a', GREEN, '#bfe6cc')) + at(53.500, 44, .98, lovebird('#f09ab0', '#d9577d', '#fde0e7'), 0, true) + heart(31, 22, 8, RED) + heart(43, 13, 4, PINK) + heart(22.500, 11, 3.200, PINK);
+    const diamond = O(31, 57.500, 15.500, VIOLET, 5) + O(31, 57.500, 15.500, '#a693e0', 1.200) + P('M20 23H42L48 31 31 47 14 31z', '#cfe2fa') + P('M25.500 31h11L31 47z', '#eaf3ff') + L('M20 23H42L48 31 31 47 14 31zM14 31H48M25.500 31L31 47 36.500 31M20 23l5.500 8L31 23l5.500 8L42 23', VIOLET, 1.500) + spark(52, 21, 4.500, GOLD) + spark(9.500, 43, 3.500, GOLD) + spark(54, 45, 2.500, GOLD);
+    const ivy = L('M30 50C30 56 33 60 38 63', GREEN, 3) + P('M30 57C14 47 6 37 6 24 6 13 14 7 21 7 25.500 7 28.500 9.500 30 13 31.500 9.500 34.500 7 39 7 46 7 54 13 54 24 54 37 46 47 30 57z', GREEN) + L('M30 14V54M30 24L16 14M30 24L44 14M30 38L13 28M30 38L47 28', '#5aa877', 1.500);
+    const arrow = L('M3 50L15 43.500M45 23.500L56 17', GOLD, 2.400) + P('M58 16l-8.500 1 4 6.500z', GOLD) + L('M3 50l1.500-5M3 50l5 1.500M7 47.800l1.500-5M7 47.800l5 1.500', GOLD, 1.600);
+    const lace = (w, h) => [15, 23, 31, 39, 45].map(x => C(x, 11, w, VIOLET) + C(x, 69, w, VIOLET)).join('') + [19, 27, 35, 43, 51, 59].map(y => C(9.500, y, w, VIOLET) + C(50.500, y, w, VIOLET)).join('') + R(8, 10, 44, 60, VIOLET, 6) + R(8 + h, 10 + h, 44 - 2 * h, 60 - 2 * h, '#f1edff', 3) + [15, 23, 30, 37, 45].map(x => C(x, 11.500, .9, '#f1edff') + C(x, 68.500, .9, '#f1edff')).join('');
+    return {
+      ink: INK, suits: [GREEN, RED, VIOLET], F: '#c23a6c',
+      bam: rose, dot: ring, bird: pair,
+      crak: () => note + glyph('萬', 31, 49, 20, RED) + mail, crakSm: at(4.500, 13.500, .83, note + glyph('萬', 31, 49, 21, RED) + mail),
+      dots: { 1: diamond }, dotSm: at(30, 60, 1.350, ring(VIOLET, 2)),
+      wind: (l, x, y, z, sm) => letter(l, x, y, z, INK) + (sm ? '' : heart(9, 13, 4.500, RED, -14) + heart(51.500, 34, 3.500, PINK, 14)),
+      green: ivy + glyph('發', 30, 30, 26, CREAM), red: arrow + heart(30, 35, 26, RED) + L('M9.500 26C10 19 14.500 15 20 15', '#ef8198', 2.800) + glyph('中', 30, 32.500, 26, CREAM),
+      soap: lace(3.200, 4) + heart(30, 25.500, 5.500, RED) + heart(20.500, 60, 3, PINK) + heart(30, 60, 3, RED) + heart(39.500, 60, 3, PINK), soapY: 48, soapSm: lace(3.600, 6) + heart(30, 40, 11, RED),
+      cap: jester(RED, PINK, RED, PINK, [heart(0, 0, 5, DARK), heart(0, 0, 5, DARK), heart(0, -.5, 5, RED)], R(9.500, 47.500, 41, 8.500, INK, 4) + [15.500, 25, 35, 44.500].map(x => heart(x, 51.900, 2.500, PALE)).join(''), heart(22.500, 38, 3.500, PALE) + heart(37.500, 38, 3.500, PALE) + heart(12, 36, 2.500, PALE) + heart(48, 36, 2.500, PALE)),
+      jokerSm: '#ffd0da',
+      blooms: [
+        petals(6, 21, 13, RED) + petals(5, 16.500, 11, '#e2496a', 0, 18) + petals(4, 11.500, 8.500, RED, 0, 8) + L('M-5.500.5A5.500 5.500 0 1 1 1 5.500M-2 .5A2 2 0 1 1 .8 2.300', DARK, 1.800),
+        L('M0 21V0', GREEN, 2.300) + at(0, 20, 1, leaf(20, 7, GREEN, '#7fc096'), -32) + at(0, 20, 1, leaf(20, 7, GREEN, '#7fc096'), 32) + P('M-12-17C-7-14-4-16 0-21 4-16 7-14 12-17 14-5 10 3 0 3S-14-5-12-17z', PINK) + P('M-5-14.500C-3.500-17 0-21 0-21S3.500-17 5-14.500C7-5 4 2 0 3-4 2-7-5-5-14.500z', '#dd5c80'),
+        petals(6, 21, 9, CREAM, .75).replace(/fill="[^"]*"/g, `fill="${CREAM}" stroke="${PINK}" stroke-width="1.300"`) + around(6, L('M0-3V-13', PINK, 2.200) + C(-1.500, -8, .6, RED) + C(1.500, -11, .6, RED)) + around(6, L('M0 0V-6.500', GREEN, 1.100) + E(0, -7.500, 2.200, 1.200, GOLD), 30) + C(0, 0, 1.800, GREEN),
+        around(9, P('M0 0L-5-16-3-19-1.500-17 0-20 1.500-17 3-19 5-16z', VIOLET)) + around(7, P('M0 0L-4-11-2-13.500 0-11.500 2-13.500 4-11z', '#9a83dc'), 10) + around(5, P('M0 0L-2.500-6.500 0-8 2.500-6.500z', '#c8b9f3'), 5),
+      ],
+    };
+  } };

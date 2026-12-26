@@ -5,8 +5,8 @@
   const BOTS = ['', 'Pearl', 'Gus', 'Bea'], KEY = 'american-mahjong-1', FULL = [0, 1, 2, 3];
   /* Milliseconds: to draw a tile, to leave a thrown tile open for a call, to move on. k stretches every other pause. */
   const PACE = { slow: { draw: 900, open: 3300, on: 200, k: 2.8 }, normal: { draw: 520, open: 1650, on: 150, k: 1.7 }, fast: { draw: 320, open: 950, on: 80, k: 1 } };
-  const prefs = { card: 'house', level: 'normal', speed: 'normal', coach: true, hints: true, stop: false, askAll: false, big: false, sound: true, buzz: true, table: 'cranberry', tiles: 'classic', calm: false, seats: 4, rival: 2, where: 'local', party: 'phone', mseats: 4, mates: [], name: '', face: 'bird.0', met: false }; // seats, rival: alone. where, party, mseats, mates: with people
-  const stats = { hands: 0, wins: 0, streak: 0, longest: 0, best: 0, bestName: '', won: {}, got: {} }; // got: trophies, and when
+  const prefs = { card: 'house', level: 'normal', speed: 'normal', coach: true, hints: true, stop: false, askAll: false, big: false, sound: true, buzz: true, table: 'match', tiles: 'classic', calm: false, seats: 4, rival: 2, where: 'local', party: 'phone', mseats: 4, mates: [], name: '', face: 'bird.0', met: false }; // seats, rival: alone. where, party, mseats, mates: with people
+  const BLANK = () => ({ hands: 0, wins: 0, streak: 0, longest: 0, best: 0, bestName: '', swaps: 0, won: {}, got: {} }), stats = BLANK(); // swaps: jokers traded for. got: trophies, and when
   /* Who is playing. G is the whole game (engine.js) on the device that runs it, or null when another phone does.
      g is what this screen may show of it (table.js): seat 0 at the bottom, blanks for the tiles it can't see. It is
      made new after every change, so nothing is kept in it. me = the seat at the bottom, as G counts them.
@@ -286,14 +286,19 @@
     callWas = key; b.className = ''; b.style.setProperty('--open', openFor() + 'ms'); b.offsetWidth; // start the countdown afresh
     b.className = can ? wait ? 'wait' : 'open' : calling ? 'said' : '';
   }
+  /* Whether a hand may show sets on the way (X on the card) or has to stay hidden (C) */
+  const upMark = c => `<em class="mk ${c.up ? 'opn' : 'cls'}">${c.up ? 'Open' : 'Closed'}</em>`;
+  /* The hand you are after, if a call would give it up */
+  const givesUp = () => { if (aim < 0 && !prefs.coach) return null; const x = goal(), c = x && lineOf(x.h); return c && !c.up ? c : null; };
   function drawSlip() {
     const s = $('slip'); let h, a;
     if (g.phase === 'over' && g.result.p === 0) { const c = lineOf(g.result.h); h = pattern(c) + `<small>${H(0)} made ${esc(c.name)}</small><b><i>${c.v}</i>points</b>`; a = `${N(0)} made ${c.name}. Open the card`; }
     else if (shut || !prefs.coach && aim < 0) { h = `<span class="pat">${esc(deck.name)}</span><small>${deck.lines.length} hands to aim for</small>`; a = 'Open the card'; }
     else {
       const x = goal(), c = lineOf(x.h), lost = aim >= 0 && x.h !== aim;
-      h = pattern(c) + `<small>${lost ? called(aim) + ' is out. Try ' + esc(c.name) : (aim === x.h ? 'Going for ' : 'Best bet: ') + esc(c.name)}</small><b><i>${x.d}</i>away</b>`;
-      a = `${aim === x.h ? 'Going for' : 'Best bet'}: ${c.name}, ${x.d} away. Open the card`;
+      const thin = geo.flat || geo.W < 350; // little room for words
+      h = pattern(c) + `<small>${lost ? called(aim) + ' is out. Try ' + esc(c.name) : (aim === x.h ? thin ? 'Aim: ' : 'Going for ' : thin ? 'Best: ' : 'Best bet: ') + esc(c.name)}</small><span class="ln">${upMark(c)}${c.v} ${geo.flat ? 'pts' : 'points'}</span><b><i>${x.d}</i>away</b>`;
+      a = `${aim === x.h ? 'Going for' : 'Best bet'}: ${c.name}, ${c.up ? 'an open' : 'a closed'} hand worth ${c.v}, ${x.d} away. Open the card`;
     }
     if (s.was !== h || s.at !== geo.W) { // the pattern shrinks to fit narrow phones
       s.innerHTML = s.was = h; s.at = geo.W; s.setAttribute('aria-label', a);
@@ -317,7 +322,7 @@
     if (m === 'pass') return got.size ? 'Ringed tiles just arrived.' : 'Your tiles. Which don’t you need?';
     if (m === 'vote') return got.size ? 'Ringed tiles just arrived.' : 'Once more around?';
     if (m === 'courtesy') return got.size ? 'Ringed tiles just arrived.' : 'Trade any tiles you can spare.';
-    if (m === 'calling') return calling.win ? `Mahjong on ${nameOf(g.cur.id)}?` : calling.calls.length ? `Call ${nameOf(g.cur.id)}?` : whyNot();
+    if (m === 'calling') return calling.win ? `Mahjong on ${nameOf(g.cur.id)}?` : calling.calls.length ? givesUp() ? `${givesUp().name} is a closed hand. A call gives it up.` : `Call ${nameOf(g.cur.id)}?` : whyNot();
     if (m === 'claim') { const a = prefs.stop && M.asks(g, 0); return a && a.win ? `${N(g.cur.by)} threw your last tile!` : `${N(g.cur.by)} threw ${nameOf(g.cur.id)}. Want it?`; }
     if (m === 'act') {
       if (M.findWin(g.hands[0], g.melds[0]) >= 0) return 'That’s a complete hand!';
@@ -448,6 +453,7 @@
       if (!g.who[p]) say(p, 'Call!'); msg = tried ? `${n} called it too, and is next in turn.` : `${n} took ${nm(e.k)} for a set of ${e.n}.`; Snd.call(); return slowly(1250);
     }
     if (e.type === 'swap') {
+      if (you && kind !== 'phone') stats.swaps = (stats.swaps || 0) + 1;
       say(p, 'Joker, please'); Snd.joker(); if (you) { sel.clear(); tidy(); buzz(20); }
       msg = `${n} traded ${nameOf(e.id)} for ${e.owner === p ? poss(p) + ' own' : whose(e.owner)} joker.`; return you ? 0 : slowly(1300);
     }
@@ -458,25 +464,28 @@
   function quip(e) { if (e.bot > 0 && !g.who[e.bot]) setTimeout(() => { if (g && g.phase === 'claim' && !calling) say(e.bot, QUIPS[seatOf(e.bot)][e.say ? 1 : 0]); }, 1150); }
   const wonKey = h => h.mine ? '@' + h.p + ' ' + h.rel : h.name; // your own hands are remembered by their tiles
   function count() { // your record, once for each hand. One phone keeps none: it can't tell whose it would be.
-    const r = g.result, key = handKey(); earned = []; if (kind === 'phone' || stats.last === key) return; stats.last = key; stats.hands++;
-    if (r.type === 'mahj' && r.p === 0) {
-      const h = lineOf(r.h), c = wonKey(h); stats.wins++; stats.streak++; stats.longest = Math.max(stats.longest, stats.streak); if (!stats.won[c]) stats.fresh = key; stats.won[c] = (stats.won[c] || 0) + 1;
+    const r = g.result, key = handKey(), won = r.type === 'mahj' && r.p === 0, h = won && lineOf(r.h); earned = []; if (kind === 'phone' || stats.last === key) return; stats.last = key; stats.hands++;
+    if (won) {
+      const c = wonKey(h); stats.wins++; stats.streak++; stats.longest = Math.max(stats.longest, stats.streak); if (!stats.won[c]) stats.fresh = key; stats.won[c] = (stats.won[c] || 0) + 1;
       if (r.pay[0] > stats.best) { stats.best = r.pay[0]; stats.bestName = h.name; }
-      stats.got = stats.got || {}; for (const [id, , , , does] of TROPHIES) if (!stats.got[id] && does(r, h)) { stats.got[id] = Date.now(); earned.push(id); }
     } else stats.streak = 0;
+    stats.got = stats.got || {}; for (const [id, , , , does, o = {}] of TROPHIES) if (!stats.got[id] && (won || o.any) && does(r, h)) { stats.got[id] = Date.now(); earned.push(id); }
   }
   let earned = [];                   // trophies that came with the last hand
-  /* Id, the tile that stands for it, its name, what it takes, and whether this win does it */
+  /* Id, the tile that stands for it, its name, what it takes, and whether this win does it (any: a lost hand can too).
+     Some open a set of tiles: opens, soon (what it takes, in a few words) and so (how far you are) */
   const real = p => g.who[p], TROPHIES = [
-    ['first', 0, 'First mahjong', 'Win a hand.', () => true],
-    ['self', 26, 'Do it yourself', 'Draw your own last tile.', r => r.from < 0],
+    ['first', 0, 'First mahjong', 'Win a hand.', () => true, { opens: 'princess', soon: 'Win a hand' }],
+    ['self', 26, 'Do it yourself', 'Draw your own last tile.', r => r.from < 0, { opens: 'stpatrick', soon: 'Draw your own last tile' }],
     ['clean', JOKER, 'No jokers', 'Win a hand with sets in it and no jokers.', r => r.clean],
-    ['quiet', 33, 'Poker face', 'Win a concealed hand, one marked C.', (r, h) => !h.up],
-    ['three', 20, 'Hat trick', 'Win three hands in a row.', () => stats.streak >= 3],
-    ['big', FLOWER + 'a', 'High roller', 'Win a hand worth 50 or more.', (r, h) => h.v >= 50],
-    ['duel', 1, 'One on one', 'Win with just two at the table.', () => g.in.length === 2],
+    ['quiet', 33, 'Poker face', 'Win a closed hand, one marked C.', (r, h) => !h.up, { opens: 'july', soon: 'Win a closed hand' }],
+    ['many', 25, 'A regular', 'Play 25 hands.', () => stats.hands >= 25, { any: true, opens: 'ocean', soon: 'Play 25 hands', so: () => [stats.hands, 25] }],
+    ['jokers', 13, 'Joker hunt', 'Trade a tile for a joker five times.', () => stats.swaps >= 5, { any: true, opens: 'easter', soon: 'Trade for 5 jokers', so: () => [stats.swaps || 0, 5] }],
+    ['three', 20, 'Hat trick', 'Win three hands in a row.', () => stats.streak >= 3, { opens: 'weather', soon: 'Win 3 hands in a row', so: () => [stats.streak, 3] }],
+    ['big', FLOWER + 'a', 'High roller', 'Win a hand worth 50 or more.', (r, h) => h.v >= 50, { opens: 'astrology', soon: 'Win a hand worth 50' }],
+    ['duel', 1, 'One on one', 'Win with just two at the table.', () => g.in.length === 2, { opens: 'western', soon: 'Win one on one' }],
     ['folks', 28, 'Good company', 'Win at a table with other people.', () => [1, 2, 3].some(real)],
-    ['hard', 32, 'Dragon slayer', 'Win against hard computer players, four at the table.', () => g.level === 'hard' && g.in.length === 4 && ![1, 2, 3].some(real)],
+    ['hard', 32, 'Dragon slayer', 'Win against hard computer players, four at the table.', () => g.level === 'hard' && g.in.length === 4 && ![1, 2, 3].some(real), { opens: 'halloween', soon: 'Beat 3 hard players' }],
     ['five', 4, 'On a roll', 'Win five hands in a row.', () => stats.streak >= 5],
     ['ten', 17, 'Collector', 'Make ten different hands.', () => Object.keys(stats.won).length >= 10],
     ['all', 31, 'The whole card', 'Make every hand on one card.', () => deck.lines.every(h => stats.won[wonKey(h)])],
@@ -666,9 +675,9 @@
     let more = '';
     if (on) {
       const s = sample(h, i);
-      more = `<div class="more">${s ? setsHtml(s) : ''}${playing ? dead ? '<p>You can’t make this one now. A tile it needs is gone, or your exposed sets don’t fit it.</p>' : `<button class="btn${going ? ' soft' : ''}" data-aim="${i}">${going ? 'Stop going for it' : 'Go for this hand'}</button>` : ''}${editing() ? `<div class="row"><button class="btn soft" data-edit="${i}">Edit</button><button class="btn soft" data-cut="${i}">Remove</button></div>` : ''}</div>`;
+      more = `<div class="more">${s ? setsHtml(s) : ''}${h.up ? '' : '<p>A closed hand: keep it all hidden. The only tile you may call is the last one, for mahjong.</p>'}${playing ? dead ? '<p>You can’t make this one now. A tile it needs is gone, or your exposed sets don’t fit it.</p>' : `<button class="btn${going ? ' soft' : ''}" data-aim="${i}">${going ? 'Stop going for it' : 'Go for this hand'}</button>` : ''}${editing() ? `<div class="row"><button class="btn soft" data-edit="${i}">Edit</button><button class="btn soft" data-cut="${i}">Remove</button></div>` : ''}</div>`;
     }
-    return `<div class="line${going ? ' aim' : ''}" data-line="${i}"><button aria-expanded="${on}">${pattern(h)}<span class="val">${h.up ? 'X' : 'C'} ${h.v}</span><p><b>${esc(h.name)}</b>${won ? `<span class="won">Won${won > 1 ? ' ' + won + ' times' : ''}</span>` : ''}<br>${h.note}</p><span class="away">${playing && prefs.coach ? dead ? 'Out' : x.d + ' away' : ''}</span></button>${more}</div>`;
+    return `<div class="line${going ? ' aim' : ''}" data-line="${i}"><button aria-expanded="${on}">${pattern(h)}<span class="val">${h.up ? 'X' : 'C'} ${h.v}</span><p><b>${esc(h.name)}</b>${h.up ? '' : upMark(h)}${won ? `<span class="won">Won${won > 1 ? ' ' + won + ' times' : ''}</span>` : ''}<br>${h.note}</p><span class="away">${playing && prefs.coach ? dead ? 'Out' : x.d + ' away' : ''}</span></button>${more}</div>`;
   }
   function drawCard(jump) {
     const d = shown(), l = live() ? ranked() : [], by = new Map(l.map(x => [x.h, x])), can = live() && prefs.coach;
@@ -690,7 +699,7 @@
   function show(v, id) { view = v; if (id) one = id; tab = 0; openLine = -1; if (v !== 'house' && v !== 'play') { Library.connect(); findAsk(); } drawCard(true); }
   $('lines').onclick = e => {
     const b = e.target.closest('button'), row = e.target.closest('.line > button'); if (!b) return;
-    if (b.dataset.aim) { const i = +b.dataset.aim; aim = g.aim = aim === i ? -1 : i; if (sortBy === 'hand') tidy(); save(); closeAll(); render(); toast(aim < 0 ? 'The coach will pick your best bet again.' : `Going for ${lineOf(i).name}. The coach will follow it.`); return; }
+    if (b.dataset.aim) { const i = +b.dataset.aim; aim = g.aim = aim === i ? -1 : i; if (sortBy === 'hand') tidy(); save(); closeAll(); render(); toast(aim < 0 ? 'The coach will pick your best bet again.' : `Going for ${lineOf(i).name}. ${lineOf(i).up ? 'The coach will follow it.' : 'It’s a closed hand, so only call the last tile.'}`); return; }
     if (b.dataset.edit) return editLine(+b.dataset.edit);
     if (b.dataset.cut) { if (!twice(b, 'Tap again to remove')) return; const gone = shown().lines[+b.dataset.cut]; openLine = -1; Library.save(editing(), { lines: Library.lines(editing()).filter(l => !isLine(l, gone)) }); return; }
     if (row) { const i = +row.parentElement.dataset.line; openLine = openLine === i ? -1 : i; redraw(i); }
@@ -982,7 +991,7 @@ ${away ? `<div class="opt"><b>${host}’s table</b><small>${host}’s phone runs
     if (id === 'stop' && !prefs.stop && holds && kind !== 'phone') { holds = false; if (kind === 'guest') opened(); } // it lets go of this tile too, after its usual time
     if (id === 'sound' && prefs.sound) Snd.call(); if (id === 'buzz') buzz(30);
   }
-  const apply = () => { const root = document.documentElement.dataset; root.table = prefs.table; root.calm = prefs.calm ? 'yes' : ''; if (faces !== prefs.tiles) { root.faces = faces = prefs.tiles; $('defs').innerHTML = Art.defs(faces); } homeState(); dress(); };
+  const apply = () => { const root = document.documentElement.dataset; root.table = prefs.table; root.calm = prefs.calm ? 'yes' : ''; root.faces = worn(); if (faces !== worn()) { faces = worn(); $('defs').innerHTML = Art.defs(faces); } homeState(); dress(); };
   const plus = n => n > 0 ? '+' + n : n < 0 ? '−' + -n : '0';
   const whoCell = p => `<td><div class="who">${faceOf(p)}<b>${isYou(p) ? esc(prefs.name || 'You') : H(p)}</b></div></td>`;
   const seated = () => FULL.filter(p => g.in.includes(p)), rowOf = (p, tds) => `<tr class="${isYou(p) ? 'me' : ''}">${whoCell(p)}${tds}</tr>`;
@@ -992,15 +1001,17 @@ ${away ? `<div class="opt"><b>${host}’s table</b><small>${host}’s phone runs
     const cell = k => `<p class="${n[k] ? '' : 'none'}" aria-label="${nm(k)}: ${n[k]}">${pic(k, { mini: true })}${n[k]}</p>`, span = (a, b) => Array.from({ length: b - a }, (_, i) => a + i);
     $('seen').innerHTML = [span(0, 9), span(9, 18), span(18, 27), span(27, 36)].map(r => `<div>${r.map(cell).join('')}</div>`).join('');
   }
+  /* What this hand brought you: trophies, and the sets of tiles some of them open */
+  const prizes = () => earned.map(id => TROPHIES.find(t => t[0] === id)).map(([, k, t, d, , o]) => `<div class="prize"><i class="tt"><svg viewBox="0 0 60 80"><use href="#f${k}"/></svg></i><p><b>${t}</b>New trophy. ${d}</p></div>${o && o.opens ? `<div class="gift"><u data-faces="${o.opens}">${FAN.map((k, i) => `<i class="wi2" style="--i:${i}"><s></s><span class="tt">${Art.one(o.opens, k)}</span></i>`).join('')}</u><p><b>${setName(o.opens)} tiles</b>They’re yours now.</p><button class="btn" data-wear="${o.opens}">${worn() === o.opens ? 'In use' : 'Use them'}</button></div>` : ''}`).join('');
   function drawEnd() {
     if (!g || !g.result) return;
     const r = g.result, duel = g.in.length === 2, near = p => { const b = M.closest(g, p)[0]; return b ? `${b.d} away from ${called(b.h)}` : 'no hand left'; };
-    if (r.type === 'wall') $('end').innerHTML = `<div id="rWin"><div><h2 id="rTitle">The wall ran out</h2><p>Nobody finished, so no points change hands.</p></div></div><table>${seated().map(p => rowOf(p, `<td>${near(p)}</td>`)).join('')}</table>`;
+    if (r.type === 'wall') $('end').innerHTML = `<div id="rWin"><div><h2 id="rTitle">The wall ran out</h2><p>Nobody finished, so no points change hands.</p></div></div>${prizes()}<table>${seated().map(p => rowOf(p, `<td>${near(p)}</td>`)).join('')}</table>`;
     else {
       const h = lineOf(r.h), y = r.p === 0, lost = seated().find(p => p !== r.p), pays = isYou(lost) ? 'you pay' : `${H(lost)} pays`;
       const how = r.from < 0 ? `${H(r.p)} drew the last tile, so ${duel ? pays : `everyone${isYou(r.p) ? ' else' : ''} pays`} double.` : isYou(r.from) ? 'You threw the last tile, so you pay double.' : `${H(r.from)} threw the last tile and pays double.`, first = y && kind !== 'phone' && stats.fresh === handKey();
       const run = y && kind !== 'phone' && stats.streak > 1 ? `<p class="run"><b>${stats.streak}</b> wins in a row</p>` : '';
-      $('end').innerHTML = `<div id="rWin"><i class="crown"><svg class="hat" viewBox="2 4 56 54" aria-hidden="true"><use href="#cap" width="60" height="80"/></svg>${faceOf(r.p)}</i><div><h2 id="rTitle">${esc(has(r.p))} mahjong${isYou(r.p) ? '!' : ''}</h2><p>${how}${r.clean ? ' No jokers, so it doubles again.' : ''}</p>${run}</div></div>${y ? earned.map(id => TROPHIES.find(t => t[0] === id)).map(([, k, t, d]) => `<div class="prize"><i class="tt"><svg viewBox="0 0 60 80"><use href="#f${k}"/></svg></i><p><b>${t}</b>New trophy. ${d}</p></div>`).join('') : ''}
+      $('end').innerHTML = `<div id="rWin"><i class="crown"><svg class="hat" viewBox="2 4 56 54" aria-hidden="true"><use href="#cap" width="60" height="80"/></svg>${faceOf(r.p)}</i><div><h2 id="rTitle">${esc(has(r.p))} mahjong${isYou(r.p) ? '!' : ''}</h2><p>${how}${r.clean ? ' No jokers, so it doubles again.' : ''}</p>${run}</div></div>${prizes()}
 <div id="rHand">${pattern(h)}<div class="sets">${r.sets.map(s => `<span>${s.ids.map(id => pic(KIND[id], { mini: true, id })).join('')}</span>`).join('')}</div><p><b>${esc(h.name)}</b>, worth ${h.v}. ${y ? first ? 'Your first time making it.' : '' : isYou(0) ? `You were ${near(0)}.` : ''}</p></div>
 <table><tr><th></th><th>This hand</th><th>Total</th></tr>${seated().map(p => rowOf(p, `<td>${plus(r.pay[p])}</td><td>${plus(g.scores[p])}</td>`)).join('')}</table>`;
     }
@@ -1241,6 +1252,7 @@ ${away ? `<div class="opt"><b>${host}’s table</b><small>${host}’s phone runs
   function closeAll() { for (const d of document.querySelectorAll('dialog[open]')) d.close(); }
   document.addEventListener('click', e => {
     const o = e.target.closest('[data-open]'); if (o) return open(o.dataset.open, o.dataset.view);
+    const w = e.target.closest('[data-wear]'); if (w) return wear(w.dataset.wear, w);
     const c = e.target.closest('[data-close]'); if (c) return c.closest('dialog').close();
     if (e.target.nodeName === 'DIALOG' && !['dEnd', 'dEdit', 'dPaste', 'dName', 'dPhoto'].includes(e.target.id)) e.target.close(); // tap outside
   });
@@ -1255,7 +1267,7 @@ ${away ? `<div class="opt"><b>${host}’s table</b><small>${host}’s phone runs
   function begin() { over = false; $('home').classList.remove('over'); $('home').hidden = true; $('app').inert = false; trail = []; bring('main'); started = true; why = ''; dress(); stay(); }
 
   /* ---------- Start ---------- */
-  $('defs').innerHTML = Art.defs();
+  { const s = document.createElement('style'); s.textContent = Art.css(); document.head.append(s); } $('defs').innerHTML = Art.defs();
   for (const s of document.querySelectorAll('[data-tiles]')) s.innerHTML = s.dataset.tiles.split(' ').map(k => k === '|' ? '<i></i>' : pic(+k, { mini: s.dataset.tiles.length < 14 })).join('');
   const DAY = 864e5;
   function boot(d) {
@@ -1265,6 +1277,9 @@ ${away ? `<div class="opt"><b>${host}’s table</b><small>${host}’s phone runs
       if (Array.isArray(old.folk)) { prefs.name = short(old.name || old.folk[0]); prefs.mates = old.folk.slice(1).map(short); } if (old.duel) prefs.seats = 2; if (old.fill === 'empty') prefs.mseats = 2; if (old.party === 'solo') prefs.party = 'phone'; for (const k of ['folk', 'duel', 'fill']) delete prefs[k];
     }
     if (!s.stats || !s.stats.got) { const now = Date.now(), n = Object.keys(stats.won).length; stats.got = {}; for (const [id, does] of [['first', stats.wins], ['three', stats.longest > 2], ['five', stats.longest > 4], ['ten', n > 9]]) if (does) stats.got[id] = now; } // what was earned before there were trophies
+    for (const [id, , , , , o] of TROPHIES) if (o && o.so && !stats.got[id] && o.so()[0] >= o.so()[1]) stats.got[id] = Date.now(); // counted before there was a trophy for it
+    if (old.tiles === 'classic' && old.table === 'cranberry' && !old.seen) prefs.table = 'match'; // looks the same, and goes along with the next set
+    if (!s.prefs) prefs.seen = SETS.filter(isOpen); else if (!old.seen) prefs.seen = ['classic', 'christmas'];
     if (prefs.card === 'mine') prefs.card = 'national'; // what the first version called Your card
     Library.load(d && d.cards); if (d && typeof d.mine === 'string' && d.mine && !Library.get(Library.NATIONAL)) Library.save(Library.NATIONAL, { lines: Cards.read(d.mine).lines });
     if (prefs.card !== 'house' || Library.any()) Library.connect();
@@ -1293,5 +1308,5 @@ ${away ? `<div class="opt"><b>${host}’s table</b><small>${host}’s phone runs
 /*[claude]*/  const hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(keepOpen);
   if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
-/*[/claude]*//*[app]*/  boot({});
+/*[/claude]*//*[app]*/  boot({}); setTimeout(look4, 1200);
 /*[/app]*/})();

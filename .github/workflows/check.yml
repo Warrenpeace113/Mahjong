@@ -2,9 +2,10 @@ name: Try it out
 
 # Runs the app on Android emulators and simulated iPhones and plays over the real relays. Start it by hand under Actions, or
 # push to "check", or to "check-" and any name to have several going at once. A push only tries the newest Android. With [both] in its message it tries an older one, too, and with
-# [relays] the relays. With [webkit] it runs the page's own checks in the engine that iPhones have, and with [iphone] or
+# [relays] the relays. [android: some steps of check/device.js] only does these. With [webkit] it runs the page's own checks in the engine that iPhones have, and with [iphone] or
 # [iphone: some steps of check/iphone.js] the app on simulated iPhones, with [iphone18: ...] on one with iOS 18. These alone
-# leave Android out, unless it says [android] as well. A Mac costs ten times as much as the others, so it only runs when
+# leave Android out, unless it says [android] as well. [depot] tries the way updates take through GitHub's packages, and puts
+# the newest release there. A Mac costs ten times as much as the others, so it only runs when
 # asked for.
 # Pictures and notes end up in branches named results-…
 on:
@@ -21,7 +22,7 @@ concurrency:
 
 jobs:
   phone:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[android]') || !contains(github.event.head_commit.message, '[iphone') && !contains(github.event.head_commit.message, '[webkit')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[android') || !contains(github.event.head_commit.message, '[iphone') && !contains(github.event.head_commit.message, '[webkit') && !contains(github.event.head_commit.message, '[depot')
     runs-on: ubuntu-latest
     timeout-minutes: 28
     strategy:
@@ -41,9 +42,19 @@ jobs:
         with:
           node-version: '22'
       - name: Build
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           python3 game/build.py
           cp game/dist/app.html app/src/main/assets/index.html
+          # two newer copies of the app, for the step update, and one signed by somebody else
+          if ! grep -q '\[android:' <<< "$MESSAGE" || grep -q '\[android:[a-z ]*update' <<< "$MESSAGE"; then
+            mkdir -p check/new
+            BUILD=900000 gradle assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk check/new/newer.apk
+            BUILD=900001 gradle assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk check/new/newest.apk
+            keytool -genkeypair -keystore /tmp/other.jks -storepass stranger -alias other -keyalg RSA -keysize 2048 -validity 999 -dname CN=Somebody
+            $(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/apksigner sign --ks /tmp/other.jks --ks-pass pass:stranger --out check/new/stranger.apk check/new/newest.apk
+          fi
           gradle assembleRelease assembleDebug assembleTwin --no-daemon --stacktrace
           (cd game && npm ci --no-audit --no-fund)
       - name: Let the emulator use the processor directly
@@ -52,7 +63,10 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Run it
-        run: check/emulator.sh ${{ matrix.api }} out
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          check/emulator.sh ${{ matrix.api }} out $(printf '%s' "$MESSAGE" | sed -n 's/.*\[android: *\([a-z ]*\)\].*/\1/p' | head -1)
       - name: Keep the pictures and notes
         if: always()
         env:
@@ -92,6 +106,27 @@ jobs:
         run: |
           cd out && git init -q -b results && git add -A && git -c user.name=check -c user.email=check@localhost commit -qm "${{ github.sha }}" --allow-empty
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/results-relays
+
+  depot:
+    if: contains(github.event.head_commit.message, '[depot')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Read a stand-in, the way the app does
+        run: check/depot.sh
+      - name: Put the newest release into the package, and read it back like a stranger
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TOKEN: ${{ github.token }}
+        run: check/depot.sh real
 
   webkit:
     if: contains(github.event.head_commit.message, '[webkit')

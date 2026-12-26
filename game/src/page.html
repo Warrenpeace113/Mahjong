@@ -10,13 +10,13 @@
 @font-face{font-family:Jost;font-weight:100 900;src:url(data:font/woff2;base64,%%JOST%%) format('woff2')}
 /* One palette in both themes: a cranberry vinyl card table and butterscotch Bakelite */
 :root{color-scheme:only light;--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--table:#8c2147;--deep:#651431;--well:#4b0d24;--cream:#fff6df;--ink:#2b1722;--butter:#f3b34c;--edge:#b8741a;--teal:#7fd8cf;--paper:#fffdf8;--rule:#e7dccb;--dim:#6b5560;--a:#b84d08;--b:#6a3fa0;--c:#0b7780}
-:root,[data-faces=classic]{--face:#fff6df;--rim:#dd9a35;--back:linear-gradient(135deg,#f6bd5c,#dd9128 60%,#eaa53a);--lining:#f8ecd0;--gloss:#ffe3a94d;--hair:#0000}
-[data-faces=christmas]{--face:#fbfcf8;--rim:#17693f;--back:linear-gradient(90deg,#0000 39%,#d92b3a 0 61%,#0000 0),linear-gradient(#0000 41%,#d92b3a 0 59%,#0000 0),linear-gradient(135deg,#2a8a58,#17693f 60%,#1f7a4b);--lining:#fbfcf8;--gloss:#ffffff2e;--hair:#17693f33}
-:root[data-table=turquoise]{--table:#14686f;--deep:#0b4a51;--well:#07353b;--teal:#ffc9b8}
-:root[data-table=midnight]{--table:#2b3767;--deep:#1c254b;--well:#131a37}
-:root[data-table=walnut]{--table:#6b4430;--deep:#4a2d1e;--well:#331d12}
-:root[data-table=evergreen]{--table:#1f5b41;--deep:#123b2a;--well:#0b281c}
-:root[data-table=plum]{--table:#5b3271;--deep:#3b1d4c;--well:#291235}
+:root,[data-faces=classic]{--face:#fff6df;--rim:#dd9a35;--back:linear-gradient(135deg,#f6bd5c,#dd9128 60%,#eaa53a);--lining:#f8ecd0;--gloss:#ffe3a94d;--hair:#0000;--print:var(--ink)}
+[data-table=cranberry],[data-table=match][data-faces=classic]{--table:#8c2147;--deep:#651431;--well:#4b0d24;--teal:#7fd8cf}
+[data-table=turquoise]{--table:#14686f;--deep:#0b4a51;--well:#07353b;--teal:#ffc9b8}
+[data-table=midnight]{--table:#2b3767;--deep:#1c254b;--well:#131a37;--teal:#7fd8cf}
+[data-table=walnut]{--table:#6b4430;--deep:#4a2d1e;--well:#331d12;--teal:#7fd8cf}
+[data-table=evergreen]{--table:#1f5b41;--deep:#123b2a;--well:#0b281c;--teal:#7fd8cf}
+[data-table=plum]{--table:#5b3271;--deep:#3b1d4c;--well:#291235;--teal:#7fd8cf}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--deep);color:var(--cream);font:500 16px/1.45 Jost,Futura,"Century Gothic",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
@@ -30,7 +30,7 @@ text{font-family:Capra,"Cooper Black",serif;font-weight:400}text.tn{font-family:
 .btn.soft{background:#ffffff24;color:var(--cream);box-shadow:none}
 .btn:disabled{background:#ffffff17;color:#fff6dfc4;box-shadow:none;transform:none;cursor:default}
 /* A loose tile picture, sized by --w */
-.tt{display:inline-block;flex:none;width:var(--w);height:calc(var(--w)*4/3);border-radius:12%/9%;background:var(--face);box-shadow:inset 0 0 0 1px var(--hair),0 calc(var(--w)*.07) 0 var(--rim),0 calc(var(--w)*.1) calc(var(--w)*.08) #0005}
+.tt{display:inline-block;flex:none;font-style:normal;width:var(--w);height:calc(var(--w)*4/3);border-radius:12%/9%;background:var(--face);box-shadow:inset 0 0 0 1px var(--hair),0 calc(var(--w)*.07) 0 var(--rim),0 calc(var(--w)*.1) calc(var(--w)*.08) #0005}
 .tt svg,.t svg{display:block;width:100%;height:100%;border-radius:inherit}
 .tt.no{opacity:.32;box-shadow:none;outline:1.5px dashed #2b172288;outline-offset:-1.5px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -49,6 +49,8 @@ text{font-family:Capra,"Cooper Black",serif;font-weight:400}text.tn{font-family:
 #slip small{font-size:13px;font-weight:550;line-height:1.2;color:var(--dim);grid-column:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #slip b{grid-column:2;grid-row:1/3;font-weight:650;font-size:14px;line-height:1.05;text-align:center}
 #slip b i{display:block;font:400 23px/1 Capra,serif}
+.mk{flex:none;font-style:normal;font-weight:650;border-radius:6px;padding:0 7px}.cls{background:#2b1722;color:#fffdf8}.opn{box-shadow:inset 0 0 0 1.500px #1f8f8a;color:#0a635d}
+#slip .ln{grid-column:1;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:650;line-height:17px;margin:3px 0 1px;white-space:nowrap}#slip b{grid-row:1/4}
 #left{flex:none;width:46px;text-align:center;font-size:13px;line-height:1;align-self:center}#left b{display:block;font:400 23px/1.05 Capra,serif}
 #stage{position:relative;flex:1;overflow:hidden;isolation:isolate}
 #mat{position:absolute;padding:0;border-radius:20px;background:var(--table);box-shadow:inset 0 0 0 5px var(--table),inset 0 0 34px #0000003d}
@@ -91,7 +93,7 @@ text{font-family:Capra,"Cooper Black",serif;font-weight:400}text.tn{font-family:
 #acts .set{display:grid;justify-items:center;gap:4px;--w:16px;font-size:16px;line-height:1}#acts .set u{text-decoration:none;display:flex;gap:1px}
 .claim #bSort,.claim #bHint,.shut #bSort,.shut #bHint,.plain #bHint{display:none}#acts .btn.never{flex:1.15;line-height:1.12;font-size:16px}@media(max-width:480px){#acts:has(.btn:nth-child(4)) .btn{padding:0 3px}#acts:has(.btn:nth-child(4)) .set{--w:12.5px;font-size:15px}#acts:has(.btn:nth-child(4)) .never{font-size:14.5px}}
 @media(max-height:480px) and (min-width:600px){ /* phone on its side: controls move to the right */
-#app{display:grid;grid-template-columns:minmax(0,1fr) 184px;grid-template-rows:auto minmax(0,1fr)}#stage{grid-column:1;grid-row:1/3}#bar{grid-column:2;grid-row:1;flex-wrap:wrap;justify-content:space-between}#slip{order:3;flex:1 0 100%;row-gap:1px}#slip .pat{grid-column:1/3}#slip b{grid-row:2;font-size:13px}#slip b i{display:inline;font-size:16px;margin-right:3px}#left{width:auto}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 184px;grid-template-rows:auto minmax(0,1fr)}#stage{grid-column:1;grid-row:1/3}#bar{grid-column:2;grid-row:1;flex-wrap:wrap;justify-content:space-between}#slip{order:3;flex:1 0 100%;row-gap:1px;padding:4px 9px 5px;column-gap:6px}#slip .mk{padding:0 5px}#slip .ln{gap:5px}#slip .pat{grid-column:1/3}#slip small{grid-column:1/3}#slip b{grid-row:3;font-size:13px}#slip:not(:has(.ln)) b{grid-row:2}#slip:not(:has(.ln)) small{grid-column:1}#slip b i{display:inline;font-size:16px;margin-right:3px}#left{width:auto}
 #dock{grid-column:2;grid-row:2;flex-wrap:wrap;align-content:flex-end;padding:0 8px 10px}#dock>.btn{flex:1;min-height:46px}#acts{flex:1 0 100%;flex-direction:column}#acts .btn{flex:none;min-height:50px}
 .flat .seat{font-size:0}#s0{top:auto}.flat #msg{left:56px}.flat #s0{width:44px}#sign{gap:4px;padding:8px}.flat #sign .arrow{display:none}.flat #sign h2{font-size:27px}.flat #sign p{font-size:15px;max-width:46ch}}#acts .wait{flex:1;text-align:center;font-weight:600;color:#fff6dfd0}
 .btn.mahj{background:var(--teal);box-shadow:0 3px 0 #2c8f87;font:400 21px/1 Capra,serif;position:relative}.btn.mahj::after{content:"";position:absolute;inset:-5px;border-radius:19px;border:3px solid var(--teal);animation:go .7s ease-in-out infinite alternate}@keyframes go{to{opacity:.15}}
@@ -151,7 +153,7 @@ dialog :focus-visible,dialog .seg input:focus-visible+span{outline-color:#1f8f8a
 #lines h3{font-size:21px;padding:16px 0 6px;border-bottom:2px solid var(--ink)}
 .line{border-bottom:1px solid var(--rule)}.line>button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;width:100%;text-align:left;padding:11px 0;align-items:baseline}
 .line .pat{font-size:20px;line-height:1.15}.line .val{font:400 20px/1 Capra,serif;white-space:nowrap;text-align:right}.line p{font-size:15px;line-height:1.3;color:var(--dim)}.line p b{color:var(--ink);font-weight:650}
-.line .away{font-size:15px;font-weight:600;text-align:right;white-space:nowrap}.line.aim{background:linear-gradient(90deg,#f3b34c4d,#f3b34c1f);margin:0 -20px;padding:0 20px}
+.line .mk{display:inline-block;margin-left:8px;font-size:13px;vertical-align:1px}.line .away{font-size:15px;font-weight:600;text-align:right;white-space:nowrap}.line.aim{background:linear-gradient(90deg,#f3b34c4d,#f3b34c1f);margin:0 -20px;padding:0 20px}
 .line .won{display:inline-block;margin-left:7px;padding:1px 8px;border-radius:9px;background:#1f8f8a;color:#fff;font-size:13px;font-weight:600;vertical-align:1px}
 .more{padding:2px 0 16px;display:grid;gap:12px}.sets{display:flex;flex-wrap:wrap;gap:9px 10px}.sets>span{display:flex;gap:2px}
 .legend{font-size:15px;line-height:1.4;color:var(--dim);padding-bottom:4px}
@@ -163,6 +165,13 @@ dialog :focus-visible,dialog .seg input:focus-visible+span{outline-color:#1f8f8a
 table{width:100%;border-collapse:collapse}td,th{padding:9px 0;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}th{font-size:14px;font-weight:600;color:var(--dim)}td:first-child,th:first-child{text-align:left}.who{display:flex;align-items:center;gap:9px;font-weight:600}.who .face{width:34px;height:34px;flex:none}tr.me td{font-weight:700}
 #help section{padding:12px 0 16px;border-bottom:1px solid var(--rule)}#help h3{font-size:21px;margin-bottom:6px}#help p{max-width:62ch;font-size:16.5px;line-height:1.48}#help p+p{margin-top:8px}.show{display:flex;flex-wrap:wrap;gap:5px;padding:11px 0 9px;--w:34px}.show i{width:8px}
 #rWin{display:flex;align-items:center;gap:15px;padding-bottom:12px}#rWin>i{position:relative;flex:none;width:68px;font-style:normal}#rWin .face{width:68px}#rWin .crown{margin-top:20px}#rWin .hat{position:absolute;left:5px;top:-31px;width:54px;z-index:1;transform:rotate(-7deg);transform-origin:50% 100%;animation:hatted .7s cubic-bezier(.3,1.600,.5,1) .3s both}@keyframes hatted{0%{transform:translateY(-90px) rotate(40deg);opacity:0}}#rWin .run{display:inline-block;background:#c3262f;color:#fff6df;border-radius:12px;padding:2px 11px;font-size:15px;font-weight:600;margin-top:7px}#rWin .run b{font:400 18px/1 Capra,serif}
+.gift{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:11px 12px;align-items:center;background:#f3b34c40;border-radius:16px;padding:15px 14px 13px;margin-bottom:9px;animation:sitin .6s cubic-bezier(.3,1.500,.4,1) .6s both}.gift u{grid-column:1/3;display:flex;justify-content:center;gap:7px;--w:clamp(48px,15vw,62px);text-decoration:none;padding-bottom:3px}.gift p{font-size:15px;line-height:1.25;color:var(--dim)}.gift b{display:block;font:400 20px/1.15 Capra,serif;color:var(--ink)}.gift .btn{min-height:46px;padding:0 17px;font-size:16px}
+.gift .wi2{transform-style:preserve-3d;transform:rotateY(180deg);animation:turnup .55s cubic-bezier(.35,1.350,.5,1) calc(1.100s + var(--i)*.16s) forwards}@keyframes turnup{to{transform:none}}.gift .wi2>*{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.gift s{border-radius:12%/9%;background:var(--back);box-shadow:inset 0 0 0 3px var(--gloss),0 5px 0 var(--lining);transform:rotateY(180deg)}[data-calm=yes] .gift .wi2{animation:none;transform:none}@media (prefers-reduced-motion:reduce){.gift .wi2{transform:none}}
+#theSet .all{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 8px;padding:9px 0 6px}#theSet .tt{width:auto;height:auto;aspect-ratio:3/4;--w:58px}#theSet .bkt,.setpick .bkt{background:var(--back);box-shadow:inset 0 0 0 calc(var(--w)*.06) var(--gloss),0 calc(var(--w)*.07) 0 var(--lining),0 calc(var(--w)*.1) calc(var(--w)*.08) #0005}@media(min-width:560px){#theSet .all{grid-template-columns:repeat(8,minmax(0,1fr))}}@media(min-width:660px){#theSet .all{grid-template-columns:repeat(10,minmax(0,1fr))}}
+/*[app]*/.news{margin:12px 0 4px;padding:13px 16px 14px 34px;background:#f3b34c40;border-radius:16px;font-size:16.500px;line-height:1.35}.news li+li{margin-top:7px}.news li::marker{color:#b84d08}/*[/app]*/
+.earn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 13px;align-items:center;background:#f3b34c40;border-radius:16px;padding:13px 16px;margin:4px 0 9px;font-size:16px;line-height:1.3}.earn b{font-weight:650}.earn .goal{grid-column:2}
+.lk{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:2.600;stroke-linecap:round}.lk rect{fill:var(--ink)}
+.goal{display:flex;align-items:center;gap:9px;font:600 14px/1 Jost,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.goal u{flex:1;height:9px;border-radius:5px;background:linear-gradient(90deg,#1f8f8a calc(var(--p)*100%),#2b172226 0)}
 .prize{display:flex;align-items:center;gap:13px;--w:39px;background:#f3b34c40;border-radius:16px;padding:10px 14px 12px;margin-bottom:9px;animation:sitin .6s cubic-bezier(.3,1.500,.4,1) .35s both}.prize p{font-size:15px;line-height:1.3;color:var(--dim)}.prize b{display:block;font:400 19px/1.15 Capra,serif;color:var(--ink)}
 .stand{display:flex;justify-content:center;gap:7px;padding:7px 0 14px}.stand p{flex:1;max-width:112px;display:grid;justify-items:center;gap:1px;text-align:center;font-size:14.500px;font-weight:600;line-height:1.2}.stand .face{width:48px;margin-bottom:3px}.stand b{font:400 21px/1.1 Capra,serif}.stand span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stand .me .face{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--butter)}#menu>.go{width:100%;min-height:58px;font:400 24px/1 Capra,serif}#menu .pair{padding:12px 0 0}#menu .pair.two{grid-template-columns:1fr 1fr;gap:9px;padding:9px 0 6px}#rWin h2{font-size:clamp(26px,7.6vw,34px)}#rWin p{font-size:16px;line-height:1.35;margin-top:4px}
 #rHand{background:#2b17220d;border-radius:16px;padding:13px 14px 16px;display:grid;gap:9px;margin-bottom:8px}#rHand .pat{font-size:21px}#rHand>p{font-size:15px;color:var(--dim)}#rHand>p b{color:var(--ink);font-weight:650}#rHand .sets{--w:clamp(25px,7.2vw,36px)}
@@ -186,7 +195,7 @@ select,input[type=text],textarea{font:500 16px/1.35 Jost,sans-serif;color:var(--
 #photo .said{background:#f3b34c40;border-radius:12px;padding:10px 14px;font-weight:600}
 #shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px 14px;align-items:end}#shots:empty{display:none}#shots:has(figure:only-child){grid-template-columns:minmax(0,300px);justify-content:center}#shots figure{margin:0}#shots canvas{display:block;max-width:100%;max-height:300px;margin:auto;border-radius:10px;box-shadow:0 2px 8px #0004}
 #shots figcaption{display:flex;justify-content:center;gap:4px 22px}#shots figcaption button,#photo .row.small button{min-height:46px;font-size:16px;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}#photo .row.small{gap:0 22px}
-#scan{text-align:center;padding-top:4px}#scan>div{position:relative;display:inline-block;overflow:hidden;border-radius:12px;box-shadow:0 3px 12px #0005}#scan canvas{display:block;max-width:100%;max-height:min(40vh,340px);filter:brightness(.8)}#scan i{position:absolute;left:0;right:0;top:0;height:34%;background:linear-gradient(#7fd8cf00,#7fd8cf59 86%,#dffffa 97%,#7fd8cf00);animation:scan 2.600s ease-in-out infinite alternate}@keyframes scan{from{transform:translateY(-90%)}to{transform:translateY(205%)}}
+#scan{text-align:center;padding-top:4px}#scan>div{position:relative;display:inline-block;overflow:hidden;border-radius:12px;box-shadow:0 3px 12px #0005}#scan canvas{display:block;max-width:100%;max-height:min(40vh,340px);filter:brightness(.8)}#scan i{position:absolute;left:0;right:0;top:0;height:34%;background:linear-gradient(#7fd8cf00,#7fd8cf59 90%,#dffffa);animation:scan 2.600s ease-in-out infinite alternate}@keyframes scan{from{transform:translateY(-90%)}to{transform:translateY(205%)}}
 @media(max-height:480px){#scan canvas{max-height:92px}#shots canvas{max-height:128px}#sofar b{display:inline;font-size:20px;margin-right:9px}}
 #sofar{text-align:center;text-wrap:balance;justify-self:center}#sofar b{display:block;font:400 23px/1.2 Capra,serif;margin-bottom:4px}#latest{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:#2b17220d;border-radius:14px;padding:12px 16px}#latest:empty{display:none}#latest .pat{font-size:20px;line-height:1.15}#latest .val{font:400 20px/1 Capra,serif;white-space:nowrap}
 #photo h3{font-size:21px;padding:12px 0 6px;border-bottom:2px solid var(--ink)}#read:empty{display:none}.flags{background:#f3b34c33;border-radius:16px;padding:2px 14px 12px}.line.flag{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:12px 0;align-items:baseline}.line.flag:last-child{border:0}.line.flag>b{overflow-wrap:anywhere}.line.flag>p,.line.flag>.row,.line.flag>b{grid-column:1/3}.line.flag>p{color:var(--ink);font-weight:600}.line.flag .row{padding-top:4px}
@@ -199,7 +208,7 @@ select,input[type=text],textarea{font:500 16px/1.35 Jost,sans-serif;color:var(--
 <dialog id="dCard" aria-labelledby="hCard">
   <header><h2 id="hCard">The card</h2><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div id="tabs"></div>
-  <div class="body"><div id="own"></div><p class="legend" id="legend">A new color means a different suit, but not which one. F is a flower, 0 is soap, D is the dragon that matches. X hands may show sets, C hands stay concealed.</p><div id="lines"></div></div>
+  <div class="body"><div id="own"></div><p class="legend" id="legend">A new color means a different suit, but not which one. F is a flower, 0 is soap, D is the dragon that matches. X hands are open: you may call tiles and show sets. C hands are closed: they stay hidden until you win.</p><div id="lines"></div></div>
 </dialog>
 <dialog id="dEdit" aria-labelledby="hEdit">
   <header><h2 id="hEdit">Add a hand</h2><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
@@ -247,7 +256,7 @@ select,input[type=text],textarea{font:500 16px/1.35 Jost,sans-serif;color:var(--
   <header><h2 id="hHelp">How to play</h2><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div class="body" id="help">
     <section><h3>The goal</h3><div class="show" data-tiles="0 4 | 9 13 | 18 22 | 27 28 29 30 | 31 32 33 | 34 35"></div><p>Be first to build a 14-tile hand that matches one line of the card exactly. There are 152 tiles: Bams, Craks and Dots from 1 to 9, four winds, three dragons, eight flowers and eight jokers.</p></section>
-    <section><h3>Reading the card</h3><p>Each line is one hand. A new color means a different suit; the colors don’t stand for particular suits. F is any flower, 0 is soap, and D is the dragon that goes with that suit: green with Bams, red with Craks, soap with Dots.</p><p>X means you may expose sets as you go. C means the hand stays hidden until you win. The number is what it pays. Tap a line to see it in real tiles, and choose “Go for this hand” to have the coach follow it.</p></section>
+    <section><h3>Reading the card</h3><p>Each line is one hand. A new color means a different suit; the colors don’t stand for particular suits. F is any flower, 0 is soap, and D is the dragon that goes with that suit: green with Bams, red with Craks, soap with Dots.</p><p>X means the hand is open: you may call tiles and show sets as you go. C means it’s closed: it stays hidden until you win. The number is what it pays. The top of the screen says Open or Closed, and the points, for the hand you’re after. Tap a line to see it in real tiles, and choose “Go for this hand” to have the coach follow it.</p></section>
     <section><h3>The Charleston</h3><p>Before play, everyone trades tiles they don’t want: three to the right, three across, three to the left. If nobody objects there is a second round: left, across, right. Then you and the player across may trade up to three more.</p><p>On the last pass of each round you can give fewer than three and let the rest go through blind. Jokers are never passed.</p></section>
     <section><h3>Your turn</h3><p>You draw a tile, then throw one face up. East, marked with an E, gets an extra tile and starts by throwing one. Play moves to the right. Tap a tile and press the button, or flick the tile up onto the table. Slide tiles sideways to arrange them. Tap the middle of the table to count the tiles still out.</p></section>
     <section><h3>Calling</h3><div class="show" data-tiles="22 22 22 35"></div><p>When someone throws a tile that completes a set of three, four or more for you, press Call. The game stops and asks which set you want, and you can still back out. The set goes face up on your rack for the rest of the hand, and you throw next.</p><p>The light on the button shows how long you have, so keep an eye out for the tiles you need. If you’d rather have the game wait whenever a call would help you, turn on “Stop when I can call” in Settings. If two players want the same tile, mahjong comes first, then whoever is next in turn. You can’t take a tile for a single or a pair unless it finishes your whole hand.</p></section>
@@ -258,7 +267,17 @@ select,input[type=text],textarea{font:500 16px/1.35 Jost,sans-serif;color:var(--
     <section><h3>National, House or Custom</h3><p>You pick the card when you set up a match. The House card has 44 hands written for this game.</p><p>National is for the National Mah Jongg League’s card. They sell a new one every year, so its hands aren’t included: you add them from the card you own. Custom is for any other card, as many as you like. You add, change and delete them under Cards in the main menu, and only you can see them.</p><!--[claude]--><p>The quickest way to fill a card is a picture of it. Claude reads the hands, you check them against the card, and then they’re ready to play. You can also type a hand or paste a list.</p><!--[/claude]--><!--[app]--><p>You can type the hands in, or paste a list that someone sent you.</p><!--[/app]--><p>A card needs at least six hands before you can play from it.</p></section>
   </div>
 </dialog>
-<dialog id="dEnd" aria-labelledby="rTitle">
+<dialog id="dSet" aria-labelledby="hSet">
+  <header><h2 id="hSet">Tiles</h2><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="body" id="theSet"></div>
+  <div class="foot" id="setFoot"></div>
+</dialog>
+<!--[app]--><dialog id="dNew" aria-labelledby="hNew">
+  <header><h2 id="hNew">A new version</h2><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="body" id="news"></div>
+  <div class="foot"><button class="btn soft" data-close>Later</button><button class="btn go" id="bUpdate">Update now</button></div>
+</dialog>
+<!--[/app]--><dialog id="dEnd" aria-labelledby="rTitle">
   <div class="body" id="end" style="padding-top:20px"></div>
   <div class="foot"><button class="btn soft" id="bLook">See the table</button><button class="btn go" id="bNext">Next hand</button></div>
 </dialog>
