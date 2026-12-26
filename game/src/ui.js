@@ -1308,5 +1308,5 @@ ${away ? `<div class="opt"><b>${host}’s table</b><small>${host}’s phone runs
 /*[claude]*/  const hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(keepOpen);
   if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
-/*[/claude]*//*[app]*/  boot({}); setTimeout(look4, 1200);
+/*[/claude]*//*[app]*/  boot({});
 /*[/app]*/})();
