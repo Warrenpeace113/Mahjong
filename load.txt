@@ -1,0 +1,19 @@
+07:33:25 5.03 1.26 0.42 21/1040 1534 MemAvailable: 1927876 kB SwapFree: 0 kB  host 3.43 3484MB of 3285 free
+07:33:40 13.91 3.42 1.14 45/1241 1883 MemAvailable: 1837716 kB SwapFree: 2075860 kB  host 3.77 3519MB of 3568 free
+07:33:56 23.41 6.00 2.03 66/1326 2222 MemAvailable: 1803540 kB SwapFree: 2078960 kB  host 3.90 3521MB of 3596 free
+07:34:11 29.37 8.19 2.81 48/1609 2645 MemAvailable: 1621156 kB SwapFree: 2075956 kB  host 4.26 3546MB of 3572 free
+07:34:26 33.98 10.25 3.57 61/1889 3098 MemAvailable: 1513280 kB SwapFree: 2075276 kB  host 4.07 3582MB of 3521 free
+07:34:41 40.60 12.88 4.54 49/2079 3456 MemAvailable: 1284916 kB SwapFree: 2064112 kB  host 4.01 3582MB of 3519 free
+07:34:57 43.82 14.95 5.35 46/2315 3974 MemAvailable: 1217860 kB SwapFree: 1996868 kB  host 4.35 3582MB of 3541 free
+07:35:12 45.93 16.81 6.11 33/2600 4379 MemAvailable: 1135528 kB SwapFree: 1819320 kB  host 4.34 3593MB of 3529 free
+07:35:27 41.97 17.38 6.47 10/2650 4598 MemAvailable: 1226504 kB SwapFree: 1682128 kB  host 3.90 3598MB of 3523 free
+07:35:42 37.30 17.51 6.69 32/2806 4975 MemAvailable: 1170184 kB SwapFree: 1608400 kB  host 3.96 3644MB of 3452 free
+07:35:57 34.14 17.78 6.95 30/2817 5086 MemAvailable: 1118640 kB SwapFree: 1575660 kB  host 3.91 3746MB of 3343 free
+07:36:13 32.56 18.24 7.27 15/2645 5229 MemAvailable: 1258148 kB SwapFree: 1519784 kB  host 4.08 3787MB of 3312 free
+07:36:28 29.97 18.37 7.49 7/2672 5335 MemAvailable: 1221712 kB SwapFree: 1467128 kB  host 4.16 3788MB of 3300 free
+07:36:43 26.15 18.10 7.58 9/2692 5414 MemAvailable: 1248716 kB SwapFree: 1442040 kB  host 3.89 3788MB of 3305 free
+07:36:58 21.39 17.44 7.53 14/2643 5510 MemAvailable: 1211136 kB SwapFree: 1420400 kB  host 3.93 3831MB of 3259 free
+07:37:13 19.56 17.24 7.63 3/2665 5791 MemAvailable: 1139680 kB SwapFree: 1482724 kB  host 4.40 3859MB of 3231 free
+07:37:29 15.72 16.51 7.54 1/2655 5825 MemAvailable: 1136372 kB SwapFree: 1422116 kB  host 3.85 3864MB of 3224 free
+07:37:44  host 3.30 3906MB of 3183 free
+07:38:09 adb: no devices/emulators found  host 2.93 0MB of 7015 free
