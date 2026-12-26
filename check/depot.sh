@@ -13,5 +13,6 @@ else
   gh release download latest -p Mahjong.apk -D $W
   I=$($(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/aapt2 dump badging $W/Mahjong.apk | head -1); B=$(sed "s/.*versionCode='\([0-9]*\)'.*/\1/" <<< "$I"); V=$(sed "s/.*versionName='\([^ ']*\).*/\1/" <<< "$I"); echo "the newest release: $V ($B)"
   node app/offer.js $W/Mahjong.apk $B $V
+  node check/depot.js 8098 through & D=$!; trap "kill $D" EXIT; sleep 1; $T real http://127.0.0.1:8098/warrenpeace113/mahjong; echo "With the owner's key it can be read. And without:"
   $T real https://ghcr.io/warrenpeace113/mahjong || { echo "Nobody else can read it yet. That comes with: github.com/users/Warrenpeace113/packages/container/mahjong/settings, Change visibility, Public"; [ "$2" != sure ]; }
 fi

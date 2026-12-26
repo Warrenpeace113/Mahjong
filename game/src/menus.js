@@ -283,16 +283,19 @@ ${l.length ? `<div class="box">${l.map(p => `<div class="known"><span>${p.name ?
   const worn = () => SETS.includes(prefs.tiles) && isOpen(prefs.tiles) ? prefs.tiles : 'classic', freshSets = () => SETS.filter(n => isOpen(n) && !(prefs.seen || []).includes(n));
   const FAN = [0, 13, 32, JOKER], LOCK = '<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 11V8a4.500 4.500 0 0 1 9 0v3"/><rect x="4.500" y="10.500" width="15" height="10.500" rx="3"/></svg>';
   const goalBar = t => { const f = t[5].so; if (!f) return ''; const [n, of] = f(), k = Math.min(n, of); return `<i class="goal" style="--p:${k / of}"><u></u>${k} of ${of}</i>`; };
-  const setCard = (n, now, isNew) => isOpen(n) ? `<label data-faces="${n}"><input type="radio" name="tiles" value="${n}" id="tiles-${n}"${n === now ? ' checked' : ''}><span><u>${FAN.map(k => `<i class="tt">${Art.one(n, k)}</i>`).join('')}</u><b>${setName(n)}</b></span>${isNew ? '<em>New</em>' : ''}</label>`
-    : `<button data-faces="${n}" data-set="${n}" aria-label="${setName(n)}, locked. ${keyTo(n)[5].soon}"><span><u>${'<i class="tt bkt"></i>'.repeat(FAN.length)}${LOCK}</u><b>${setName(n)}</b><small>${keyTo(n)[5].soon}</small>${goalBar(keyTo(n))}</span></button>`;
+  const fan = n => FAN.map(k => `<i class="tt">${Art.one(n, k)}</i>`).join(''), BACKS = '<i class="tt bkt"></i>'.repeat(FAN.length);
+  /* late: drawn once the screen is there, because it's further down */
+  const setCard = (n, now, isNew, late) => isOpen(n) ? `<label data-faces="${n}"><input type="radio" name="tiles" value="${n}" id="tiles-${n}"${n === now ? ' checked' : ''}><span>${late ? `<u data-late>${BACKS}` : `<u>${fan(n)}`}</u><b>${setName(n)}</b></span>${isNew ? '<em>New</em>' : ''}</label>`
+    : `<button data-faces="${n}" data-set="${n}" aria-label="${setName(n)}, locked. ${keyTo(n)[5].soon}"><span><u>${BACKS}${LOCK}</u><b>${setName(n)}</b><small>${keyTo(n)[5].soon}</small>${goalBar(keyTo(n))}</span></button>`;
   const demo = () => { const m = prefs.big; return `<div id="demo"><div class="mat"><p class="row">${'<span class="tt bkt"></span>'.repeat(7)}</p><p class="thrown">${[13, 24, 27].map(k => pic(k, { mini: true })).join('')}</p></div><p class="hand">${[0, 4, 9, 22, 31, FLOWER, JOKER].map(k => pic(k, { mini: m })).join('')}</p></div>`; };
   const saysNow = () => `<p>${setSays(worn())}</p><button class="btn" data-set="${worn()}" aria-label="See every tile">See all</button>`;
   function drawLooks() {
     const now = worn(), isNew = freshSets(); prefs.seen = SETS.filter(isOpen);
     page('looks', 'Customize', `${demo()}<div class="say" id="setSays">${saysNow()}</div>
 <section class="grp"><div class="hd"><h3>Table</h3><span id="tabName">${(TABLES.find(t => t[0] === prefs.table) || TABLES[0])[1]}</span></div><div class="tabpick">${TABLES.map(([v, t]) => `<label data-table="${v}" data-faces="${now}"><input type="radio" name="table" value="${v}" id="table-${v}" aria-label="${t}"${v === prefs.table ? ' checked' : ''}><i></i></label>`).join('')}</div></section>
-${SHELVES.map(([t, l], i) => `<section class="grp"><div class="hd"><h3>${t}</h3>${i ? '' : `<label class="flip bare"><span>Large print</span><input type="checkbox" role="switch" id="f-big" data-pref="big"${prefs.big ? ' checked' : ''}></label>`}</div><div class="setpick">${l.map(n => setCard(n, now, isNew.includes(n))).join('')}</div></section>`).join('')}
+${SHELVES.map(([t, l], i) => `<section class="grp"><div class="hd"><h3>${t}</h3>${i ? '' : `<label class="flip bare"><span>Large print</span><input type="checkbox" role="switch" id="f-big" data-pref="big"${prefs.big ? ' checked' : ''}></label>`}</div><div class="setpick">${l.map((n, j) => setCard(n, now, isNew.includes(n), i > 0 || j > 5)).join('')}</div></section>`).join('')}
 /*[claude]*/<div class="box">${flip('all', 'Open every set', 'For testing. Players of the app don’t have this switch.')}</div>/*[/claude]*/`);
+    const rest = () => { const u = pg('looks').querySelector('[data-late]'); if (!u) return; if (turning) return void setTimeout(rest, 60); u.innerHTML = fan(u.closest('[data-faces]').dataset.faces); u.removeAttribute('data-late'); setTimeout(rest, 0); }; setTimeout(rest, still() ? 0 : 500);
   }
   /* Every tile of one set, and what opens it */
   function showSet(n) {

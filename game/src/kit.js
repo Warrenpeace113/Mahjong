@@ -56,20 +56,21 @@ const Kit = (() => {
   ];
   const WIDE = [0, 23.5, 28, 26, 23, 16.2, 16.2, 12.6, 16.2, 14.6]; // the room from one Bam to the next: s.wide, how wide the set's Bam is when it's 24 high, keeps them apart
   const NUM = '一二三四五六七八九', WCH = '北東西南', LET = 'NEWS';
+  /* Each face is only put together when it's asked for: the menu shows four of every set, and only one set is in play */
   function make(s) {
-    const { ink, suits } = s, index = (t, c) => text(t, 5, 19.5, 20, c), full = [], mini = [], big = (t, c) => text(t, 30, 41, 46, c, mid);
+    const { ink, suits } = s, index = (t, c) => text(t, 5, 19.5, 20, c), full = [], mini = [], big = (t, c) => text(t, 30, 41, 46, c, mid), put = (l, get) => Object.defineProperty(l, l.length, { get, enumerable: true, configurable: true });
     const bam = (x, y, h, c, i, n = 5) => at(x, y, Math.min(h / 24, WIDE[n] / (s.wide || 1)), s.bam(suits[c], c, i)), dot = (x, y, r, c, i) => at(x, y, r / 10, s.dot(suits[c], c, i));
     const wind = s.wind || ((l, x, y, z) => letter(l, x, y, z, ink)), crak = s.crak;
-    for (let i = 0; i < 9; i++) full.push((i ? (s.bams || {})[i + 1] || BAMS[i].map((b, j) => bam(...b, j, i)).join('') : s.bird) + index(i + 1, suits[0]));
-    for (let i = 0; i < 9; i++) full.push((s.craks ? s.craks(i, NUM[i]) : glyph(NUM[i], 36, 20, 25, s.num || ink) + crak(i)) + index(i + 1, suits[1]));
-    for (let i = 0; i < 9; i++) full.push(((s.dots || {})[i + 1] || DOTS[i].map((d, j) => dot(...d, j)).join('')) + index(i + 1, suits[2]));
-    for (let i = 0; i < 4; i++) full.push(wind(LET[i], 30, 38, 37, false) + glyph(WCH[i], 30, s.windY || 61, 25, s.windInk || ink));
+    for (let i = 0; i < 9; i++) put(full, () => (i ? (s.bams || {})[i + 1] || BAMS[i].map((b, j) => bam(...b, j, i)).join('') : s.bird) + index(i + 1, suits[0]));
+    for (let i = 0; i < 9; i++) put(full, () => (s.craks ? s.craks(i, NUM[i]) : glyph(NUM[i], 36, 20, 25, s.num || ink) + crak(i)) + index(i + 1, suits[1]));
+    for (let i = 0; i < 9; i++) put(full, () => ((s.dots || {})[i + 1] || DOTS[i].map((d, j) => dot(...d, j)).join('')) + index(i + 1, suits[2]));
+    for (let i = 0; i < 4; i++) put(full, () => wind(LET[i], 30, 38, 37, false) + glyph(WCH[i], 30, s.windY || 61, 25, s.windInk || ink));
     const name = (t, y, z, c) => text(t, 30, y, z, c, small);
     full.push(s.green + name('Green', s.greenY || 74.5, 13, s.greenInk || suits[0]), s.red + name('Red', s.redY || 74.5, 13, s.redInk || suits[1]), s.soap + name('Soap', s.soapY || 45, s.soapZ || 14, s.soapInk || suits[2]), '');
     full.push(s.cap + text('JOKER', 30, 73.5, 14.5, s.jokerInk || ink, mid + ' textLength="46" lengthAdjust="spacingAndGlyphs"'));
-    const SUIT = [s.bamSm || [15, 30, 45].map((x, i) => bam(x, 61.5, 27, 0, i, 9)).join(''), s.crakSm || crak(0), s.dotSm || dot(30, 61, 13, 2, 0)];
-    for (let q = 0; q < 3; q++) for (let i = 0; i < 9; i++) mini.push(big(i + 1, suits[q]) + SUIT[q]);
-    for (let i = 0; i < 4; i++) mini.push(wind(LET[i], 30, 41, 43, true) + glyph(WCH[i], 30, 63, 25, s.windInk || ink));
+    const SUIT = [() => s.bamSm || [15, 30, 45].map((x, i) => bam(x, 61.5, 27, 0, i, 9)).join(''), () => s.crakSm || crak(0), () => s.dotSm || dot(30, 61, 13, 2, 0)];
+    for (let q = 0; q < 3; q++) for (let i = 0; i < 9; i++) put(mini, () => big(i + 1, suits[q]) + SUIT[q]());
+    for (let i = 0; i < 4; i++) put(mini, () => wind(LET[i], 30, 41, 43, true) + glyph(WCH[i], 30, 63, 25, s.windInk || ink));
     mini.push(s.greenSm || at(30, 40, 1.1, at(-30, -37, 1, s.green)), s.redSm || at(30, 40, 1.1, at(-30, -37, 1, s.red)), s.soapSm || s.soap, '');
     mini.push(`<rect width="60" height="80" fill="${s.jokerSm || '#ffdc7d'}"/>` + at(3, -2, .9, s.cap) + text('J', 30, 76, 28, s.jokerInkSm || s.jokerInk || ink, mid));
     return { full, mini, BLOOMS: s.blooms, CAP: s.cap, BIRD: s.bird, flower: b => at(32, 45, 1.12, b) + index('F', s.F), miniFlower: b => at(30, 40, 1.2, b) };

@@ -17,4 +17,9 @@ module.exports = (port = 8099) => new Promise(done => {
     });
   }).listen(port, '127.0.0.1', () => done({ state, heard, lists, files, port: srv.address().port, close: () => srv.close() }));
 });
-if (require.main === module) module.exports(+process.argv[2] || 8099).then(d => console.log('listening on ' + d.port));
+/* The real one, with the owner's key at the door, to read a package that isn't public yet: node check/depot.js 8098 through */
+const through = port => http.createServer(async (q, r) => {
+  const h = { accept: q.headers.accept }; if (q.headers.authorization) h.authorization = q.headers.authorization; else if (/^\/token/.test(q.url)) h.authorization = 'Basic ' + Buffer.from('x:' + process.env.TOKEN).toString('base64');
+  const a = await fetch('https://ghcr.io' + q.url.replace(/service=[^&]*/, 'service=ghcr.io'), { headers: h, redirect: 'manual' }), to = a.headers.get('location'); console.log(`${q.url.split('?')[0]}: ${a.status} ${a.headers.get('content-type') || ''} ${to ? 'to ' + new URL(to, 'https://ghcr.io').host : ''}`); r.writeHead(a.status, to ? { location: to } : {}); r.end(Buffer.from(await a.arrayBuffer()));
+}).listen(port, '127.0.0.1');
+if (require.main === module) { if (process.argv[3] === 'through') through(+process.argv[2]); else module.exports(+process.argv[2] || 8099).then(d => console.log('listening on ' + d.port)); }

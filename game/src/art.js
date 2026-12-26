@@ -84,7 +84,7 @@ const Art = (() => {
   const sym = (id, body) => `<symbol id="${id}" viewBox="0 0 60 80">${body}</symbol>`;
   const DRAWN = { classic: { full, mini, BLOOMS, flower, miniFlower, CAP, BIRD } }, set = n => DRAWN[n] || (Sets[n] ? DRAWN[n] = Sets[n].drawn ? Sets[n].drawn(Kit) : Kit.make(Sets[n].draw(Kit)) : DRAWN.classic);
   /* The colors of every set, as CSS: its tiles anywhere, and the table that goes with it */
-  const css = () => Object.entries(Sets).map(([n, { look: l }]) => `[data-faces=${n}]{--face:${l.face};--rim:${l.rim};--back:${l.back()};--lining:${l.lining};--gloss:${l.gloss};--hair:${l.hair};--print:${l.print || 'var(--ink)'}}:root[data-table=match][data-faces=${n}]{--table:${l.table};--deep:${l.deep};--well:${l.well};--teal:${l.teal}}`).join('\n');
+  const css = () => Object.entries(Sets).map(([n, { look: l }]) => `[data-faces=${n}]{--face:${l.face};--rim:${l.rim};--back:${l.back()};--lining:${l.lining};--gloss:${l.gloss};--hair:${l.hair};--print:${l.print || 'var(--ink)'}}[data-table=match][data-faces=${n}]{--table:${l.table};--deep:${l.deep};--well:${l.well};--teal:${l.teal}}`).join('\n');
   /* Every face of a set, under the same names, so that putting in another set changes the tiles on the screen too */
   const defs = name => { const { full, mini, BLOOMS, flower, miniFlower, CAP, BIRD } = set(name);
     return full.map((b, k) => k === 34 ? BLOOMS.map((x, i) => sym('f34' + 'abcd'[i], flower(x))).join('') : sym('f' + k, b)).join('') +
