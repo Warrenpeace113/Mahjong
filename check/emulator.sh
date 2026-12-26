@@ -19,9 +19,10 @@ for i in $(seq 1 200); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null 
 # what the phone says, kept outside of it as it comes, in case it stops answering
 (while kill -0 $E 2>/dev/null; do adb logcat -v time 2>/dev/null; sleep 2; done > /tmp/live.txt) & L=$!
 (while kill -0 $E 2>/dev/null; do echo "$(date +%T) $(timeout 10 adb shell 'cat /proc/loadavg; grep -E "MemAvailable|SwapFree" /proc/meminfo' 2>&1 | tr -s ' \n' ' ') host $(cut -d' ' -f1 /proc/loadavg) $(ps -o rss= -p $E | awk '{print int($1/1024)}')MB of $(free -m | awk '/Mem/{print $7}') free"; sleep 15; done > "$OUT/load.txt") & M=$!
+# should it freeze, what is it busy with? It switches itself off about a minute later
+[ -n "$CI" ] && sudo apt-get install -y gdb > /dev/null 2>&1
+(N=0; while kill -0 $E 2>/dev/null; do if timeout 6 adb shell true > /dev/null 2>&1; then N=0; else N=$((N+1)); fi
+  if [ $N = 2 ]; then { date +%T; top -H -b -d 4 -n 2 -p $E | awk '/^top/{n++} n>1' | head -36; sudo timeout 60 gdb -p $E -batch -ex "set pagination off" -ex "thread apply all bt 16" 2>&1 | grep -E "^Thread|^#" | cut -c1-240 | head -4000; } > "$OUT/stuck.txt"; fi; sleep 3; done) & N=$!
 timeout 1200 node check/device.js "$OUT" "$@"; R=$?
-if kill -0 $E 2>/dev/null && ! timeout 15 adb shell true > /dev/null 2>&1; then # frozen for good: what is it doing?
-  Q=$(ps -eo pid,comm --sort=-rss | awk '/qemu-system|emulator/{print $1; exit}'); { top -H -b -d 5 -n 2 -p "$Q" | tail -n +8 | sort -k9 -nr | head -40; [ -n "$CI" ] && sudo apt-get install -y gdb > /dev/null 2>&1; sudo timeout 100 gdb -p "$Q" -batch -ex "set pagination off" -ex "thread apply all bt 14" 2>&1 | grep -E "^Thread|^#" | cut -c1-220 | tail -n 3000; } > "$OUT/stuck.txt"
-fi
-kill $L $M 2>/dev/null; tail -n 2500 /tmp/live.txt | cut -c1-400 > "$OUT/live.txt"; grep -E "ANR in|FATAL|Fatal signal|lowmemorykiller|Out of memory|died|onRenderProcessGone|warrenpeace" /tmp/live.txt | tail -n 400 | cut -c1-300 > "$OUT/trouble.txt"
+kill $L $M $N 2>/dev/null; tail -n 2500 /tmp/live.txt | cut -c1-400 > "$OUT/live.txt"; grep -E "ANR in|FATAL|Fatal signal|lowmemorykiller|Out of memory|died|onRenderProcessGone|warrenpeace" /tmp/live.txt | tail -n 400 | cut -c1-300 > "$OUT/trouble.txt"
 timeout 20 adb emu kill > /dev/null 2>&1; exit $R
