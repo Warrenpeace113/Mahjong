@@ -1,0 +1,31 @@
+ 122 s  settled: 21.15 11.94 4.65 1/2732 4666
+ 127 s  network: --- prod-blue.public-broker.com ping statistics --- 2 packets transmitted, 0 received, 100% packet loss, time 1016ms / DnsAddresses: [ /10.0.2.3,/10.0.2.4 ] DnsAddresses: [ /10.0.2.3 ] DnsAddresses: [10.0.2.3]
+ 128 s  Android 16, API 36, versionName=133.0.6943.137
+ 138 s  page: {"secure":true,"crypto":true,"squeeze":"function","fonts":true,"size":[412,818,1.75],"code":"9AVX-H25Z","version":"1.3 (26 Dec 2026)","online":true,"agent":"Chrome/133.0.6943.137","ways":{"wifi":true,"barred":false,"net":true}}
+ 147 s  from Play to the main menu: 1644 ms, 9 frames, half of them within 183 ms
+ 152 s  solo opens
+ 155 s  multi opens
+ 159 s  cards opens
+ 163 s  set opens
+ 168 s  me opens
+ 176 s  looks opens
+ 201 s  opening, in ms: {"answer":312.19999999998254,"ready":2509.600000000006,"drawn":5500}
+ 203 s  swiping a tile from the edge moved it: true
+ 205 s  a swipe from the edge of the table opens the menu: true
+ 221 s  moves: Pick 3 tiles / Pass 3 blind / vote / No trade / Pick a tile
+ 242 s  ok  the match is still there after the app was killed
+ 242 s  OK play
+ 250 s  the app as a file for a friend: 335686 of 335686 bytes
+ 297 s  ok  every tile turned over and back
+ 297 s  OK menus
+ 313 s  http://127.0.0.1:8099/warrenpeace113/mahjong: version 9.9 (900000), 335686 bytes, sha256:08728ef93335a7770b20c18ce958f83e5a5f2977af8dd8c1e9da9276ba3ac6ee
+ 330 s  ok  quiet while there is nothing to get
+ 342 s  it says: Version 9.9 is here You have version 1.3. Your cards, your record and your match stay as they are. Everything is new. Really everything. The first time, your phone asks whether Mahjong may install apps. Tap Settings, turn it on, then go back. Later Update now
+ 393 s  ok  updated by itself, and everything is still there
+ 401 s  http://127.0.0.1:8099/warrenpeace113/mahjong: version 10 (900001), 341587 bytes, sha256:ba6891219b35418edda8c9b16108edaaf00d35a4275cfd2749a32262011f49f2
+ 413 s  ok  an app from somebody else is refused
+ 413 s  http://127.0.0.1:8099/warrenpeace113/mahjong: version 10 (900001), 335686 bytes, sha256:0b1757a5eeaef916d0c3d7edbf4d979055bc0cba81f917d3fa845eab2562f09b
+ 425 s  ok  the second time it’s two taps
+ 425 s  OK update
+ 425 s  others that did not respond on this slow emulator: 0
+ 425 s  all fine

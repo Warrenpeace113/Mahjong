@@ -1,0 +1,400 @@
+12-26 08:09:26.266 D/OemPaidWifiNetworkFactory(  651): got request NetworkRequest [ REQUEST id=214, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:09:26.267 D/MultiInternetWifiNetworkFactory(  651): got request NetworkRequest [ REQUEST id=214, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:09:26.268 D/WifiNetworkFactory(  651): got request NetworkRequest [ REQUEST id=214, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:09:26.268 V/WifiNetworkFactory(  651): Accepted network request NetworkRequest [ REQUEST id=214, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:09:26.268 D/UntrustedWifiNetworkFactory(  651): got request NetworkRequest [ REQUEST id=214, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:09:26.507 D/CoreBackPreview(  651): Window{f0d447e u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1a73fa9, mPriority=0, mIsAnimationCallback=false, mOverri
+12-26 08:09:26.888 I/ActivityTaskManager(  651): Displayed com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity for user 0: +1s983ms
+12-26 08:09:26.936 I/ImeTracker(  651): com.warrenpeace113.mahjong.one:589500b2: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-26 08:09:27.003 I/GoogleInputMethodService( 1477): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.warrenpeace113.mahjong.one, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateIm
+12-26 08:09:27.007 W/PackageConfigPersister(  651): App-specific configuration not found for packageName: com.warrenpeace113.mahjong.one and userId: 0
+12-26 08:09:27.040 I/ImeTracker( 6180): com.warrenpeace113.mahjong.one:589500b2: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-26 08:09:27.329 D/CoreBackPreview(  651): Window{e8144 u0 Splash Screen com.warrenpeace113.mahjong.one EXITING}: Setting back callback null
+12-26 08:09:32.352 I/Mahjong ( 6180): no word on updates: java.io.IOException: /token?service=127.0.0.1&scope=repository:warrenpeace113/mahjong:pull says 403
+12-26 08:09:32.498 E/AppOps  (  651): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 08:09:32.501 E/AppOps  (  651): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 08:09:40.965 I/ActivityManager(  651): Force stopping com.warrenpeace113.mahjong.one appid=10216 user=0: from pid 6287
+12-26 08:09:40.969 I/ActivityManager(  651): Killing 6180:com.warrenpeace113.mahjong.one/u0a216 (adj 0): stop com.warrenpeace113.mahjong.one due to from pid 6287
+12-26 08:09:40.972 E/AppOps  (  651): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 08:09:40.972 E/AppOps  (  651): Operation not started: uid=10216 pkg=com.warrenpeace113.mahjong.one(null) op=CONTROL_AUDIO_PARTIAL
+12-26 08:09:40.976 I/AS.AudioService(  651): AudioHardening background playback would be muted for com.warrenpeace113.mahjong.one (10216), level: partial
+12-26 08:09:40.977 E/AppOps  (  651): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 08:09:40.977 E/AppOps  (  651): Operation not started: uid=10216 pkg=com.warrenpeace113.mahjong.one(null) op=CONTROL_AUDIO
+12-26 08:09:40.982 W/ActivityTaskManager(  651): Force removing ActivityRecord{75323771 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity t12 f}}: app died, no saved state
+12-26 08:09:40.984 V/WindowManagerShell( 1029): Transition requested (#26): android.os.BinderProxy@35fcd57 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=12 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong.
+12-26 08:09:41.011 W/InputDispatcher(  651): channel 'f0d447e com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-26 08:09:41.011 E/InputDispatcher(  651): channel 'f0d447e com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity' ~ Channel is unrecoverably broken and will be disposed!
+12-26 08:09:41.011 I/WindowManager(  651): WINDOW DIED Window{f0d447e u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity}
+12-26 08:09:41.020 I/ImeTracker(  651): com.warrenpeace113.mahjong.one:773e6b6b: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+12-26 08:09:41.020 I/ImeTracker(  651): com.warrenpeace113.mahjong.one:773e6b6b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:09:41.020 I/WindowManager(  651): WIN DEATH: Window{f0d447e u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity EXITING}
+12-26 08:09:41.188 I/binder  (    0): undelivered transaction 384150, process died.
+12-26 08:09:41.058 D/ConnectivityService(  651): releasing NetworkRequest [ REQUEST id=214, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ] (release reque
+12-26 08:09:41.067 I/AppsFilter(  651): interaction: PackageSetting{c72e7c1 com.android.microdroid.empty_payload/10193} -> PackageSetting{f3adfa2 com.warrenpeace113.mahjong.one/10216} BLOCKED
+12-26 08:09:41.121 V/ActivityManager(  651): Got obituary of 6180:com.warrenpeace113.mahjong.one
+12-26 08:09:41.128 W/ActivityTaskManager(  651): Unable to send transaction to client proc com.warrenpeace113.mahjong.one: no app thread
+12-26 08:09:41.189 I/AppWidgetServiceImpl(  651): Updating package stopped masked state for uid 10216 package com.warrenpeace113.mahjong.one isStopped true
+12-26 08:09:41.198 D/CarrierSvcBindHelper( 1203): onHandleForceStop: [com.warrenpeace113.mahjong.one]
+12-26 08:09:41.240 V/WindowManager(  651): Sent Transition (#26) createdAt=12-26 08:09:40.982 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=12 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong.o
+12-26 08:09:41.240 V/WindowManager(  651):         {WCT{RemoteToken{536c374 Task{ac4c398 #12 type=standard A=10216:com.warrenpeace113.mahjong.one}}} m=CLOSE f=NONE leash=Surface(name=Task=12)/@0xc4fca86 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+12-26 08:09:41.269 V/SplashScreenExceptionList(  651): SplashScreen checking exception for package com.warrenpeace113.mahjong.one (target sdk:34) -> false
+12-26 08:09:41.288 I/ActivityTaskManager(  651): Add Task{ac4c398 #12 type=standard A=10216:com.warrenpeace113.mahjong.one} to hidden list because adding Task{9be03e4 #13 type=standard A=10216:com.warrenpeace113.mahjong.one}
+12-26 08:09:41.289 I/ActivityTaskManager(  651): START u0 {flg=0x10000000 xflg=0x4 cmp=com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-26 08:09:41.386 V/WindowManagerShell( 1029): Transition requested (#27): android.os.BinderProxy@681b3ba TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong.on
+12-26 08:09:41.470 I/ActivityManager(  651): Start proc 6301:com.warrenpeace113.mahjong.one/u0a216 for next-top-activity {com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity}
+12-26 08:09:41.634 I/AppsFilter(  651): interaction: PackageSetting{c72e7c1 com.android.microdroid.empty_payload/10193} -> PackageSetting{6609381 com.warrenpeace113.mahjong.one/10216} BLOCKED
+12-26 08:09:41.652 I/AppWidgetServiceImpl(  651): Updating package stopped masked state for uid 10216 package com.warrenpeace113.mahjong.one isStopped false
+12-26 08:09:41.680 W/ActivityTaskManager(  651): Unable to send transaction to client proc com.warrenpeace113.mahjong.one: no app thread
+12-26 08:09:41.710 D/CoreBackPreview(  651): Window{333614e u0 Splash Screen com.warrenpeace113.mahjong.one}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1cec55f, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-26 08:09:41.889 V/WindowManager(  651): Sent Transition (#27) createdAt=12-26 08:09:41.246 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong.one
+12-26 08:09:41.889 V/WindowManager(  651):         {WCT{RemoteToken{3600ad6 Task{9be03e4 #13 type=standard A=10216:com.warrenpeace113.mahjong.one}}} m=OPEN f=NONE leash=Surface(name=Task=13)/@0xba72bac sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+12-26 08:09:41.942 W/WindowManager(  651): Exception thrown during dispatchAppVisibility Window{f0d447e u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity EXITING}
+12-26 08:09:42.221 D/nativeloader( 6301): Configuring clns-9 for other apk /data/app/~~crOSZB-uk0oGHmABKk4QeQ==/com.warrenpeace113.mahjong.one-PRA3OvLw1BUDmXGWeYnjJg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~crOSZB-uk0oGHmABKk4QeQ==/com.warrenpeace113.mahjong.one-P
+12-26 08:09:42.246 V/GraphicsEnvironment( 6301): com.warrenpeace113.mahjong.one is not listed in per-application setting
+12-26 08:09:42.246 V/GraphicsEnvironment( 6301): com.warrenpeace113.mahjong.one is not listed in ANGLE allowlist or settings, returning default
+12-26 08:09:42.609 I/cr_VariationsUtils( 6301): Failed reading seed file "/data/user/0/com.warrenpeace113.mahjong.one/app_webview/variations_seed_new"
+12-26 08:09:42.656 I/ActivityManager(  651): Start proc 6325:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i6 for  {com.warrenpeace113.mahjong.one/org.chromium.content.app.SandboxedProcessService0:0}
+12-26 08:09:42.768 D/ConnectivityService(  651): requestNetwork for uid/pid:10216/6301 activeRequest: null callbackRequest: 216 [NetworkRequest [ REQUEST id=217, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com
+12-26 08:09:42.771 D/OemPaidWifiNetworkFactory(  651): got request NetworkRequest [ REQUEST id=217, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:09:42.771 D/MultiInternetWifiNetworkFactory(  651): got request NetworkRequest [ REQUEST id=217, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:09:42.771 D/WifiNetworkFactory(  651): got request NetworkRequest [ REQUEST id=217, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:09:42.771 V/WifiNetworkFactory(  651): Accepted network request NetworkRequest [ REQUEST id=217, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:09:42.771 D/UntrustedWifiNetworkFactory(  651): got request NetworkRequest [ REQUEST id=217, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:09:42.980 D/CoreBackPreview(  651): Window{b3533d0 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a4bccdf, mPriority=0, mIsAnimationCallback=false, mOverri
+12-26 08:09:43.267 I/ActivityTaskManager(  651): Displayed com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity for user 0: +2s41ms
+12-26 08:09:43.349 I/ImeTracker(  651): com.warrenpeace113.mahjong.one:10fee597: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-26 08:09:43.474 I/ImeTracker( 6301): com.warrenpeace113.mahjong.one:10fee597: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-26 08:09:43.601 I/GoogleInputMethodService( 1477): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.warrenpeace113.mahjong.one, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateIm
+12-26 08:09:43.623 W/PackageConfigPersister(  651): App-specific configuration not found for packageName: com.warrenpeace113.mahjong.one and userId: 0
+12-26 08:09:43.752 D/CoreBackPreview(  651): Window{333614e u0 Splash Screen com.warrenpeace113.mahjong.one EXITING}: Setting back callback null
+12-26 08:09:49.290 E/AppOps  (  651): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 08:09:49.290 E/AppOps  (  651): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 08:09:54.405 I/GoogleInputMethodService( 1477): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.warrenpeace113.mahjong.one, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, pr
+12-26 08:09:54.407 W/PackageConfigPersister(  651): App-specific configuration not found for packageName: com.warrenpeace113.mahjong.one and userId: 0
+12-26 08:09:54.926 D/ActivityThread( 2746): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:09:55.208 D/ActivityThread( 2926): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:09:59.134 I/ActivityTaskManager(  651): START u0 {act=android.intent.action.VIEW dat=content://com.warrenpeace113.mahjong.one.shelf/... typ=application/vnd.android.package-archive flg=0x10008001 xflg=0x4 cmp=com.google.android.packageinstaller/com.android.packageinstaller.InstallStart clip=
+12-26 08:09:59.135 V/WindowManagerShell( 1029): Transition requested (#28): android.os.BinderProxy@b90d0b1 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com
+12-26 08:09:59.153 D/ActivityThread( 3548): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:09:59.269 I/ActivityTaskManager(  651): START u0 {act=android.intent.action.VIEW dat=content://com.warrenpeace113.mahjong.one.shelf/... typ=application/vnd.android.package-archive flg=0x2000001 xflg=0x4 cmp=com.google.android.packageinstaller/com.android.packageinstaller.InstallStaging clip
+12-26 08:09:59.629 D/InstallSessionTracker( 1277): onCreated: Install session created for appPackageName=com.warrenpeace113.mahjong.one, sessionId=264975849, appIcon=null, appLabel=null
+12-26 08:10:00.404 V/WindowManager(  651): Sent Transition (#28) createdAt=12-26 08:09:59.127 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.
+12-26 08:10:00.406 V/WindowManagerShell( 1029): Transition requested (#29): android.os.BinderProxy@735e20b TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com
+12-26 08:10:01.186 I/AF::TrackHandle(  522): opChanged OP_PLAY_AUDIO callback received for com.warrenpeace113.mahjong.one
+12-26 08:10:01.678 V/WindowManager(  651): Sent Transition (#29) createdAt=12-26 08:10:00.395 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.
+12-26 08:10:06.777 V/WindowManagerShell( 1029): Transition requested (#30): android.os.BinderProxy@3768783 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com
+12-26 08:10:08.109 V/WindowManager(  651): Sent Transition (#30) createdAt=12-26 08:10:06.721 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.
+12-26 08:10:08.121 V/WindowManager(  651):         {WCT{RemoteToken{3600ad6 Task{9be03e4 #13 type=standard A=10216:com.warrenpeace113.mahjong.one}}} m=TO_BACK f=NONE leash=Surface(name=Task=13)/@0xba72bac sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1}
+12-26 08:10:14.040 E/AppOps  (  651): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 08:10:14.040 E/AppOps  (  651): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 08:10:14.060 I/AS.AudioService(  651): AudioHardening background playback would be muted for com.warrenpeace113.mahjong.one (10216), level: partial
+12-26 08:10:14.591 I/AF::TrackHandle(  522): opChanged OP_PLAY_AUDIO callback received for com.warrenpeace113.mahjong.one
+12-26 08:10:15.152 V/WindowManagerShell( 1029): Transition requested (#31): android.os.BinderProxy@7ddd92 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.
+12-26 08:10:15.399 V/WindowManager(  651): Sent Transition (#31) createdAt=12-26 08:10:15.129 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.
+12-26 08:10:16.762 D/ActivityThread( 2750): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:25.987 V/WindowManagerShell( 1029): Transition requested (#32): android.os.BinderProxy@5330cd5 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com
+12-26 08:10:26.463 V/WindowManager(  651): Sent Transition (#32) createdAt=12-26 08:10:25.946 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.
+12-26 08:10:27.073 D/InstallDependencyHelper(  651): No missing dependency for com.warrenpeace113.mahjong.one
+12-26 08:10:27.087 I/PackageManager(  651): Update package com.warrenpeace113.mahjong.one code path from /data/app/~~crOSZB-uk0oGHmABKk4QeQ==/com.warrenpeace113.mahjong.one-PRA3OvLw1BUDmXGWeYnjJg== to /data/app/vmdl264975849.tmp; Retain data and using new
+12-26 08:10:27.347 I/AppsFilter(  651): interaction: PackageSetting{49def54 com.android.microdroid.empty_payload/10193} -> PackageSetting{41da7b6 com.warrenpeace113.mahjong.one/10216} BLOCKED
+12-26 08:10:27.348 I/AppsFilter(  651): interaction: PackageSetting{49def54 com.android.microdroid.empty_payload/10193} -> PackageSetting{15f34ef com.warrenpeace113.mahjong.one/10216} BLOCKED
+12-26 08:10:27.348 I/ActivityManager(  651): Force stopping com.warrenpeace113.mahjong.one appid=10216 user=-1: installPackageLI
+12-26 08:10:27.367 I/ActivityManager(  651): Killing 6301:com.warrenpeace113.mahjong.one/u0a216 (adj 900): stop com.warrenpeace113.mahjong.one due to installPackageLI
+12-26 08:10:27.481 D/ConnectivityService(  651): releasing NetworkRequest [ REQUEST id=217, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ] (release reque
+12-26 08:10:27.634 I/WindowManager(  651): WIN DEATH: Window{b3533d0 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity}
+12-26 08:10:27.640 I/PackageManager(  651): installation completed for package:com.warrenpeace113.mahjong.one. Final code path: /data/app/~~VlsPLSxksUjAJupQRTc-rw==/com.warrenpeace113.mahjong.one-IVPSfitqZB8dBQZMZZoWGg==
+12-26 08:10:27.641 I/AppsFilter(  651): interaction: PackageSetting{c72e7c1 com.android.microdroid.empty_payload/10193} -> PackageSetting{a360bbc com.warrenpeace113.mahjong.one/10216} BLOCKED
+12-26 08:10:27.646 W/lowmemorykiller(  203): Failed to open /proc/6325/oom_score_adj; errno=2: process 6325 might have been killed
+12-26 08:10:27.660 W/ActivityManager(  651): Exception when unbinding service com.warrenpeace113.mahjong.one/org.chromium.content.app.SandboxedProcessService0:0
+12-26 08:10:27.660 W/lowmemorykiller(  203): Failed to open /proc/6325/oom_score_adj; errno=2: process 6325 might have been killed
+12-26 08:10:27.661 W/ActivityTaskManager(  651): Force removing ActivityRecord{163937143 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity t13 f}}: app died, no saved state
+12-26 08:10:27.690 V/ActivityManager(  651): Got obituary of 6301:com.warrenpeace113.mahjong.one
+12-26 08:10:27.755 I/ActivityManager(  651): Force stopping com.warrenpeace113.mahjong.one appid=10216 user=0: pkg removed
+12-26 08:10:27.956 I/Telecom (  651): CarModeTracker: Package com.warrenpeace113.mahjong.one is not tracked.: SSH.oR@AUA🔒
+12-26 08:10:27.984 W/PackageConfigPersister(  651): App-specific configuration not found for packageName: com.warrenpeace113.mahjong.one and userId: 0
+12-26 08:10:28.008 D/ActivityThread( 1869): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.009 D/ActivityThread( 2746): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.010 D/ActivityThread( 4139): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.010 D/ActivityThread( 1477): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.011 D/ActivityThread( 3363): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.011 D/ActivityThread( 4618): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.013 D/ActivityThread( 1581): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.014 D/ActivityThread( 1380): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.020 D/ActivityThread( 1535): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.020 D/ActivityThread( 1625): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.020 D/ActivityThread( 2750): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.020 W/UsageStatsService(  651): Unexpected activity event reported! (com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity event : 23 instanceId : 24072269)
+12-26 08:10:28.021 D/ActivityThread( 1277): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.042 D/ActivityThread( 1607): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.045 D/ActivityThread( 1855): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.045 D/ActivityThread( 3964): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.046 D/ActivityThread( 3548): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.049 D/ActivityThread( 1261): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.049 D/ActivityThread( 1658): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.049 D/ActivityThread( 1188): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.050 D/ActivityThread( 1967): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.050 D/ActivityThread( 1141): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.056 D/ActivityThread( 3336): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.070 D/ActivityThread(  651): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.073 D/ActivityThread( 1029): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.073 D/ActivityThread( 1203): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.141 I/SatelliteAppTracker( 1203): onPackageUpdateFinished : com.warrenpeace113.mahjong.one
+12-26 08:10:28.143 I/SatelliteAppTracker( 1203): onPackageModified : com.warrenpeace113.mahjong.one
+12-26 08:10:28.153 D/CarrierSvcBindHelper( 1203): onPackageUpdateFinished: com.warrenpeace113.mahjong.one
+12-26 08:10:28.158 I/SdkSandboxManager(  651): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10216, mPackageName='com.warrenpeace113.mahjong.one, mAppProcessToken='null'}
+12-26 08:10:28.158 I/SdkSandboxManager(  651): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10216, mPackageName='com.warrenpeace113.mahjong.one, mAppProcessToken='null'}
+12-26 08:10:28.179 D/PackageUpdatedTask( 1277): Package updated: mOp=UPDATE packages=[com.warrenpeace113.mahjong.one], user=UserHandle{0}
+12-26 08:10:28.235 W/AlarmManager(  651): Package com.warrenpeace113.mahjong.one, uid 10216 lost permission to set exact alarms!
+12-26 08:10:28.281 D/ActivityThread( 1041): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.343 I/AiAiEcho( 1607): AppIndexer Package:[com.warrenpeace113.mahjong.one] UserProfile:[0] Enabled:[true].
+12-26 08:10:28.343 I/AiAiEcho( 1607): AppFetcherImplV2 updateApps package:[com.warrenpeace113.mahjong.one], userId:[0], reason:[package is updated.].
+12-26 08:10:28.346 D/CarrierSvcBindHelper( 1203): onPackageModified: com.warrenpeace113.mahjong.one
+12-26 08:10:28.397 D/ActivityThread( 1261): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.397 D/ActivityThread( 1535): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.398 D/ActivityThread( 1967): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.398 D/ActivityThread( 2750): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.398 D/ActivityThread( 2746): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.399 D/ActivityThread( 3363): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.399 D/ActivityThread( 4139): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.400 D/ActivityThread( 3336): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.402 D/ActivityThread(  651): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.404 D/ActivityThread( 1029): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.408 D/ShortcutService(  651): replacing package: com.warrenpeace113.mahjong.one userId=0
+12-26 08:10:28.410 D/ActivityThread( 1869): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.421 D/ActivityThread( 1658): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.421 D/ActivityThread( 1141): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.427 D/ActivityThread( 1477): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.427 D/ActivityThread( 3548): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.434 D/ActivityThread( 3964): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.442 D/ActivityThread( 1855): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.453 D/ActivityThread( 1581): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.468 D/ImsResolver( 1203): maybeAddedImsService, packageName: com.warrenpeace113.mahjong.one
+12-26 08:10:28.468 V/ImsResolver( 1203): searchForImsServices: package=com.warrenpeace113.mahjong.one, users=[UserHandle{0}]
+12-26 08:10:28.469 V/ImsResolver( 1203): searchForImsServices: package=com.warrenpeace113.mahjong.one, users=[UserHandle{0}]
+12-26 08:10:28.476 D/ActivityThread( 4618): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.477 D/ActivityThread( 1277): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.477 D/ActivityThread( 1607): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.495 W/VvmPkgInstalledRcvr( 1203): carrierVvmPkgAdded: carrier vvm packages doesn't contain com.warrenpeace113.mahjong.one
+12-26 08:10:28.498 I/SafetyLabelChangedBroadcastReceiver( 1041): received broadcast packageName: com.warrenpeace113.mahjong.one, current user: UserHandle{0}, packageChangeEvent: UPDATE, intent user: UserHandle{0}
+12-26 08:10:28.501 D/SatelliteController( 1203): packageStateChanged: package:com.warrenpeace113.mahjong.one DefaultSmsPackageName:com.google.android.apps.messaging
+12-26 08:10:28.539 D/ActivityThread( 1188): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.555 D/ActivityThread( 1203): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.586 V/WindowManagerShell( 1029): Transition requested (#33): android.os.BinderProxy@c2211cb TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com
+12-26 08:10:28.610 D/ActivityThread( 1380): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.615 D/ActivityThread( 1625): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.655 D/ActivityThread( 4998): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.668 D/ActivityThread( 1041): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.687 D/ActivityThread( 4998): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:28.928 I/ProximityAuth( 1380): [RecentAppsMediator] Package added: (user=UserHandle{0}) com.warrenpeace113.mahjong.one
+12-26 08:10:28.949 I/FontLog ( 1380): Package com.warrenpeace113.mahjong.one has no metadata [CONTEXT service_id=132 ]
+12-26 08:10:29.202 D/InstallSessionTracker( 1277): onFinished: active install session finished for appPackageName=com.warrenpeace113.mahjong.one, sessionId=264975849, success=true
+12-26 08:10:29.291 W/SQLiteLog( 1869): (28) double-quoted string literal: "com.warrenpeace113.mahjong.one"
+12-26 08:10:29.552 V/WindowManager(  651): Sent Transition (#33) createdAt=12-26 08:10:28.543 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.
+12-26 08:10:35.832 I/artd    ( 6612): GetBestInfo: /data/app/~~VlsPLSxksUjAJupQRTc-rw==/com.warrenpeace113.mahjong.one-IVPSfitqZB8dBQZMZZoWGg==/base.apk has no usable artifacts
+12-26 08:10:35.851 I/artd    ( 6612): GetBestInfo: /data/app/~~VlsPLSxksUjAJupQRTc-rw==/com.warrenpeace113.mahjong.one-IVPSfitqZB8dBQZMZZoWGg==/base.apk has no usable artifacts
+12-26 08:10:35.886 V/SplashScreenExceptionList(  651): SplashScreen checking exception for package com.warrenpeace113.mahjong.one (target sdk:34) -> false
+12-26 08:10:35.889 V/WindowManagerShell( 1029): Transition requested (#34): android.os.BinderProxy@a680598 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.inte
+12-26 08:10:35.890 I/ActivityTaskManager(  651): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x34000000 xflg=0x4 pkg=com.warrenpeace113.mahjong.one cmp=com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity} with LAUNCH_SINGLE_TASK from uid 101
+12-26 08:10:35.938 I/ActivityManager(  651): Start proc 6720:com.warrenpeace113.mahjong.one/u0a216 for next-top-activity {com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity}
+12-26 08:10:35.986 D/CoreBackPreview(  651): Window{5f6c546 u0 Splash Screen com.warrenpeace113.mahjong.one}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b49efd2, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-26 08:10:36.227 V/WindowManager(  651): Sent Transition (#34) createdAt=12-26 08:10:35.884 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.inten
+12-26 08:10:36.227 V/WindowManager(  651):         {WCT{RemoteToken{fd7a72a Task{e160ba5 #15 type=standard A=10216:com.warrenpeace113.mahjong.one}}} m=OPEN f=NONE leash=Surface(name=Task=15)/@0x2cdcbff sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+12-26 08:10:36.529 D/nativeloader( 6720): Configuring clns-9 for other apk /data/app/~~VlsPLSxksUjAJupQRTc-rw==/com.warrenpeace113.mahjong.one-IVPSfitqZB8dBQZMZZoWGg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~VlsPLSxksUjAJupQRTc-rw==/com.warrenpeace113.mahjong.one-I
+12-26 08:10:36.634 V/GraphicsEnvironment( 6720): com.warrenpeace113.mahjong.one is not listed in per-application setting
+12-26 08:10:36.634 V/GraphicsEnvironment( 6720): com.warrenpeace113.mahjong.one is not listed in ANGLE allowlist or settings, returning default
+12-26 08:10:36.925 I/cr_VariationsUtils( 6720): Failed reading seed file "/data/user/0/com.warrenpeace113.mahjong.one/app_webview/variations_seed_new"
+12-26 08:10:36.964 I/ActivityManager(  651): Start proc 6745:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i7 for  {com.warrenpeace113.mahjong.one/org.chromium.content.app.SandboxedProcessService0:0}
+12-26 08:10:37.014 E/chromium( 6720): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.warrenpeace113.mahjong.one/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-26 08:10:37.040 D/ActivityThread( 4215): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:37.042 D/ActivityThread( 4215): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:10:37.077 D/ConnectivityService(  651): requestNetwork for uid/pid:10216/6720 activeRequest: null callbackRequest: 222 [NetworkRequest [ REQUEST id=223, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com
+12-26 08:10:37.078 D/OemPaidWifiNetworkFactory(  651): got request NetworkRequest [ REQUEST id=223, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:10:37.078 D/MultiInternetWifiNetworkFactory(  651): got request NetworkRequest [ REQUEST id=223, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:10:37.078 D/WifiNetworkFactory(  651): got request NetworkRequest [ REQUEST id=223, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:10:37.078 V/WifiNetworkFactory(  651): Accepted network request NetworkRequest [ REQUEST id=223, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:10:37.078 D/UntrustedWifiNetworkFactory(  651): got request NetworkRequest [ REQUEST id=223, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:10:37.305 D/CoreBackPreview(  651): Window{a67e88f u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3adec9e, mPriority=0, mIsAnimationCallback=false, mOverri
+12-26 08:10:38.024 I/ActivityTaskManager(  651): Displayed com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity for user 0: +2s138ms
+12-26 08:10:38.090 I/ImeTracker(  651): com.warrenpeace113.mahjong.one:6fba52d3: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-26 08:10:38.099 I/ImeTracker( 6720): com.warrenpeace113.mahjong.one:6fba52d3: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-26 08:10:38.267 I/GoogleInputMethodService( 1477): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.warrenpeace113.mahjong.one, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateIm
+12-26 08:10:38.299 W/PackageConfigPersister(  651): App-specific configuration not found for packageName: com.warrenpeace113.mahjong.one and userId: 0
+12-26 08:10:38.516 D/CoreBackPreview(  651): Window{5f6c546 u0 Splash Screen com.warrenpeace113.mahjong.one EXITING}: Setting back callback null
+12-26 08:10:41.988 E/AppOps  (  651): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 08:10:41.990 E/AppOps  (  651): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 08:10:51.819 I/ActivityManager(  651): Force stopping com.warrenpeace113.mahjong.one appid=10216 user=0: from pid 6823
+12-26 08:10:51.820 I/ActivityManager(  651): Killing 6720:com.warrenpeace113.mahjong.one/u0a216 (adj 0): stop com.warrenpeace113.mahjong.one due to from pid 6823
+12-26 08:10:51.822 E/AppOps  (  651): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 08:10:51.823 E/AppOps  (  651): Operation not started: uid=10216 pkg=com.warrenpeace113.mahjong.one(null) op=CONTROL_AUDIO
+12-26 08:10:51.824 E/AppOps  (  651): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 08:10:51.824 E/AppOps  (  651): Operation not started: uid=10216 pkg=com.warrenpeace113.mahjong.one(null) op=CONTROL_AUDIO_PARTIAL
+12-26 08:10:51.831 W/ActivityTaskManager(  651): Force removing ActivityRecord{135771548 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity t15 f}}: app died, no saved state
+12-26 08:10:51.834 V/WindowManagerShell( 1029): Transition requested (#35): android.os.BinderProxy@91a2a72 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.in
+12-26 08:10:51.882 I/AS.AudioService(  651): AudioHardening background playback would be muted for com.warrenpeace113.mahjong.one (10216), level: partial
+12-26 08:10:51.883 W/ActivityTaskManager(  651): Unable to send transaction to client proc com.warrenpeace113.mahjong.one: no app thread
+12-26 08:10:51.930 I/ImeTracker(  651): com.warrenpeace113.mahjong.one:9af53af0: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+12-26 08:10:51.930 I/ImeTracker(  651): com.warrenpeace113.mahjong.one:9af53af0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:10:51.933 D/ConnectivityService(  651): releasing NetworkRequest [ REQUEST id=223, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ] (release reque
+12-26 08:10:51.952 I/WindowManager(  651): WIN DEATH: Window{a67e88f u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity}
+12-26 08:10:51.952 V/WindowManager(  651): Sent Transition (#35) createdAt=12-26 08:10:51.831 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.int
+12-26 08:10:51.952 V/WindowManager(  651):         {WCT{RemoteToken{fd7a72a Task{e160ba5 #15 type=standard A=10216:com.warrenpeace113.mahjong.one}}} m=CLOSE f=NONE leash=Surface(name=Task=15)/@0x2cdcbff sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1}
+12-26 08:10:51.952 I/AppsFilter(  651): interaction: PackageSetting{c72e7c1 com.android.microdroid.empty_payload/10193} -> PackageSetting{a4c0436 com.warrenpeace113.mahjong.one/10216} BLOCKED
+12-26 08:10:52.025 V/ActivityManager(  651): Got obituary of 6720:com.warrenpeace113.mahjong.one
+12-26 08:10:52.029 W/ActivityTaskManager(  651): Unable to send transaction to client proc com.warrenpeace113.mahjong.one: no app thread
+12-26 08:10:52.062 D/CarrierSvcBindHelper( 1203): onHandleForceStop: [com.warrenpeace113.mahjong.one]
+12-26 08:10:52.064 I/AppWidgetServiceImpl(  651): Updating package stopped masked state for uid 10216 package com.warrenpeace113.mahjong.one isStopped true
+12-26 08:10:52.070 V/SplashScreenExceptionList(  651): SplashScreen checking exception for package com.warrenpeace113.mahjong.one (target sdk:34) -> false
+12-26 08:10:52.071 I/ActivityTaskManager(  651): Add Task{e160ba5 #15 type=standard A=10216:com.warrenpeace113.mahjong.one} to hidden list because adding Task{fcb1235 #16 type=standard A=10216:com.warrenpeace113.mahjong.one}
+12-26 08:10:52.073 I/ActivityTaskManager(  651): START u0 {flg=0x10000000 xflg=0x4 cmp=com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-26 08:10:52.080 I/AppsFilter(  651): interaction: PackageSetting{c72e7c1 com.android.microdroid.empty_payload/10193} -> PackageSetting{6d7f358 com.warrenpeace113.mahjong.one/10216} BLOCKED
+12-26 08:10:52.104 I/AppWidgetServiceImpl(  651): Updating package stopped masked state for uid 10216 package com.warrenpeace113.mahjong.one isStopped false
+12-26 08:10:52.113 V/WindowManagerShell( 1029): Transition requested (#36): android.os.BinderProxy@6799f21 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong.on
+12-26 08:10:52.150 I/ActivityManager(  651): Start proc 6832:com.warrenpeace113.mahjong.one/u0a216 for next-top-activity {com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity}
+12-26 08:10:52.221 D/CoreBackPreview(  651): Window{1e5f2a5 u0 Splash Screen com.warrenpeace113.mahjong.one}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@58dde2b, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-26 08:10:52.331 V/WindowManager(  651): Sent Transition (#36) createdAt=12-26 08:10:52.065 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong.one
+12-26 08:10:52.331 V/WindowManager(  651):         {WCT{RemoteToken{50a3207 Task{fcb1235 #16 type=standard A=10216:com.warrenpeace113.mahjong.one}}} m=OPEN f=NONE leash=Surface(name=Task=16)/@0x75ae288 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+12-26 08:10:52.372 W/WindowManager(  651): Exception thrown during dispatchAppVisibility Window{a67e88f u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity EXITING}
+12-26 08:10:52.526 D/nativeloader( 6832): Configuring clns-9 for other apk /data/app/~~VlsPLSxksUjAJupQRTc-rw==/com.warrenpeace113.mahjong.one-IVPSfitqZB8dBQZMZZoWGg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~VlsPLSxksUjAJupQRTc-rw==/com.warrenpeace113.mahjong.one-I
+12-26 08:10:52.532 V/GraphicsEnvironment( 6832): com.warrenpeace113.mahjong.one is not listed in per-application setting
+12-26 08:10:52.534 V/GraphicsEnvironment( 6832): com.warrenpeace113.mahjong.one is not listed in ANGLE allowlist or settings, returning default
+12-26 08:10:52.938 I/cr_VariationsUtils( 6832): Failed reading seed file "/data/user/0/com.warrenpeace113.mahjong.one/app_webview/variations_seed_new"
+12-26 08:10:53.038 I/ActivityManager(  651): Start proc 6855:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i8 for  {com.warrenpeace113.mahjong.one/org.chromium.content.app.SandboxedProcessService0:0}
+12-26 08:10:53.151 D/ConnectivityService(  651): requestNetwork for uid/pid:10216/6832 activeRequest: null callbackRequest: 226 [NetworkRequest [ REQUEST id=227, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com
+12-26 08:10:53.153 D/OemPaidWifiNetworkFactory(  651): got request NetworkRequest [ REQUEST id=227, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:10:53.153 D/MultiInternetWifiNetworkFactory(  651): got request NetworkRequest [ REQUEST id=227, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:10:53.153 D/WifiNetworkFactory(  651): got request NetworkRequest [ REQUEST id=227, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:10:53.153 V/WifiNetworkFactory(  651): Accepted network request NetworkRequest [ REQUEST id=227, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:10:53.153 D/UntrustedWifiNetworkFactory(  651): got request NetworkRequest [ REQUEST id=227, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 08:10:53.432 D/CoreBackPreview(  651): Window{4f1d66d u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e5260b4, mPriority=0, mIsAnimationCallback=false, mOverri
+12-26 08:10:53.720 I/ActivityTaskManager(  651): Displayed com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity for user 0: +1s639ms
+12-26 08:10:53.778 I/ImeTracker(  651): com.warrenpeace113.mahjong.one:2a47c97d: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-26 08:10:53.789 I/ImeTracker( 6832): com.warrenpeace113.mahjong.one:2a47c97d: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-26 08:10:53.839 I/GoogleInputMethodService( 1477): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.warrenpeace113.mahjong.one, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateIm
+12-26 08:10:53.924 W/PackageConfigPersister(  651): App-specific configuration not found for packageName: com.warrenpeace113.mahjong.one and userId: 0
+12-26 08:10:54.229 D/CoreBackPreview(  651): Window{1e5f2a5 u0 Splash Screen com.warrenpeace113.mahjong.one EXITING}: Setting back callback null
+12-26 08:10:57.258 E/AppOps  (  651): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 08:10:57.258 E/AppOps  (  651): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 08:11:03.282 I/GoogleInputMethodService( 1477): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.warrenpeace113.mahjong.one, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, pr
+12-26 08:11:03.284 W/PackageConfigPersister(  651): App-specific configuration not found for packageName: com.warrenpeace113.mahjong.one and userId: 0
+12-26 08:11:04.251 I/artd    ( 6612): GetBestInfo: /data/app/~~VlsPLSxksUjAJupQRTc-rw==/com.warrenpeace113.mahjong.one-IVPSfitqZB8dBQZMZZoWGg==/base.apk has no usable artifacts
+12-26 08:11:06.716 I/ActivityTaskManager(  651): START u0 {act=android.intent.action.VIEW dat=content://com.warrenpeace113.mahjong.one.shelf/... typ=application/vnd.android.package-archive flg=0x10008001 xflg=0x4 cmp=com.google.android.packageinstaller/com.android.packageinstaller.InstallStart clip=
+12-26 08:11:06.724 V/WindowManagerShell( 1029): Transition requested (#37): android.os.BinderProxy@16a3f90 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com
+12-26 08:11:06.816 D/ActivityThread( 2923): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:06.824 D/ActivityThread( 2923): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:06.848 I/ActivityTaskManager(  651): START u0 {act=android.intent.action.VIEW dat=content://com.warrenpeace113.mahjong.one.shelf/... typ=application/vnd.android.package-archive flg=0x2000001 xflg=0x4 cmp=com.google.android.packageinstaller/com.android.packageinstaller.InstallStaging clip
+12-26 08:11:07.085 D/InstallSessionTracker( 1277): onCreated: Install session created for appPackageName=com.warrenpeace113.mahjong.one, sessionId=2029210977, appIcon=null, appLabel=null
+12-26 08:11:07.250 D/ActivityThread( 5578): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:07.263 D/ActivityThread( 5578): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:07.264 D/ActivityThread( 5578): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:07.700 V/WindowManagerShell( 1029): Transition requested (#38): android.os.BinderProxy@e1957c1 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com
+12-26 08:11:07.716 V/WindowManager(  651): Sent Transition (#37) createdAt=12-26 08:11:06.703 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.
+12-26 08:11:08.866 V/WindowManager(  651): Sent Transition (#38) createdAt=12-26 08:11:07.690 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.
+12-26 08:11:11.621 V/WindowManagerShell( 1029): Transition requested (#39): android.os.BinderProxy@442713e TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com
+12-26 08:11:12.085 V/WindowManager(  651): Sent Transition (#39) createdAt=12-26 08:11:11.615 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.
+12-26 08:11:12.560 D/InstallDependencyHelper(  651): No missing dependency for com.warrenpeace113.mahjong.one
+12-26 08:11:12.576 I/PackageManager(  651): Update package com.warrenpeace113.mahjong.one code path from /data/app/~~VlsPLSxksUjAJupQRTc-rw==/com.warrenpeace113.mahjong.one-IVPSfitqZB8dBQZMZZoWGg== to /data/app/vmdl2029210977.tmp; Retain data and using new
+12-26 08:11:12.608 I/ActivityManager(  651): Force stopping com.warrenpeace113.mahjong.one appid=10216 user=-1: installPackageLI
+12-26 08:11:12.608 I/AppsFilter(  651): interaction: PackageSetting{49def54 com.android.microdroid.empty_payload/10193} -> PackageSetting{aeac221 com.warrenpeace113.mahjong.one/10216} BLOCKED
+12-26 08:11:12.609 I/AppsFilter(  651): interaction: PackageSetting{49def54 com.android.microdroid.empty_payload/10193} -> PackageSetting{15f34ef com.warrenpeace113.mahjong.one/10216} BLOCKED
+12-26 08:11:12.614 I/ActivityManager(  651): Killing 6832:com.warrenpeace113.mahjong.one/u0a216 (adj 0): stop com.warrenpeace113.mahjong.one due to installPackageLI
+12-26 08:11:12.727 W/InputDispatcher(  651): channel '4f1d66d com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-26 08:11:12.727 E/InputDispatcher(  651): channel '4f1d66d com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity' ~ Channel is unrecoverably broken and will be disposed!
+12-26 08:11:12.731 D/ConnectivityService(  651): releasing NetworkRequest [ REQUEST id=227, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ] (release reque
+12-26 08:11:12.791 I/WindowManager(  651): WINDOW DIED Window{4f1d66d u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity}
+12-26 08:11:12.807 W/ActivityTaskManager(  651): Force removing ActivityRecord{261717100 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity t16 f}}: app died, no saved state
+12-26 08:11:12.810 V/WindowManagerShell( 1029): Transition requested (#40): android.os.BinderProxy@68353d8 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=16 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong.
+12-26 08:11:13.010 I/binder  (    0): undelivered transaction 424444, process died.
+12-26 08:11:13.011 I/binder  (    0): undelivered transaction 424495, process died.
+12-26 08:11:13.012 I/binder  (    0): undelivered transaction 424443, process died.
+12-26 08:11:12.835 V/ActivityManager(  651): Got obituary of 6832:com.warrenpeace113.mahjong.one
+12-26 08:11:12.835 E/AppOps  (  651): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 08:11:12.835 E/AppOps  (  651): Operation not started: uid=10216 pkg=com.warrenpeace113.mahjong.one(null) op=CONTROL_AUDIO
+12-26 08:11:12.841 E/AppOps  (  651): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 08:11:12.841 E/AppOps  (  651): Operation not started: uid=10216 pkg=com.warrenpeace113.mahjong.one(null) op=CONTROL_AUDIO_PARTIAL
+12-26 08:11:12.959 I/PackageManager(  651): installation completed for package:com.warrenpeace113.mahjong.one. Final code path: /data/app/~~MhQgWIAPpFe25ZERtY-iLA==/com.warrenpeace113.mahjong.one-0wADVyJvYvW4c8ag9n0UeQ==
+12-26 08:11:12.960 I/AppsFilter(  651): interaction: PackageSetting{c72e7c1 com.android.microdroid.empty_payload/10193} -> PackageSetting{ba0bd93 com.warrenpeace113.mahjong.one/10216} BLOCKED
+12-26 08:11:12.971 I/ActivityManager(  651): Force stopping com.warrenpeace113.mahjong.one appid=10216 user=0: pkg removed
+12-26 08:11:13.005 I/ActivityManager(  651): Force stopping com.warrenpeace113.mahjong.one appid=10216 user=0: pkg removed
+12-26 08:11:13.067 V/WindowManager(  651): Sent Transition (#40) createdAt=12-26 08:11:12.807 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=16 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong.o
+12-26 08:11:13.068 W/PackageConfigPersister(  651): App-specific configuration not found for packageName: com.warrenpeace113.mahjong.one and userId: 0
+12-26 08:11:13.070 I/SdkSandboxManager(  651): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10216, mPackageName='com.warrenpeace113.mahjong.one, mAppProcessToken='null'}
+12-26 08:11:13.082 I/SatelliteAppTracker( 1203): onPackageUpdateFinished : com.warrenpeace113.mahjong.one
+12-26 08:11:13.082 I/SatelliteAppTracker( 1203): onPackageModified : com.warrenpeace113.mahjong.one
+12-26 08:11:13.119 D/CarrierSvcBindHelper( 1203): onPackageUpdateFinished: com.warrenpeace113.mahjong.one
+12-26 08:11:13.126 D/CarrierSvcBindHelper( 1203): onPackageModified: com.warrenpeace113.mahjong.one
+12-26 08:11:13.143 D/ActivityThread( 1855): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.144 D/ActivityThread( 3548): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.144 D/ActivityThread( 1380): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.144 D/ActivityThread( 6972): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.145 D/ActivityThread( 2923): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.145 D/ActivityThread( 5578): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.146 D/ActivityThread( 1658): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.148 D/ActivityThread( 1188): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.148 D/ActivityThread( 1141): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.148 D/ActivityThread( 1535): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.148 D/ActivityThread( 1967): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.148 D/ActivityThread( 3363): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.149 D/ActivityThread( 3336): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.149 D/ActivityThread( 1029): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.152 D/ActivityThread( 1277): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.152 D/ActivityThread( 3964): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.152 I/Telecom (  651): CarModeTracker: Package com.warrenpeace113.mahjong.one is not tracked.: SSH.oR@AUs🔒
+12-26 08:11:13.153 D/ActivityThread( 1477): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.155 D/ActivityThread( 1581): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.155 D/ActivityThread( 1869): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.169 D/ActivityThread( 1607): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.172 D/ActivityThread( 1261): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.180 D/ActivityThread( 1625): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.181 D/ActivityThread( 4618): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.206 D/ActivityThread( 1041): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.227 D/ActivityThread( 1277): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.227 D/ActivityThread( 6972): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.228 D/ActivityThread( 1380): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.228 D/ActivityThread( 1535): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.228 D/ActivityThread( 1869): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.228 D/ActivityThread( 5578): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.230 D/ActivityThread( 1855): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.231 D/ActivityThread( 2923): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.232 D/ActivityThread( 1477): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.232 D/ActivityThread( 3363): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.232 D/ActivityThread( 3336): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.232 D/ActivityThread( 1967): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.233 D/ActivityThread( 1658): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.235 D/ActivityThread( 1029): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.235 D/ActivityThread( 1141): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.236 D/ActivityThread( 1581): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.236 D/ActivityThread( 1188): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.236 D/ActivityThread( 3964): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.245 D/ShortcutService(  651): replacing package: com.warrenpeace113.mahjong.one userId=0
+12-26 08:11:13.255 D/ActivityThread( 1625): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.255 D/ActivityThread( 1607): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.255 D/ActivityThread( 4618): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.280 D/ActivityThread( 4139): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.280 D/ActivityThread( 4139): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.285 D/ActivityThread(  651): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.286 W/AlarmManager(  651): Package com.warrenpeace113.mahjong.one, uid 10216 lost permission to set exact alarms!
+12-26 08:11:13.311 D/InstallSessionTracker( 1277): onFinished: active install session finished for appPackageName=com.warrenpeace113.mahjong.one, sessionId=2029210977, success=true
+12-26 08:11:13.375 I/SafetyLabelChangedBroadcastReceiver( 1041): received broadcast packageName: com.warrenpeace113.mahjong.one, current user: UserHandle{0}, packageChangeEvent: UPDATE, intent user: UserHandle{0}
+12-26 08:11:13.376 D/ActivityThread( 1041): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.402 I/SdkSandboxManager(  651): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10216, mPackageName='com.warrenpeace113.mahjong.one, mAppProcessToken='null'}
+12-26 08:11:13.407 W/VvmPkgInstalledRcvr( 1203): carrierVvmPkgAdded: carrier vvm packages doesn't contain com.warrenpeace113.mahjong.one
+12-26 08:11:13.409 D/ActivityThread(  651): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.414 D/ImsResolver( 1203): maybeAddedImsService, packageName: com.warrenpeace113.mahjong.one
+12-26 08:11:13.414 V/ImsResolver( 1203): searchForImsServices: package=com.warrenpeace113.mahjong.one, users=[UserHandle{0}]
+12-26 08:11:13.414 V/ImsResolver( 1203): searchForImsServices: package=com.warrenpeace113.mahjong.one, users=[UserHandle{0}]
+12-26 08:11:13.414 D/ActivityThread( 1203): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.415 D/SatelliteController( 1203): packageStateChanged: package:com.warrenpeace113.mahjong.one DefaultSmsPackageName:com.google.android.apps.messaging
+12-26 08:11:13.415 D/ActivityThread( 1203): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.423 D/ActivityThread( 1261): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.431 D/ActivityThread( 3548): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:13.438 D/PackageUpdatedTask( 1277): Package updated: mOp=UPDATE packages=[com.warrenpeace113.mahjong.one], user=UserHandle{0}
+12-26 08:11:13.637 I/AiAiEcho( 1607): AppIndexer Package:[com.warrenpeace113.mahjong.one] UserProfile:[0] Enabled:[true].
+12-26 08:11:13.642 I/AiAiEcho( 1607): AppFetcherImplV2 updateApps package:[com.warrenpeace113.mahjong.one], userId:[0], reason:[package is updated.].
+12-26 08:11:13.671 V/WindowManagerShell( 1029): Transition requested (#41): android.os.BinderProxy@6970c87 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com
+12-26 08:11:14.066 D/ActivityThread( 4998): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:14.110 D/ActivityThread( 4998): Package [com.warrenpeace113.mahjong.one] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-26 08:11:14.207 I/ProximityAuth( 1380): [RecentAppsMediator] Package added: (user=UserHandle{0}) com.warrenpeace113.mahjong.one
+12-26 08:11:14.273 I/FontLog ( 1380): Package com.warrenpeace113.mahjong.one has no metadata [CONTEXT service_id=132 ]
+12-26 08:11:14.357 W/SQLiteLog( 1869): (28) double-quoted string literal: "com.warrenpeace113.mahjong.one"
+12-26 08:11:14.811 V/WindowManager(  651): Sent Transition (#41) createdAt=12-26 08:11:13.482 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10104 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.
+12-26 08:11:16.282 I/artd    ( 6612): GetBestInfo: /data/app/~~MhQgWIAPpFe25ZERtY-iLA==/com.warrenpeace113.mahjong.one-0wADVyJvYvW4c8ag9n0UeQ==/base.apk has no usable artifacts
