@@ -42,14 +42,19 @@ jobs:
         with:
           node-version: '22'
       - name: Build
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           python3 game/build.py
           cp game/dist/app.html app/src/main/assets/index.html
-          mkdir -p check/new # two newer copies of the app, for the step update, and one signed by somebody else
-          BUILD=900000 gradle assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk check/new/newer.apk
-          BUILD=900001 gradle assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk check/new/newest.apk
-          keytool -genkeypair -keystore /tmp/other.jks -storepass stranger -alias other -keyalg RSA -keysize 2048 -validity 999 -dname CN=Somebody
-          $(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/apksigner sign --ks /tmp/other.jks --ks-pass pass:stranger --out check/new/stranger.apk check/new/newest.apk
+          # two newer copies of the app, for the step update, and one signed by somebody else
+          if ! grep -q '\[android:' <<< "$MESSAGE" || grep -q '\[android:[a-z ]*update' <<< "$MESSAGE"; then
+            mkdir -p check/new
+            BUILD=900000 gradle assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk check/new/newer.apk
+            BUILD=900001 gradle assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk check/new/newest.apk
+            keytool -genkeypair -keystore /tmp/other.jks -storepass stranger -alias other -keyalg RSA -keysize 2048 -validity 999 -dname CN=Somebody
+            $(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/apksigner sign --ks /tmp/other.jks --ks-pass pass:stranger --out check/new/stranger.apk check/new/newest.apk
+          fi
           gradle assembleRelease assembleDebug assembleTwin --no-daemon --stacktrace
           (cd game && npm ci --no-audit --no-fund)
       - name: Let the emulator use the processor directly
