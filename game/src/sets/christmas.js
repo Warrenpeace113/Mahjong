@@ -2,7 +2,7 @@
 Sets.christmas = { name: 'Christmas', says: 'Bams are candy canes, Craks are presents and Dots are ornaments.',
   falls: () => [], how: 'snow', // what drifts over the menus
   look: { face: '#fbfcf8', rim: '#17693f', lining: '#fbfcf8', gloss: '#ffffff2e', hair: '#17693f33', table: '#1f5b41', deep: '#123b2a', well: '#0b281c', teal: '#7fd8cf',
-  back: () => 'linear-gradient(90deg,#0000 39%,#d92b3a 0 61%,#0000 0),linear-gradient(#0000 41%,#d92b3a 0 59%,#0000 0),linear-gradient(135deg,#2a8a58,#17693f 60%,#1f7a4b)' },
+  back: () => Kit.back('#1d7146', '<linearGradient id="g" x2="1" y2="1"><stop stop-color="#2a8a58"/><stop offset="1" stop-color="#17693f"/></linearGradient><path fill="url(#g)" d="M0 0h60v80H0z"/><path fill="#d92b3a" d="M23.4 0h13.2v80H23.4zM0 32.8h60v14.4H0z"/>') },
   drawn({ glyph, text, mid, small }) {
   const around = (n, f) => Array.from({ length: n }, (_, i) => f(360 / n * i)).join('');
   const SNOW = '#fbfcf8', PINE = '#17693f', NIGHT = '#0f4a2c', BERRY = '#c31f30', WINE = '#8f1222', ICE = '#2a6fb0', FROST = '#cfe4f2', GOLD = '#e2a32c', INK = '#2b1722', COOKIE = '#b5703a', CRUST = '#85481c', LIME = '#6aa05a';
