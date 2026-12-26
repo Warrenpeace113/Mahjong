@@ -1,0 +1,37 @@
+07:16:10
+top - 07:16:15 up 11 min,  0 users,  load average: 3.70, 4.17, 2.45
+Threads:  97 total,   0 running,  97 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.5 us, 29.0 sy,  0.4 ni, 32.0 id, 38.2 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   7931.7 total,    262.8 free,   4624.9 used,   3448.5 buff/cache     
+MiB Swap:   3072.0 total,   3071.9 free,      0.1 used.   3306.8 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   4061 runner    20   0 5421276   3.7g 116796 S  23.2  48.1   0:08.78 RenderT+
+   3006 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.30 qemu-sy+
+   3008 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.11 qemu-sy+
+   3014 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.00 qemu-sy+
+   3020 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.00 qemu-sy+
+   3030 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.03 qemu-sy+
+   3031 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.00 qemu-sy+
+   3032 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.00 qemu-sy+
+   3033 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.00 qemu-sy+
+   3034 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.01 qemu-sy+
+   3035 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.40 qemu-sy+
+   3048 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.00 qemu-sy+
+   3049 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.00 qemu-sy+
+   3050 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.00 Thread<+
+   3051 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.00 Thread<+
+   3052 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.00 qemu-sy+
+   3053 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.00 qemu-sy+
+   3054 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.08 qemu-sy+
+   3055 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.07 qemu-sy+
+   3056 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.07 qemu-sy+
+   3057 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.08 qemu-sy+
+   3058 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.29 qemu-sy+
+   3060 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:14.37 qemu-sy+
+   3061 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:11.22 qemu-sy+
+   3066 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.00 qemu-sy+
+   3067 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.01 qemu-sy+
+   3068 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   0:00.00 qemu-sy+
+   3069 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   4:11.36 qemu-sy+
+   3070 runner    20   0 5421276   3.7g 116796 I   0.0  48.1   4:02.99 qemu-sy+

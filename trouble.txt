@@ -1,0 +1,137 @@
+12-26 07:07:27.673 I/lowmemorykiller(  200): Wakeup counter is reset from 0 to 0
+12-26 07:07:27.686 I/lowmemorykiller(  200): Using psi monitors for memory pressure detection
+12-26 07:07:27.686 I/lowmemorykiller(  200): Process polling is supported
+12-26 07:07:27.687 I/lowmemorykiller(  200): Process reaper initialized with 2 threads in the pool
+12-26 07:08:16.368 I/lowmemorykiller(  200): lmkd data connection established
+12-26 07:08:27.245 W/OverlayManager(  647): service 'idmap' died
+12-26 07:08:29.249 I/ActivityManager(  647): Process WebViewLoader-x86_64 (pid 1064) has died: psvc PER 
+12-26 07:08:31.604 W/ContentCapturePerUserService(  647): remote service died: RemoteContentCaptureService[ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiContentCaptureService} 242660521 (unbound)]
+12-26 07:08:31.613 W/ContentCapturePerUserService(  647): remote service died: RemoteContentCaptureService[ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiContentCaptureService} 69402460 (unbound)]
+12-26 07:08:38.416 I/lowmemorykiller(  200): lmkd data connection established
+12-26 07:08:38.419 I/lowmemorykiller(  200): Failed to register android_vendor_kill memevents
+12-26 07:08:38.419 I/lowmemorykiller(  200): update_zoneinfo memevents are not supported
+12-26 07:08:38.419 I/lowmemorykiller(  200): Using memevents for direct reclaim and kswapd detection
+12-26 07:08:38.419 I/lowmemorykiller(  200): lmkd data connection dropped
+12-26 07:08:38.419 I/lowmemorykiller(  200): closing lmkd data connection
+12-26 07:08:39.729 W/OverlayManager(  647): service 'idmap' died
+12-26 07:08:59.162 E/ActivityManager(  647): ANR in com.android.systemui
+12-26 07:09:01.260 W/OverlayManager(  647): service 'idmap' died
+12-26 07:09:01.835 E/ActivityManager(  647): ANR in com.google.android.gms.persistent
+12-26 07:09:03.159 I/binder  (    0): undelivered transaction 43050, process died.
+12-26 07:09:07.698 I/Watchdog(  647): Interesting Java process com.google.android.providers.media.module died. Pid 1550
+12-26 07:09:09.148 E/ActivityManager(  647): ANR in com.google.android.bluetooth
+12-26 07:09:12.240 W/AS.PlaybackActivityMon(  647): client died
+12-26 07:09:12.473 I/bluetooth_offload_hal::service(  483): Bluetooth stack has died
+12-26 07:09:15.689 E/ActivityManager(  647): ANR in com.google.android.gms
+12-26 07:09:17.981 I/binder  (    0): undelivered transaction 52542, process died.
+12-26 07:09:46.665 W/OverlayManager(  647): service 'idmap' died
+12-26 07:09:54.671 W/DeviceLockControllerConnectorImpl(  647): Binding died: com.android.devicelockcontroller/.DeviceLockControllerService but not bound, ignore.
+12-26 07:10:04.300 I/binder  (    0): undelivered transaction 133586, process died.
+12-26 07:10:05.974 I/binder  (    0): undelivered transaction 136568, process died.
+12-26 07:10:32.423 W/OverlayManager(  647): service 'idmap' died
+12-26 07:10:56.088 I/lowmemorykiller(  200): lmkd data connection established
+12-26 07:10:56.121 I/lowmemorykiller(  200): Wakeup counter is reset from 810 to 0
+12-26 07:10:56.121 I/lowmemorykiller(  200): Using psi monitors for memory pressure detection
+12-26 07:10:56.121 I/lowmemorykiller(  200): Properties reinitilized
+12-26 07:10:56.123 I/lowmemorykiller( 4519): lmkd updated properties successfully
+12-26 07:10:56.123 I/lowmemorykiller(  200): lmkd data connection dropped
+12-26 07:10:56.123 I/lowmemorykiller(  200): closing lmkd data connection
+12-26 07:11:18.147 I/lowmemorykiller(  200): lmkd data connection established
+12-26 07:11:18.181 I/lowmemorykiller(  200): Wakeup counter is reset from 135 to 0
+12-26 07:11:18.181 I/lowmemorykiller(  200): Using psi monitors for memory pressure detection
+12-26 07:11:18.181 I/lowmemorykiller(  200): Properties reinitilized
+12-26 07:11:18.181 I/lowmemorykiller( 4721): lmkd updated properties successfully
+12-26 07:11:18.181 I/lowmemorykiller(  200): lmkd data connection dropped
+12-26 07:11:18.181 I/lowmemorykiller(  200): closing lmkd data connection
+12-26 07:11:40.873 I/ActivityManager(  647): Process com.google.android.googlequicksearchbox:googleapp (pid 4045) has died: cch+5 CEM 
+12-26 07:11:40.901 I/xyq     ( 1611): processToken binder died, :search process likely died
+12-26 07:11:40.902 I/ActivityManager(  647): Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 4123) has died: fg  SVC 
+12-26 07:11:41.077 I/binder  (    0): undelivered transaction 308512, process died.
+12-26 07:11:41.086 I/binder  (    0): undelivered transaction 308513, process died.
+12-26 07:11:41.088 I/binder  (    0): undelivered transaction 308510, process died.
+12-26 07:11:40.909 I/Opa2NgaEvent( 1611): Search process died, resetting state.
+12-26 07:11:40.910 W/OpaStateMachine( 1611): Search process died, entering IDLE
+12-26 07:11:40.912 I/ActivityManager(  647): Process com.google.android.googlequicksearchbox:search (pid 1936) has died: cch+5 CEM 
+12-26 07:12:29.519 D/InstallDependencyHelper(  647): No missing dependency for com.warrenpeace113.mahjong.one
+12-26 07:12:29.853 D/BackupManagerService(  647): [UserID:0] restoreAtInstall pkg=com.warrenpeace113.mahjong.one token=1 restoreSet=0
+12-26 07:12:29.861 I/PackageManager(  647): installation completed for package:com.warrenpeace113.mahjong.one. Final code path: /data/app/~~fiFZM6lNn0PnCRP2Q62JTQ==/com.warrenpeace113.mahjong.one-DbIgQwdl1GJdjo8Hq94HSg==
+12-26 07:12:29.874 I/AppsFilter(  647): interaction: PackageSetting{eecfa1f com.android.microdroid.empty_payload/10203} -> PackageSetting{216216c com.warrenpeace113.mahjong.one/10216} BLOCKED
+12-26 07:12:29.876 D/BackgroundInstallControlService(  647): handlePackageAdd: checking com.warrenpeace113.mahjong.one
+12-26 07:12:29.876 D/BackgroundInstallControlService(  647): handlePackageAdd com.warrenpeace113.mahjong.one: installer (null) doesn't have INSTALL_PACKAGES permission, skipping
+12-26 07:12:29.961 I/SafetyLabelChangedBroadcastReceiver( 1037): received broadcast packageName: com.warrenpeace113.mahjong.one, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-26 07:12:29.961 I/SatelliteAppTracker( 1213): onPackageAdded : com.warrenpeace113.mahjong.one
+12-26 07:12:29.968 D/CarrierSvcBindHelper( 1213): onPackageAdded: com.warrenpeace113.mahjong.one
+12-26 07:12:30.128 D/ImsResolver( 1213): maybeAddedImsService, packageName: com.warrenpeace113.mahjong.one
+12-26 07:12:30.128 V/ImsResolver( 1213): searchForImsServices: package=com.warrenpeace113.mahjong.one, users=[UserHandle{0}]
+12-26 07:12:30.128 V/ImsResolver( 1213): searchForImsServices: package=com.warrenpeace113.mahjong.one, users=[UserHandle{0}]
+12-26 07:12:30.260 D/ShortcutService(  647): adding package: com.warrenpeace113.mahjong.one userId=0
+12-26 07:12:30.291 D/SessionCommitReceiver( 1314): Removing unneeded PromiseIcon for package: com.warrenpeace113.mahjong.one, install reason: 0, alreadyAddedPromiseIcon: false
+12-26 07:12:30.417 W/VvmPkgInstalledRcvr( 1213): carrierVvmPkgAdded: carrier vvm packages doesn't contain com.warrenpeace113.mahjong.one
+12-26 07:12:30.461 D/LauncherAppsService(  647): onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=com.warrenpeace113.mahjong.one
+12-26 07:12:30.461 D/LauncherAppsService(  647): onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=com.warrenpeace113.mahjong.one
+12-26 07:12:30.461 D/LauncherAppsService(  647): onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=com.warrenpeace113.mahjong.one
+12-26 07:12:30.461 D/LauncherAppsService(  647): onPackageAdded: Skipping - package filtered for user=UserHandle{0}, packageName=com.warrenpeace113.mahjong.one
+12-26 07:12:30.493 D/LauncherAppsCallbackImpl( 1314): onPackageAdded triggered for packageName=com.warrenpeace113.mahjong.one, user=UserHandle{0}
+12-26 07:12:30.493 D/PackageUpdatedTask( 1314): Package updated: mOp=ADD packages=[com.warrenpeace113.mahjong.one], user=UserHandle{0}
+12-26 07:12:30.509 D/NativePermissionController(  517): updatePackagesForUid, UidPackageState{uid: 10216, packageNames: [com.warrenpeace113.mahjong.one]}
+12-26 07:12:30.526 I/SdkSandboxManager(  647): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10216, mPackageName='com.warrenpeace113.mahjong.one, mAppProcessToken='null'}
+12-26 07:12:30.529 I/AiAiEcho( 1589): AppFetcherImplV2 updateApps package:[com.warrenpeace113.mahjong.one], userId:[0], reason:[package is added.].
+12-26 07:12:30.723 V/SplashScreenExceptionList(  647): SplashScreen checking exception for package com.warrenpeace113.mahjong.one (target sdk:34) -> false
+12-26 07:12:30.726 I/ActivityTaskManager(  647): START u0 {flg=0x10000000 xflg=0x5 cmp=com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-26 07:12:30.755 V/WindowManagerShell( 1036): Transition requested (#15): android.os.BinderProxy@c6e5a2d TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong.one
+12-26 07:12:30.767 I/AppsFilter(  647): interaction: PackageSetting{36a1b77 com.android.microdroid.empty_payload/10203} -> PackageSetting{d9623e4 com.warrenpeace113.mahjong.one/10216} BLOCKED
+12-26 07:12:31.132 D/CoreBackPreview(  647): Window{d532411 u0 Splash Screen com.warrenpeace113.mahjong.one}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ea80b0, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-26 07:12:31.283 I/AppWidgetServiceImpl(  647): Updating package stopped masked state for uid 10216 package com.warrenpeace113.mahjong.one isStopped false
+12-26 07:12:31.647 I/AppsFilter(  647): interaction: PackageSetting{36a1b77 com.android.microdroid.empty_payload/10203} -> PackageSetting{d9623e4 com.warrenpeace113.mahjong.one/10216} BLOCKED
+12-26 07:12:31.650 I/ActivityManager(  647): Start proc 5320:com.warrenpeace113.mahjong.one/u0a216 for next-top-activity {com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity}
+12-26 07:12:31.739 I/ProximityAuth( 2093): [RecentAppsMediator] Package added: (user=UserHandle{0}) com.warrenpeace113.mahjong.one
+12-26 07:12:31.757 I/FontLog ( 2093): Package com.warrenpeace113.mahjong.one has no metadata [CONTEXT service_id=132 ]
+12-26 07:12:31.802 V/WindowManager(  647): Sent Transition (#15) createdAt=12-26 07:12:30.680 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong.one/
+12-26 07:12:31.802 V/WindowManager(  647):         {WCT{RemoteToken{a57b482 Task{6dae395 #7 type=standard A=10216:com.warrenpeace113.mahjong.one}}} m=OPEN f=NONE leash=Surface(name=Task=7)/@0x9c0a2a sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+12-26 07:12:32.060 I/Blockstore( 2371): [DataStoreImpl] Clearing Blockstore Data for package com.warrenpeace113.mahjong.one [CONTEXT service_id=258 ]
+12-26 07:12:32.267 I/SatelliteAppTracker( 1213): onPackageModified : com.warrenpeace113.mahjong.one
+12-26 07:12:32.274 D/CarrierSvcBindHelper( 1213): onPackageModified: com.warrenpeace113.mahjong.one
+12-26 07:12:32.557 D/PackageUpdatedTask( 1314): Package updated: mOp=UPDATE packages=[com.warrenpeace113.mahjong.one], user=UserHandle{0}
+12-26 07:12:32.562 D/ShortcutService(  647): changing package: com.warrenpeace113.mahjong.one userId=0
+12-26 07:12:32.563 D/SatelliteController( 1213): packageStateChanged: package:com.warrenpeace113.mahjong.one DefaultSmsPackageName:com.google.android.apps.messaging
+12-26 07:12:32.581 D/ImsResolver( 1213): maybeAddedImsService, packageName: com.warrenpeace113.mahjong.one
+12-26 07:12:32.581 V/ImsResolver( 1213): searchForImsServices: package=com.warrenpeace113.mahjong.one, users=[UserHandle{0}]
+12-26 07:12:32.581 V/ImsResolver( 1213): searchForImsServices: package=com.warrenpeace113.mahjong.one, users=[UserHandle{0}]
+12-26 07:12:32.677 I/AiAiEcho( 1589): AppIndexer Package:[com.warrenpeace113.mahjong.one] UserProfile:[0] Enabled:[true].
+12-26 07:12:32.679 I/AiAiEcho( 1589): AppFetcherImplV2 updateApps package:[com.warrenpeace113.mahjong.one], userId:[0], reason:[package is updated.].
+12-26 07:12:32.706 D/nativeloader( 5320): Configuring clns-9 for other apk /data/app/~~fiFZM6lNn0PnCRP2Q62JTQ==/com.warrenpeace113.mahjong.one-DbIgQwdl1GJdjo8Hq94HSg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~fiFZM6lNn0PnCRP2Q62JTQ==/com.warrenpeace113.mahjong.one-D
+12-26 07:12:32.740 V/GraphicsEnvironment( 5320): com.warrenpeace113.mahjong.one is not listed in per-application setting
+12-26 07:12:32.740 V/GraphicsEnvironment( 5320): com.warrenpeace113.mahjong.one is not listed in ANGLE allowlist or settings, returning default
+12-26 07:12:32.795 V/ActivityThread( 5320): getPackageInfo() caused update to cached ApplicationInfo for package com.warrenpeace113.mahjong.one
+12-26 07:12:33.132 I/cr_VariationsUtils( 5320): Failed reading seed file "/data/user/0/com.warrenpeace113.mahjong.one/app_webview/variations_seed_new"
+12-26 07:12:33.132 I/cr_VariationsUtils( 5320): Failed reading seed file "/data/user/0/com.warrenpeace113.mahjong.one/app_webview/variations_seed"
+12-26 07:12:33.273 I/ActivityManager(  647): Start proc 5372:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.warrenpeace113.mahjong.one/org.chromium.content.app.SandboxedProcessService0:0}
+12-26 07:12:33.606 D/ConnectivityService(  647): requestNetwork for uid/pid:10216/5320 activeRequest: null callbackRequest: 190 [NetworkRequest [ REQUEST id=191, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com
+12-26 07:12:33.612 D/OemPaidWifiNetworkFactory(  647): got request NetworkRequest [ REQUEST id=191, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 07:12:33.612 D/MultiInternetWifiNetworkFactory(  647): got request NetworkRequest [ REQUEST id=191, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 07:12:33.612 D/WifiNetworkFactory(  647): got request NetworkRequest [ REQUEST id=191, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 07:12:33.612 V/WifiNetworkFactory(  647): Accepted network request NetworkRequest [ REQUEST id=191, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 07:12:33.612 D/UntrustedWifiNetworkFactory(  647): got request NetworkRequest [ REQUEST id=191, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+12-26 07:12:33.969 D/CoreBackPreview(  647): Window{4e76079 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3390270, mPriority=0, mIsAnimationCallback=false, mOverri
+12-26 07:12:34.961 I/ActivityTaskManager(  647): Displayed com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity for user 0: +4s706ms
+12-26 07:12:35.949 D/CoreBackPreview(  647): Window{d532411 u0 Splash Screen com.warrenpeace113.mahjong.one EXITING}: Setting back callback null
+12-26 07:12:37.203 W/OverlayManager(  647): service 'idmap' died
+12-26 07:12:44.992 I/lowmemorykiller(  200): lmkd data connection established
+12-26 07:12:45.045 I/lowmemorykiller(  200): Wakeup counter is reset from 195 to 0
+12-26 07:12:45.045 I/lowmemorykiller(  200): Using psi monitors for memory pressure detection
+12-26 07:12:45.045 I/lowmemorykiller(  200): Properties reinitilized
+12-26 07:12:45.045 I/lowmemorykiller( 5482): lmkd updated properties successfully
+12-26 07:12:45.045 I/lowmemorykiller(  200): lmkd data connection dropped
+12-26 07:12:45.045 I/lowmemorykiller(  200): closing lmkd data connection
+12-26 07:12:58.364 I/AppsFilter(  647): interaction: PackageSetting{d9623e4 com.warrenpeace113.mahjong.one/10216} -> PackageSetting{297465b com.google.android.apps.photos/10159} BLOCKED
+12-26 07:13:00.763 I/AppsFilter(  647): interaction: PackageSetting{d9623e4 com.warrenpeace113.mahjong.one/10216} -> PackageSetting{48bfe18 com.google.android.apps.photos/10159} BLOCKED
+12-26 07:14:31.259 I/ImeTracker(  647): com.warrenpeace113.mahjong.one:fa7a7b91: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-26 07:14:31.347 I/ImeTracker( 5320): com.warrenpeace113.mahjong.one:fa7a7b91: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-26 07:14:31.370 I/GoogleInputMethodService( 1472): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.warrenpeace113.mahjong.one, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateIm
+12-26 07:14:31.402 W/PackageConfigPersister(  647): App-specific configuration not found for packageName: com.warrenpeace113.mahjong.one and userId: 0
+12-26 07:14:35.512 I/GoogleInputMethodService( 1472): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.warrenpeace113.mahjong.one, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, pr
+12-26 07:14:35.516 W/PackageConfigPersister(  647): App-specific configuration not found for packageName: com.warrenpeace113.mahjong.one and userId: 0
+12-26 07:14:36.852 E/AppOps  (  647): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 07:14:36.885 E/AppOps  (  647): attributionTag  not declared in manifest of com.warrenpeace113.mahjong.one
+12-26 07:15:46.805 D/CoreBackPreview(  647): startBackNavigation currentTask=Task{6dae395 #7 type=standard A=10216:com.warrenpeace113.mahjong.one}, topRunningActivity=ActivityRecord{142193822 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity t7}, callbackInfo=OnBackInvokedCal
+12-26 07:15:46.806 I/InputDispatcher(  647): Channel [Gesture Monitor] edge-swipe is stealing input gesture for device -1 from [4e76079 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity, [Gesture Monitor] swipe-up]
