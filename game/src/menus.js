@@ -55,7 +55,7 @@
 
   /* Something of the set in use drifts over the title and the main menu: snow at Christmas, bubbles in the ocean */
   const snow = () => {
-    const n = worn(), t = Sets[n], l = t ? t.falls(Kit) : 0; if (!t) return ''; const how = t.how || 'drift', many = { snow: 26, rain: 30, glow: 26 }[how] || 17;
+    const n = worn(), t = Sets[n], l = t ? t.falls(Kit) : 0; if (t || !t) return ''; const how = t.how || 'drift', many = { snow: 26, rain: 30, glow: 26 }[how] || 17;
     return `<div class="snow ${how}" data-of="${n}" aria-hidden="true">${Array.from({ length: many }, (_, i) => `<i style="left:${i * 41 % 101}%;${how === 'glow' ? `top:${(i * 29 + 3) % 97}%;` : ''}--s:${how === 'snow' ? 3 + i % 4 * 1.5 : how === 'rain' ? 15 + i % 3 * 5 : how === 'glow' ? 7 + i % 4 * 4 : 13 + i % 4 * 5}px;--x:${(i * 53 % 90) - 45}px;--r:${(i % 2 ? 1 : -1) * (120 + i * 47 % 260)}deg;animation-duration:${how === 'rain' ? 1.5 + i % 4 * .3 : how === 'glow' ? 2.2 + i % 5 * .7 : 8 + i % 5 * 1.9}s;animation-delay:-${(i * 2.37 % 15).toFixed(1)}s">${l.length ? `<svg viewBox="-10 -10 20 20">${l[i % l.length]}</svg>` : ''}</i>`).join('')}</div>`;
   };
 
@@ -118,7 +118,7 @@
   /* What changes on the menus while they are open: your picture, the match you left, other tables, the cards */
   function homeState() {
     const m = pg('main'); if (m.firstChild) {
-      const s = m.querySelector('.snow'), of = Sets[worn()] ? worn() : ''; if ((s ? s.dataset.of : '') !== of) { if (s) s.remove(); if (of) m.insertAdjacentHTML('afterbegin', snow()); }
+      const s = m.querySelector('.snow'), of = ''; if ((s ? s.dataset.of : '') !== of) { if (s) s.remove(); if (of) m.insertAdjacentHTML('afterbegin', snow()); }
       { const t = m.querySelector('[data-go=looks]'), e = t.querySelector('em'), on = freshSets().length > 0; if (!e === on) { if (e) e.remove(); else t.insertAdjacentHTML('beforeend', '<em>New</em>'); } }
       const me = $('bMe'), h = `${myFace()}<span><b>${esc(prefs.name || 'Player')}</b><small>${streakLine()}</small></span>`; if (me.was !== h) { me.innerHTML = me.was = h; me.setAttribute('aria-label', `Your profile. ${prefs.name || 'Player'}, ${streakLine()}`); }
       const go = $('bGoOn'), k = parked && parked.G; go.hidden = !k; if (k) go.innerHTML = `<span class="faces">${k.in.filter(p => p).map(p => k.who[p] ? badge((parked.folk || [])[p] || '?', p) : Art.face((k.cast || FULL)[p])).join('')}</span><span><b>Back to your match</b>${k.phase === 'over' ? `Hand ${k.no} is over` : `Hand ${k.no}, ${k.wall.length} tiles left`}</span><i class="go-on"></i>`;
