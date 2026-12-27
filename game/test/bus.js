@@ -2,6 +2,9 @@
 // browser context with its own storage, and everything between them goes through here, with some delay.
 const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path');
 const exe = () => { const root = '/opt/pw-browsers'; if (process.platform === 'darwin') return '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'; if (!fs.existsSync(root)) return '/usr/bin/google-chrome'; const dir = fs.readdirSync(root).find(d => /^chromium-\d+$/.test(d)); return ['chrome-linux/chrome', 'chrome-linux64/chrome'].map(x => path.join(root, dir, x)).find(fs.existsSync) || '/usr/bin/google-chrome'; };
+/* The app may make a sound before the first touch, and so may the browser that stands in for it. A page opened from a file may load its sounds.
+   The machines that check have no graphics chip, and making believe they had one is slow: only test/tumble.js asks for it (chip) */
+const launch = chromium.launch.bind(chromium); chromium.launch = ({ chip, ...o } = {}) => launch({ ...o, args: ['--autoplay-policy=no-user-gesture-required', '--allow-file-access-from-files', ...(chip ? [] : ['--disable-3d-apis']), ...(o.args || [])] });
 const INIT = o => {
   if (o.rush) { const t = window.setTimeout; window.setTimeout = (f, ms, ...a) => t(f, ms > 90 ? ms * o.rush : ms, ...a); } // the game's pauses, shortened
   if (o.none) return;

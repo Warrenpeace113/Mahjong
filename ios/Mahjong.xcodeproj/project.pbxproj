@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		A11113000000000000000001 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = A11113000000000000000011 /* index.html */; };
+		A11113000000000000000091 /* sound in Resources */ = {isa = PBXBuildFile; fileRef = A11113000000000000000092 /* sound */; };
 		A11113000000000000000002 /* phone.js in Resources */ = {isa = PBXBuildFile; fileRef = A11113000000000000000012 /* phone.js */; };
 /* End PBXBuildFile section */
 
@@ -24,6 +25,7 @@
 /* Begin PBXFileReference section */
 		A11113000000000000000010 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A11113000000000000000011 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = index.html; path = ../app/src/main/assets/index.html; sourceTree = "<group>"; };
+		A11113000000000000000092 /* sound */ = {isa = PBXFileReference; lastKnownFileType = folder; name = sound; path = ../app/src/main/assets/sound; sourceTree = "<group>"; };
 		A11113000000000000000012 /* phone.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = phone.js; sourceTree = "<group>"; };
 		A11113000000000000000013 /* Mahjong.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mahjong.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A11113000000000000000014 /* Finger.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Finger.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -64,6 +66,7 @@
 			isa = PBXGroup;
 			children = (
 				A11113000000000000000011 /* index.html */,
+				A11113000000000000000092 /* sound */,
 				A11113000000000000000012 /* phone.js */,
 				A11113000000000000000010 /* Info.plist */,
 				A11113000000000000000020 /* Mahjong */,
@@ -174,6 +177,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A11113000000000000000001 /* index.html in Resources */,
+				A11113000000000000000091 /* sound in Resources */,
 				A11113000000000000000002 /* phone.js in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

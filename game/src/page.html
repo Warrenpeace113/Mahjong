@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1<!--[app]-->,maximum-scale=1,user-scalable=no<!--[/app]-->,viewport-fit=cover">
 <title>American mahjong</title>
-<!--[claude]--><meta name="claude:search" content="A playable American mahjong (mah jongg) game for one to four people: against computer players, passing one phone around, or online with a phone each. Two can play one on one by the League’s rules. Charleston, calls, joker trades, and an original card of 44 hands, or a card of your own read from a picture. Cream and butterscotch tiles on a cranberry card table, with optional hints and coach, three difficulty levels, scores and a how-to-play guide. Made for phones and wide screens."><!--[/claude]--><!--[app]-->%%CSP%%<!--[/app]-->
+<!--[claude]--><meta name="claude:search" content="A playable American mahjong (mah jongg) game for one to four people: against computer players, passing one phone around, or online with a phone each. Two can play one on one by the League’s rules. Charleston, calls, joker trades, and an original card of 44 hands, or a card of your own read from a picture. Seventeen tile sets, each with its own sounds around the table, music in the menus, optional hints and coach, three difficulty levels, scores and a how-to-play guide. Made for phones and wide screens."><!--[/claude]--><!--[app]-->%%CSP%%<!--[/app]-->
 <style>
 @font-face{font-family:Capra;src:url(data:font/woff2;base64,%%CAPRA%%) format('woff2')}
 @font-face{font-family:Jost;font-weight:100 900;src:url(data:font/woff2;base64,%%JOST%%) format('woff2')}
@@ -126,6 +126,7 @@ text{font-family:Capra,"Cooper Black",serif;font-weight:400}text.tn{font-family:
 %%MENUCSS%%
 </style>
 <section id="home" hidden>
+  <div id="fall" aria-hidden="true"></div>
   <div class="page" id="p-title" hidden></div>
   <div class="page" id="p-main" hidden></div>
   <div class="page sub" id="p-solo" hidden></div><div class="page sub" id="p-multi" hidden></div><div class="page sub" id="p-cards" hidden></div><div class="page sub" id="p-looks" hidden></div><div class="page sub" id="p-set" hidden></div><div class="page sub" id="p-me" hidden></div>
@@ -297,6 +298,10 @@ const GLYPHS = %%GLYPHS%%;
 /*[/claude]*/
 %%FACES%%
 %%ART%%
+const LETTERS = %%LETTERS%%;
+%%TUMBLE%%
+const SOUNDS = %%SOUNDS%%;
+%%SOUND%%
 %%UI%%
 </script>
 </body>

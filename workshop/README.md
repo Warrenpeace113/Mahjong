@@ -1,0 +1,102 @@
+# Where the sounds come from
+
+Everything here is in the public domain (CC0) or was made for this game. Nobody has to be named, but they deserve it.
+
+- **The music** and the short tunes at the table are the game's own. `music/theme.py` holds the melody and the chords, `music/lively.py` and `music/calm.py` the two arrangements, `table/tunes.py` the saloon piano, mouth organ, tin whistle, music box, harp and organ.
+- **The instruments** are single recorded notes from Versilian Studios: [VCSL](https://github.com/sgossner/VCSL) and [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), both CC0.
+- **The backgrounds** use recordings that [Blanket](https://github.com/rafaelmardojai/blanket) carries: birds (kvgarlic), a stream (gluckose), a summer night (Lisa Redfern), a fireplace (ezwa) and a coffee shop (stephan), all CC0 or public domain. Rain and waves are put together from the recordings below. Wind, the starry tones, glasses, plates, coins, chicks and wind chimes are computed.
+- **Single sounds** are from Freesound, by way of [ESC-50](https://github.com/karolpiczak/ESC-50) and [AntumMT's sound pack](https://github.com/AntumMT/mod-sounds). Only the ones marked CC0 are used:
+
+  - Water splash 2.wav, by Adam_N: http://www.freesound.org/people/Adam_N/sounds/164593/
+  - Water splash 3.wav, by Adam_N: http://www.freesound.org/people/Adam_N/sounds/164592/
+  - cheering and clapping crowd 1, by AlaskaRobotics: http://www.freesound.org/people/AlaskaRobotics/sounds/221568/
+  - owl_hoot, by Anthousai: https://freesound.org/s/398734/
+  - Drink Pouring.wav, by antwash: http://www.freesound.org/people/antwash/sounds/118559/
+  - Wind and Sprinkling Rain, by asbestos bill: http://www.freesound.org/people/asbestos%20bill/sounds/181286/
+  - Pouring sounds, by BranRainey: http://www.freesound.org/people/BranRainey/sounds/142349/
+  - Young girl laughing uncontrollably.mp3, by caculo: http://www.freesound.org/people/caculo/sounds/164243/
+  - CFX-20130331-UK-DorsetSeaBeach02.wav, by Carlvus: http://www.freesound.org/people/Carlvus/sounds/182613/
+  - Lightening.wav, by chrscrwfrd18: http://www.freesound.org/people/chrscrwfrd18/sounds/156999/
+  - Thunder.wav, by chrscrwfrd18: http://www.freesound.org/people/chrscrwfrd18/sounds/156993/
+  - Cock-a-doodle-doo, by cocoricosound: http://www.freesound.org/people/cocoricosound/sounds/208021/
+  - ANML_M_Ext_Crows_Flock_Angry2.wav, by conleec: http://www.freesound.org/people/conleec/sounds/173865/
+  - sorana bells_sette_casa.wav, by dADDoiT: http://www.freesound.org/people/dADDoiT/sounds/56926/
+  - 20120720Thunder.wav, by daveincamas: http://www.freesound.org/people/daveincamas/sounds/161519/
+  - Fireworks July 3, 2012, by daveincamas: http://www.freesound.org/people/daveincamas/sounds/160563/
+  - Fireworks July 4, 2012, by daveincamas: http://www.freesound.org/people/daveincamas/sounds/160614/
+  - tree_creak, by Department64: https://freesound.org/s/95262/
+  - duck_quack_02, by DrMaysta: https://freesound.org/s/418509/
+  - Water drop, by Elfman-Rox: http://www.freesound.org/people/Elfman-Rox/sounds/156907/
+  - Male Laughter.wav, by Eneasz: http://www.freesound.org/people/Eneasz/sounds/119459/
+  - Cackling Laugh.mp3, by fattirewhitey: http://www.freesound.org/people/fattirewhitey/sounds/259514/
+  - TicTac of a wall clock, by felix.blume: http://www.freesound.org/people/felix.blume/sounds/170377/
+  - Two bulls singing in the desert of Arizona, by felix.blume: http://www.freesound.org/people/felix.blume/sounds/202111/
+  - lion_bellow, by felix.blume: https://freesound.org/s/405211/
+  - Dock,Wood,Creak,Water,Laping.wav, by Filipe Chagas: http://www.freesound.org/people/Filipe%20Chagas/sounds/91912/
+  - fireworks_01, by Florian Reichelt: https://freesound.org/s/459973/
+  - horse_neigh_02, by foxen10: https://freesound.org/s/149024/
+  - Bye_Bye_Claps_ses1.wav, by freesound: http://www.freesound.org/people/freesound/sounds/25292/
+  - flys-I.wav, by galeku: http://www.freesound.org/people/galeku/sounds/46938/
+  - Rain on Plastic Roof.WAV, by gynation: http://www.freesound.org/people/gynation/sounds/82367/
+  - 8am.wav, by jareilly: http://www.freesound.org/people/jareilly/sounds/204618/
+  - Rooster - Crow 2 - 96kHz.wav, by JarredGibb: http://www.freesound.org/people/JarredGibb/sounds/233160/
+  - turkey_gobble, by JarredGibb: https://freesound.org/s/233125/
+  - pigeon, by JavierSerrat: https://freesound.org/s/524345/
+  - Cat wants something, by Jeanine2012: http://www.freesound.org/people/Jeanine2012/sounds/149940/
+  - chicken_chatter.aif, by jsbarrett: http://www.freesound.org/people/jsbarrett/sounds/200330/
+  - WATER_INTO_GLASS_CLOSE_01.wav, by justingregoire: http://www.freesound.org/people/justingregoire/sounds/205589/
+  - frog, by kayceemixer: https://freesound.org/s/251495/
+  - bird chirps.wav, by keweldog: http://www.freesound.org/people/keweldog/sounds/181132/
+  - bird chirps4.wav, by keweldog: http://www.freesound.org/people/keweldog/sounds/182795/
+  - general birdsong.wav, by keweldog: http://www.freesound.org/people/keweldog/sounds/223127/
+  - 20120202 Bangkok Thunderstorm, by kijjaz: http://www.freesound.org/people/kijjaz/sounds/144891/
+  - wolf_howl, by killyourpepe: https://freesound.org/s/395192/
+  - Fire Crackling 02.mp3, by kingsrow: http://www.freesound.org/people/kingsrow/sounds/182368/
+  - Water droplets, by l3ardoc: http://www.freesound.org/people/l3ardoc/sounds/212604/
+  - rain.aiff, by laura222: http://www.freesound.org/people/laura222/sounds/181766/
+  - chickensMS.wav, by leosalom: http://www.freesound.org/people/leosalom/sounds/234879/
+  - Water on Cup_1-2.aif, by lucaslara: http://www.freesound.org/people/lucaslara/sounds/154439/
+  - footsteps crunchy ice.wav, by lwdickens: http://www.freesound.org/people/lwdickens/sounds/263491/
+  - footsteps snow wet crunchy.wav, by lwdickens: http://www.freesound.org/people/lwdickens/sounds/263490/
+  - footsteps wet snow.wav, by lwdickens: http://www.freesound.org/people/lwdickens/sounds/263501/
+  - file0306_pond_frog_bird_3.wav, by maphill: http://www.freesound.org/people/maphill/sounds/187201/
+  - 01-21 Footsteps, sneakers on gravel and leaves.wav, by MentalSanityOff: http://www.freesound.org/people/MentalSanityOff/sounds/218304/
+  - Flies, by miklovan: http://www.freesound.org/people/miklovan/sounds/198278/
+  - sea waves atmo.wav, by monotraum: http://www.freesound.org/people/monotraum/sounds/208810/
+  - FemaleLaughing.wav, by morningfrost: http://www.freesound.org/people/morningfrost/sounds/118487/
+  - crow.wav, by nigelcoop: http://www.freesound.org/people/nigelcoop/sounds/75162/
+  - sheep pasture.wav, by odilonmarcenaro: http://www.freesound.org/people/odilonmarcenaro/sounds/121951/
+  - crow 1, by pepv: http://www.freesound.org/people/pepv/sounds/188287/
+  - quail, by PrincessGrace: https://freesound.org/s/329371/
+  - Crows_01.wav, by Q.K.: http://www.freesound.org/people/Q.K./sounds/56233/
+  - Crows_02.wav, by Q.K.: http://www.freesound.org/people/Q.K./sounds/56234/
+  - thunderstorm.wav, by raoul_slayer: http://www.freesound.org/people/raoul_slayer/sounds/101296/
+  - Footsteps in Factory Hall on Wood and Concrete.wav, by RutgerMuller: http://www.freesound.org/people/RutgerMuller/sounds/155858/
+  - Fotsteg i på våta löv.wav, by Ryding: http://www.freesound.org/people/Ryding/sounds/94342/
+  - Fotsteg på grus.wav, by Ryding: http://www.freesound.org/people/Ryding/sounds/94344/
+  - 0524laugh.wav, by sagetyrtle: http://www.freesound.org/people/sagetyrtle/sounds/73123/
+  - crackling_fire_021012.wav, by sagetyrtle: http://www.freesound.org/people/sagetyrtle/sounds/145774/
+  - laughs2.wav, by sagetyrtle: http://www.freesound.org/people/sagetyrtle/sounds/36164/
+  - laughter.wav, by sagetyrtle: http://www.freesound.org/people/sagetyrtle/sounds/33658/
+  - rain.wav, by schafferdavid: http://www.freesound.org/people/schafferdavid/sounds/198321/
+  - hen and rooster, by signorvaso: http://www.freesound.org/people/signorvaso/sounds/171281/
+  - laugh.mp3, by smartxxd: http://www.freesound.org/people/smartxxd/sounds/244526/
+  - Small Crowd Clapping 2, by snakebarney: http://www.freesound.org/people/snakebarney/sounds/138114/
+  - seagulls, by Soojay: https://freesound.org/s/462462/
+  - fire burning.mp3, by SoundCollectah: http://www.freesound.org/people/SoundCollectah/sounds/158476/
+  - Fireworks - explode and fizz.wav, by soundmary: http://www.freesound.org/people/soundmary/sounds/117615/
+  - seagull_01, by squashy555: https://freesound.org/s/353416/
+  - seagull_02, by squashy555: https://freesound.org/s/353416/
+  - kast_extreem_kraken.mp3, by stijnjobse: http://www.freesound.org/people/stijnjobse/sounds/103401/
+  - Bells of St Alkelda's Church, Giggleswick, England.flac, by thaighaudio: http://www.freesound.org/people/thaighaudio/sounds/125825/
+  - crow.wav, by UncleSigmund: http://www.freesound.org/people/UncleSigmund/sounds/138344/
+  - Song thrush (pevchiy drozd), by urupin: http://www.freesound.org/people/urupin/sounds/122616/
+  - elephant_trumpet, by vataaa: https://freesound.org/s/148873/
+  - EXT RED SEA.wav, by vhlam: http://www.freesound.org/people/vhlam/sounds/133863/
+  - rain_session_27sec_2006.wav, by vibe_crc: http://www.freesound.org/people/vibe_crc/sounds/50060/
+  - DentStAndrews ChurchBells Binaural.wav, by waterpump: http://www.freesound.org/people/waterpump/sounds/56907/
+  - Sheep_in_field.aiff, by zwier: http://www.freesound.org/people/zwier/sounds/200329/
+
+## Making them again
+
+The scripts read those collections from `/home/claude/sgossner`, `/home/claude/esc`, `/home/claude/ant` and `music/raw`, so fetch them first. `python3 music/lively.py` and `python3 music/calm.py` play and mix the music, `python3 table/bundle.py` makes everything else, and `table/pack.sh` puts it into `game/sound` and `game/src/sounds.json`, which also says what each set of tiles sounds like. `music/look.py`, `clear.py`, `lead.py`, `chroma.py` and `ears.py` tell how a piece sounds to someone who can't hear it.

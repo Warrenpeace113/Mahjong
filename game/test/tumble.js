@@ -1,0 +1,56 @@
+// The solid tiles that fall behind the title and the main menu: drawn by a graphics chip and by hand, only while someone can see
+// them, in every set, and what happens when the chip goes away or the phone is too slow. node test/tumble.js [part ...]
+// With PAGE=dist/app.html it checks the app's page. Pictures end up in /tmp/s/tumble
+const { at, menu, start, back, click } = require('./nav.js');
+const { chromium } = require('playwright-core'), { exe } = require('./bus.js'), fs = require('fs'), path = require('path'), assert = require('assert');
+const PAGE = path.resolve(process.env.PAGE || 'dist/index.html'), APP = /app\.html$/.test(PAGE), OUT = '/tmp/s/tumble', KEY = 'american-mahjong-1', wait = ms => new Promise(r => setTimeout(r, ms));
+const PHONE = () => { window.Phone = { read: k => localStorage.getItem(k) || '', write: (k, v) => localStorage.setItem(k, v), join() {}, say() {}, copy() {}, paste: () => '', share() {}, look() {}, update() {}, awake() {}, buzz() {}, version: () => '1.0', net() {} }; };
+const errs = []; let b, chip = true;
+async function phone(prefs = {}, o = {}) {
+  const c = await b.newContext({ viewport: { width: o.W || 393, height: o.H || 852 }, hasTouch: true, isMobile: true, deviceScaleFactor: o.scale || 1 }), p = await c.newPage(); p.on('pageerror', e => errs.push(e.message + (e.stack || '').split('\n')[1])); p.on('console', m => { if (/error|warning/.test(m.type()) && !/GL Driver Message|CONTEXT_LOST_WEBGL/.test(m.text())) errs.push('console: ' + m.text()); });
+  if (APP) await p.addInitScript(PHONE); if (o.init) await p.addInitScript(o.init); await p.addInitScript(([k, s]) => { let r = 41; Math.random = () => (r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff; if (!localStorage[k]) localStorage[k] = s; }, [KEY, JSON.stringify({ prefs: { sound: false, music: false, room: false, name: 'Ana', all: true, seen: [], ...prefs }, stats: { hands: 9 } })]);
+  await p.goto('file://' + PAGE); await p.waitForFunction(() => Tumble.state().look, null, { timeout: 9000 }); await wait(700); return p;
+}
+const state = p => p.evaluate(() => Tumble.state()), falls = async p => { const s = await state(p); return s.running || s.tired; }; // a slow machine may have had enough of it
+/* What's on the screen when only the tiles are there: how much of it they cover, how many colors they have, and a fingerprint */
+async function see(p, name) {
+  const hide = await p.addStyleTag({ content: '.page,.snow,#flip{visibility:hidden!important}' }), png = await p.screenshot(name ? { path: `${OUT}-${name}.png` } : {}); await hide.evaluate(e => e.remove());
+  return p.evaluate(async png => { const i = new Image(); i.src = 'data:image/png;base64,' + png; await i.decode(); const c = document.createElement('canvas'), W = c.width = 160, H = c.height = Math.round(160 * i.height / i.width), g = c.getContext('2d'); g.drawImage(i, 0, 0, W, H); const d = g.getImageData(0, 0, W, H).data, many = {}; let hash = 0;
+    for (let k = 0; k < d.length; k += 4) { const v = d[k] >> 3 << 10 | d[k + 1] >> 3 << 5 | d[k + 2] >> 3; many[v] = (many[v] || 0) + 1; hash = (hash * 31 + v) | 0; } const most = Math.max(...Object.values(many)), t = getComputedStyle(document.querySelector('#fall')).getPropertyValue('--table').trim().slice(1), [x, y, z] = t.match(/../g).map(v => parseInt(v, 16)), table = [-1, 0, 1].some(q => [-1, 0, 1].some(r => [-1, 0, 1].some(s => many[(x >> 3) + q << 10 | (y >> 3) + r << 5 | (z >> 3) + s] === most))); return { table, cover: +(1 - most / (W * H)).toFixed(3), colors: Object.keys(many).length, hash }; }, png.toString('base64'));
+}
+const good = (s, what) => assert(s.table && s.cover > .06 && s.cover < .5 && s.colors > 60, `${what}: ${JSON.stringify(s)}`);
+/* On the title and the main menu they fall, everywhere else they rest */
+async function comes(what) {
+  const p = await phone({}, { scale: 2 }), s = await state(p); assert.strictEqual(s.chip, chip, what); assert((s.running || s.tired) && s.tiles >= 14); const a = await see(p, what + '-title'); good(a, 'title'); await wait(500); if (!(await state(p)).tired) assert.notStrictEqual((await see(p)).hash, a.hash, 'they move');
+  await menu(p); assert(await falls(p), 'main menu'); good(await see(p, what + '-main'), 'main menu'); for (const id of ['set', 'looks', 'solo']) { await menu(p, id); await wait(150); assert(!(await state(p)).running, 'at rest behind ' + id); await menu(p); await wait(100); assert(await falls(p), 'and back from ' + id); }
+  await start(p); await wait(200); assert(!(await state(p)).running, 'at rest during a match'); const t = (await state(p)).clock; await wait(400); assert.strictEqual((await state(p)).clock, t); await click(p, '#bMenu'); await click(p, '#menu [data-over=set]'); await wait(700); assert(!(await state(p)).running, 'and behind the settings of a match'); await back(p);
+  await click(p, '#bMenu'); await click(p, '#menu #bHome'); await p.waitForFunction(() => !document.querySelector('#p-main').hidden); await wait(900); assert(await falls(p), 'home again'); good(await see(p), 'home again'); await p.context().close(); console.log(`ok  ${what}: they fall behind the title and the main menu, and rest everywhere else`);
+}
+const PARTS = {
+  async letters() { // a letter without an outline would be missing on its tile
+    const p = await phone(); const bad = await p.evaluate(() => { const l = []; for (const n of ['classic', ...Object.keys(Sets)]) for (const k of Tumble.KINDS) for (const t of Art.any(n, parseInt(k), false, 'abcd'.indexOf(k[2])).matchAll(/<text ([^>]*)>(.*?)<\/text>/g)) { const f = /class="tn"/.test(t[1]) ? 'jost' : 'capra'; if (/</.test(t[2]) || !/font-size="[\d.]+"/.test(t[1]) || !/fill="#/.test(t[1])) l.push(t[0]); for (const c of t[2]) if (!LETTERS[f][c]) l.push(`${n} ${k}: no outline of ${c} in ${f}`); } return l; }); assert.deepStrictEqual(bad, []); await p.context().close(); console.log('ok  every letter on the falling tiles has its outline');
+  },
+  async falls() { await comes(chip ? 'chip' : 'hand'); },
+  async sets() { // the pictures follow the set and the table
+    const p = await phone({}), seen = new Map(); await menu(p, 'looks'); const l = await p.evaluate(() => [...document.querySelectorAll('[name=tiles]')].map(e => e.value)); assert(l.length > (APP ? 4 : 16), l.join()); for (const n of l) { // in the app some sets have to be earned first
+      await p.evaluate(n => { const s = JSON.parse(localStorage['american-mahjong-1']); s.prefs.tiles = n; localStorage['american-mahjong-1'] = JSON.stringify(s); }, n); await p.reload(); await p.waitForFunction(n => Tumble.state().look === n + '|match', n, { timeout: 9000 }); await p.evaluate(() => Tumble.hold(2)); await wait(650); const s = await see(p, 'set-' + n); good(s, n); assert(!seen.has(s.hash), n + ' looks like ' + seen.get(s.hash)); seen.set(s.hash, n);
+    } await p.reload(); await wait(500); await menu(p, 'looks'); await click(p, '#tiles-nature'); await wait(200); await menu(p); await p.waitForFunction(() => Tumble.state().look === 'nature|match', null, { timeout: 3000 }); await p.context().close(); console.log(`ok  ${l.length} sets, and a set chosen in Customize falls when you come back`);
+  },
+  async sizes() { // small, large, and turned round
+    for (const [W, H] of [[320, 568], [568, 320], [768, 1024], [1180, 820], [320, 320]]) { const p = await phone({}, { W, H }); good(await see(p, `${W}x${H}`), `${W}x${H}`); assert.deepStrictEqual(await p.evaluate(() => { const r = document.querySelector('#fall canvas').getBoundingClientRect(); return [r.width, r.height]; }), [W, H]); await p.setViewportSize({ width: H, height: W }); await wait(700); assert.deepStrictEqual(await p.evaluate(() => { const c = document.querySelector('#fall canvas'); return [c.width, c.height]; }), [H, W]); good(await see(p), `${W}x${H} turned round`); await p.context().close(); } console.log('ok  small and large screens, upright and on their side');
+  },
+  async calm() { const p = await phone({ calm: true }), s = await state(p); assert(!s.running && s.still); const a = await see(p, 'calm'); good(a, 'less motion'); await wait(500); assert.strictEqual((await see(p)).hash, a.hash, 'they hang still'); await menu(p, 'set'); await click(p, '#f-calm'); await menu(p); await wait(200); assert(await falls(p)); await p.context().close(); console.log('ok  with less motion they hang still'); },
+  async weak() { // a phone that is too slow for this
+    const p = await phone({}, { init: () => { const f = () => { if (window.__busy) for (const t = performance.now(); performance.now() - t < 80;); requestAnimationFrame(f); }; requestAnimationFrame(f); } }); await p.evaluate(() => { window.__busy = true; }); for (let i = 0; i < 60 && !(await state(p)).tired; i++) await wait(500); assert((await state(p)).tired, JSON.stringify(await state(p))); await p.evaluate(() => { window.__busy = false; }); await wait(300); assert(!(await state(p)).running); good(await see(p), 'still there'); await menu(p, 'set'); await menu(p); await wait(200); assert(!(await state(p)).running, 'and it stays that way'); await p.context().close(); console.log('ok  on a phone that is too slow they hang still, and the menus stay quick');
+  },
+  async gone() { // the system takes the chip away, and gives it back or doesn't
+    if (!chip) return; const p = await phone({}, { init: () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { const x = g.call(this, k, ...a); if (k === 'webgl' && x) window.__chip = x.getExtension('WEBGL_lose_context'); return x; }; } });
+    await p.evaluate(() => window.__chip.loseContext()); await wait(500); assert((await see(p)).table, 'nothing, or the last picture'); await p.evaluate(() => window.__chip.restoreContext()); await wait(500); good(await see(p, 'restored'), 'the chip is back'); assert((await state(p)).chip);
+    await p.evaluate(() => window.__chip.loseContext()); await wait(3600); assert(!(await state(p)).chip); good(await see(p, 'by-hand'), 'the chip is gone for good'); assert(await falls(p)); await p.context().close(); console.log('ok  the chip goes and comes back, and without it they are drawn by hand');
+  },
+};
+(async () => {
+  fs.mkdirSync('/tmp/s', { recursive: true }); const want = process.argv.slice(2), bad = []; for (chip of [true, false]) { b = await chromium.launch({ executablePath: exe(), chip }); const other = b.browserType().name() !== 'chromium'; if (other && !chip) break; if (other) { const p = await phone(); chip = (await state(p)).chip; console.log(`${b.browserType().name()} ${b.version()}, ${chip ? 'with' : 'without'} a graphics chip`); await p.context().close(); } // there it can't be chosen
+    for (const k of want.length ? want : Object.keys(PARTS)) { if (!chip && !other && ['letters', 'sets', 'gone'].includes(k)) continue; const t = Date.now(); try { await PARTS[k](); console.log(`ok  ${k}${chip ? '' : ', by hand'}, ${Math.round((Date.now() - t) / 1000)} s`); } catch (e) { bad.push(k); console.log('FAILED', k, chip ? '' : 'by hand', e.message, (e.stack || '').split('\n').slice(1, 4).join('\n')); } } await b.close(); }
+  if (errs.length) { bad.push('errors'); console.log([...new Set(errs)].slice(0, 12).join('\n')); } console.log(bad.length ? 'FAILED ' + bad.join() : 'no errors'); process.exit(bad.length ? 1 : 0);
+})();

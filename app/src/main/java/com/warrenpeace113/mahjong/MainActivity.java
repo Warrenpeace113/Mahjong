@@ -14,6 +14,7 @@ import android.graphics.ImageDecoder;
 import android.graphics.Matrix;
 import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
+import android.media.AudioManager;
 import android.media.ExifInterface;
 import android.net.ConnectivityManager;
 import android.net.Network;
@@ -78,6 +79,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
+        setVolumeControlStream(AudioManager.STREAM_MUSIC); // the volume keys belong to the game, also while it is quiet
         net = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
         clip = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
         looks = getSharedPreferences("looks", MODE_PRIVATE);
@@ -160,6 +162,9 @@ public class MainActivity extends Activity {
                 if (!HOST.equals(uri.getHost())) return null;
                 if ("/".equals(uri.getPath())) {
                     try { return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html")); } catch (IOException e) { /* can't happen: it's in the app */ }
+                }
+                if (uri.getPath() != null && uri.getPath().matches("/sound/[a-z0-9-]+\\.mp3")) { // the music, and what you hear around the table
+                    try { return new WebResourceResponse("audio/mpeg", null, getAssets().open(uri.getPath().substring(1))); } catch (IOException e) { /* there is no such sound */ }
                 }
                 return new WebResourceResponse("text/plain", "utf-8", 404, "Not found", Collections.<String, String>emptyMap(), new ByteArrayInputStream(new byte[0]));
             }

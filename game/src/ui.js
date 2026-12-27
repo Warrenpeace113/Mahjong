@@ -5,7 +5,7 @@
   const BOTS = ['', 'Pearl', 'Gus', 'Bea'], KEY = 'american-mahjong-1', FULL = [0, 1, 2, 3];
   /* Milliseconds: to draw a tile, to leave a thrown tile open for a call, to move on. k stretches every other pause. */
   const PACE = { slow: { draw: 900, open: 3300, on: 200, k: 2.8 }, normal: { draw: 520, open: 1650, on: 150, k: 1.7 }, fast: { draw: 320, open: 950, on: 80, k: 1 } };
-  const prefs = { card: 'house', level: 'normal', speed: 'normal', coach: true, hints: true, stop: false, askAll: false, big: false, sound: true, buzz: true, table: 'match', tiles: 'classic', calm: false, seats: 4, rival: 2, where: 'local', party: 'phone', mseats: 4, mates: [], name: '', face: 'bird.0', met: false }; // seats, rival: alone. where, party, mseats, mates: with people
+  const prefs = { card: 'house', level: 'normal', speed: 'normal', coach: true, hints: true, stop: false, askAll: false, big: false, sound: true, soundAt: 80, music: true, musicAt: 70, room: true, roomAt: 70, buzz: true, table: 'match', tiles: 'classic', calm: false, seats: 4, rival: 2, where: 'local', party: 'phone', mseats: 4, mates: [], name: '', face: 'bird.0', met: false }; // seats, rival: alone. where, party, mseats, mates: with people
   const BLANK = () => ({ hands: 0, wins: 0, streak: 0, longest: 0, best: 0, bestName: '', swaps: 0, won: {}, got: {} }), stats = BLANK(); // swaps: jokers traded for. got: trophies, and when
   /* Who is playing. G is the whole game (engine.js) on the device that runs it, or null when another phone does.
      g is what this screen may show of it (table.js): seat 0 at the bottom, blanks for the tiles it can't see. It is
@@ -49,42 +49,7 @@
   function saved() { try { return JSON.parse(Store.get(KEY)) || {}; } catch { return {}; } }
 
   /* ---------- Sound and touch ---------- */
-  const Snd = (() => {
-    let ac = null, hiss = null;
-    function on() {
-      if (!prefs.sound || document.hidden) return null;
-      try {
-        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-        if (ac.state !== 'running') ac.resume().catch(() => {}); // an iPhone calls it 'interrupted' after a phone call
-        if (!hiss) { hiss = ac.createBuffer(1, 2400, ac.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / 260); }
-      } catch { ac = null; }
-      return ac;
-    }
-    function click(at, v, f) {
-      const a = on(); if (!a) return;
-      const t = a.currentTime + at, s = a.createBufferSource(), b = a.createBiquadFilter(), n = a.createGain(), o = a.createOscillator(), m = a.createGain();
-      s.buffer = hiss; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = 1.4; n.gain.value = v; s.connect(b).connect(n).connect(a.destination); s.start(t);
-      o.type = 'triangle'; o.frequency.setValueAtTime(f * .55, t); o.frequency.exponentialRampToValueAtTime(f * .28, t + .05);
-      m.gain.setValueAtTime(v * .5, t); m.gain.exponentialRampToValueAtTime(.0001, t + .07); o.connect(m).connect(a.destination); o.start(t); o.stop(t + .08);
-    }
-    function tone(f, at, len, v = .13) {
-      const a = on(); if (!a) return;
-      const t = a.currentTime + at, o = a.createOscillator(), m = a.createGain();
-      o.type = 'triangle'; o.frequency.value = f; m.gain.setValueAtTime(.0001, t); m.gain.exponentialRampToValueAtTime(v, t + .015); m.gain.exponentialRampToValueAtTime(.0001, t + len);
-      o.connect(m).connect(a.destination); o.start(t); o.stop(t + len + .02);
-    }
-    return {
-      clack: () => { click(0, .5, 2100); click(.022, .22, 2900); },
-      soft: () => click(0, .16, 3100),
-      nudge: () => { tone(740, 0, .16, .08); tone(988, .09, .2, .07); },
-      shuffle: () => { for (let i = 0; i < 30; i++) click(i * .03 + Math.random() * .03, .08 + Math.random() * .2, 1800 + Math.random() * 1700); },
-      slide: () => { for (let i = 0; i < 3; i++) click(i * .07, .22, 2500 - i * 200); },
-      call: () => { click(0, .4, 2100); tone(587, .02, .16); tone(880, .11, .22); },
-      joker: () => [659, 880, 1109, 1319].forEach((f, i) => tone(f, i * .055, .2, .1)),
-      win: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * .11, .34, .15)),
-      lose: () => [440, 392, 330].forEach((f, i) => tone(f, i * .16, .3, .1)),
-    };
-  })();
+  const Snd = Sound(prefs, () => worn()); // see sound.js
   const buzz = ms => { if (prefs.buzz && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) try { if (App) App.buzz(ms); else if (navigator.vibrate) navigator.vibrate(ms); } catch { /* not allowed here */ } };
 
   /* ---------- Small pictures and words ---------- */
@@ -985,13 +950,13 @@ ${away ? `<div class="opt"><b>${host}’s table</b><small>${host}’s phone runs
   });
   function quit() { if (T && (kind === 'host' || kind === 'guest')) return leaveTable(); clear(); useOwn(null); save(); home(); }
   /* Settings and Customize over a match: the clock waits, and Back leads to the sheet again */
-  function overlay(id) { closeAll(); over = true; $('home').classList.add('over'); $('home').hidden = false; $('app').inert = true; for (const p of document.querySelectorAll('.page')) p.hidden = true; at = 'game'; trail = []; visit(id); }
+  function overlay(id) { closeAll(); over = true; $('fall').classList.add('off'); $('home').classList.add('over'); $('home').hidden = false; $('app').inert = true; for (const p of document.querySelectorAll('.page')) p.hidden = true; at = 'game'; trail = []; visit(id); }
   /* After a change to one of the switches */
   function settled(id) {
     if (id === 'stop' && !prefs.stop && holds && kind !== 'phone') { holds = false; if (kind === 'guest') opened(); } // it lets go of this tile too, after its usual time
-    if (id === 'sound' && prefs.sound) Snd.call(); if (id === 'buzz') buzz(30);
+    if (['sound', 'music', 'room'].includes(id)) { Snd.mix(); if (id === 'sound') Snd.call(); else Snd.try(id); homeState(); } if (id === 'buzz') buzz(30);
   }
-  const apply = () => { const root = document.documentElement.dataset; root.table = prefs.table; root.calm = prefs.calm ? 'yes' : ''; root.faces = worn(); if (faces !== worn()) { faces = worn(); $('defs').innerHTML = Art.defs(faces); } homeState(); dress(); };
+  const apply = () => { const root = document.documentElement.dataset; root.table = prefs.table; root.calm = prefs.calm ? 'yes' : ''; root.faces = worn(); if (faces !== worn()) { faces = worn(); $('defs').innerHTML = Art.defs(faces); hear(); } homeState(); dress(); };
   const plus = n => n > 0 ? '+' + n : n < 0 ? '−' + -n : '0';
   const whoCell = p => `<td><div class="who">${faceOf(p)}<b>${isYou(p) ? esc(prefs.name || 'You') : H(p)}</b></div></td>`;
   const seated = () => FULL.filter(p => g.in.includes(p)), rowOf = (p, tds) => `<tr class="${isYou(p) ? 'me' : ''}">${whoCell(p)}${tds}</tr>`;
@@ -1278,6 +1243,7 @@ ${away ? `<div class="opt"><b>${host}’s table</b><small>${host}’s phone runs
     }
     if (!s.stats || !s.stats.got) { const now = Date.now(), n = Object.keys(stats.won).length; stats.got = {}; for (const [id, does] of [['first', stats.wins], ['three', stats.longest > 2], ['five', stats.longest > 4], ['ten', n > 9]]) if (does) stats.got[id] = now; } // what was earned before there were trophies
     for (const [id, , , , , o] of TROPHIES) if (o && o.so && !stats.got[id] && o.so()[0] >= o.so()[1]) stats.got[id] = Date.now(); // counted before there was a trophy for it
+    if (old.sound === false && old.music === undefined) prefs.music = prefs.room = false; // whoever had turned the sound off before there was music wants it quiet
     if (old.tiles === 'classic' && old.table === 'cranberry' && !old.seen) prefs.table = 'match'; // looks the same, and goes along with the next set
     if (!s.prefs) prefs.seen = SETS.filter(isOpen); else if (!old.seen) prefs.seen = ['classic', 'christmas'];
     if (prefs.card === 'mine') prefs.card = 'national'; // what the first version called Your card
@@ -1294,7 +1260,7 @@ ${away ? `<div class="opt"><b>${host}’s table</b><small>${host}’s phone runs
     if (kind === 'guest') { G = null; kind = 'solo'; me = 0; folk = []; }
     apply(); if (T && (!G || !hosting())) { home(); return void visit('multi'); }
     if (G && !hosting() && (!back || s.on === false)) { park(''); if (!parked) parked = { G, kind, me, folk, order, sortBy, aim, desks, news, closed }; G = null; kind = 'solo'; me = 0; folk = []; desks = {}; news = {}; }
-    if (!G) { $('app').inert = true; if (back && s.when) return home(); $('home').hidden = false; drawTitle(); at = 'title'; pg('title').hidden = false; return dress(); }
+    if (!G) { $('app').inert = true; if (back && s.when) return home(); $('home').hidden = false; drawTitle(); at = 'title'; pg('title').hidden = false; hear(); return dress(); }
     resume(); if (hosting()) publish();
   }
 /*[claude]*/  /* A new version of the page reloads it: put a half-typed hand or paste back */
@@ -1308,5 +1274,5 @@ ${away ? `<div class="opt"><b>${host}’s table</b><small>${host}’s phone runs
 /*[claude]*/  const hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(keepOpen);
   if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
-/*[/claude]*//*[app]*/  boot({}); setTimeout(look4, 1200);
+/*[/claude]*//*[app]*/  boot({}); Snd.wake(); App.heard = Snd.state; setTimeout(look4, 1200);
 /*[/app]*/})();

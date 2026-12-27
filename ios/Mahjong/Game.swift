@@ -236,13 +236,19 @@ final class Game: UIViewController {
 extension Game: WKURLSchemeHandler, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
     func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
         guard let url = task.request.url else { return }
-        let page = url.path.isEmpty || url.path == "/", body = page ? Data(Game.asset("index.html").utf8) : Data()
-        if let r = HTTPURLResponse(url: url, statusCode: page ? 200 : 404, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": page ? "text/html; charset=utf-8" : "text/plain", "Content-Length": String(body.count), "Cache-Control": "no-store"]) { task.didReceive(r) }
+        let page = url.path.isEmpty || url.path == "/", sound = page ? nil : Game.sound(url.path), body = page ? Data(Game.asset("index.html").utf8) : sound ?? Data()
+        if let r = HTTPURLResponse(url: url, statusCode: page || sound != nil ? 200 : 404, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": page ? "text/html; charset=utf-8" : sound != nil ? "audio/mpeg" : "text/plain", "Content-Length": String(body.count), "Cache-Control": "no-store"]) { task.didReceive(r) }
         task.didReceive(body)
         task.didFinish()
     }
 
     func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
+
+    /// The music, and what you hear around the table: /sound/….mp3
+    private static func sound(_ path: String) -> Data? {
+        guard path.range(of: #"^/sound/[a-z0-9-]+\.mp3$"#, options: .regularExpression) != nil, let file = Bundle.main.url(forResource: String(path.dropFirst(7).dropLast(4)), withExtension: "mp3", subdirectory: "sound") else { return nil }
+        return try? Data(contentsOf: file, options: .mappedIfSafe)
+    }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         guard message.webView === web, let a = message.body as? [Any], let what = a.first as? String else { return }

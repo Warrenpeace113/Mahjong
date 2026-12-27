@@ -38,9 +38,9 @@ const PARTS = {
     await click(p, '#p-main [data-open=dHelp]'); assert(await p.evaluate(() => document.querySelector('#dHelp').open)); await click(p, '#dHelp [data-close]');
   },
   async keys() { // without touching the screen
-    const p = await phone({ prefs: { sound: false, name: 'Ana', calm: true }, stats: {} }, { W: 1200, H: 800 }), on = () => p.evaluate(() => { const e = document.activeElement; return e.id || e.dataset.go || e.dataset.back !== undefined && 'back' || e.tagName; });
+    const p = await phone({ prefs: { sound: false, name: 'Ana', calm: true }, stats: {} }, { W: 1200, H: 800 }), on = () => p.evaluate(() => { const e = document.activeElement; return e.id || e.dataset.go || e.dataset.back !== undefined && 'back' || e.dataset.mute !== undefined && 'mute' || e.dataset.open || e.tagName; });
     for (let i = 0; i < 5 && await on() !== 'bPlay'; i++) await p.keyboard.press('Tab'); assert.strictEqual(await on(), 'bPlay'); await p.keyboard.press('Enter'); await wait(150); assert.strictEqual(await at(p), 'main');
-    const order = []; for (let i = 0; i < 7; i++) { await p.keyboard.press('Tab'); order.push(await on()); } assert.deepStrictEqual(order, ['bMe', 'BUTTON', 'solo', 'multi', 'cards', 'looks', 'set']); for (let i = 0; i < 4; i++) await p.keyboard.press('Shift+Tab'); assert.strictEqual(await on(), 'solo');
+    const order = []; for (let i = 0; i < 8; i++) { await p.keyboard.press('Tab'); order.push(await on()); } assert.deepStrictEqual(order, ['bMe', 'mute', 'dHelp', 'solo', 'multi', 'cards', 'looks', 'set']); for (let i = 0; i < 4; i++) await p.keyboard.press('Shift+Tab'); assert.strictEqual(await on(), 'solo');
     await p.keyboard.press('Enter'); await wait(150); assert.strictEqual(await at(p), 'solo'); await p.keyboard.press('Tab'); assert.strictEqual(await on(), 'm-seats-4'); await p.keyboard.press('ArrowRight'); await wait(60); assert.strictEqual((await saved(p)).prefs.seats, 3); await p.keyboard.press('ArrowRight'); await wait(60); assert.strictEqual((await saved(p)).prefs.seats, 2); assert(await seen(p, '#gRival'));
     await p.keyboard.press('Shift+Tab'); assert.strictEqual(await on(), 'back'); await p.keyboard.press('Space'); await wait(150); assert.strictEqual(await at(p), 'main'); assert.strictEqual(await on(), 'solo'); console.log('ok  all of it by keyboard');
   },

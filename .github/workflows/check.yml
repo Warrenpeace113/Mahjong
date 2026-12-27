@@ -2,7 +2,7 @@ name: Try it out
 
 # Runs the app on Android emulators and simulated iPhones and plays over the real relays. Start it by hand under Actions, or
 # push to "check", or to "check-" and any name to have several going at once. A push only tries the newest Android. With [both] in its message it tries an older one, too, and with
-# [relays] the relays. [android: some steps of check/device.js] only does these. With [webkit] it runs the page's own checks in the engine that iPhones have, and with [iphone] or
+# [relays] the relays. [android: some steps of check/device.js] only does these. With [webkit] or [webkit: some of them] it runs the page's own checks in the engine that iPhones have, and with [iphone] or
 # [iphone: some steps of check/iphone.js] the app on simulated iPhones, with [iphone18: ...] on one with iOS 18. These alone
 # leave Android out, unless it says [android] as well. [depot] tries the way updates take through GitHub's packages, and puts
 # the newest release there. A Mac costs ten times as much as the others, so it only runs when
@@ -144,7 +144,11 @@ jobs:
         with:
           node-version: '22'
       - name: The page's checks in WebKit
-        run: check/webkit.sh out ${{ matrix.playwright }}
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          export CHECKS="$(printf '%s' "$MESSAGE" | sed -n 's/.*\[webkit: *\([a-z ]*\)\].*/\1/p' | head -1)"
+          check/webkit.sh out ${{ matrix.playwright }}
       - name: Keep the pictures and notes
         if: always()
         env:
