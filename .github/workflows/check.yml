@@ -5,7 +5,8 @@ name: Try it out
 # [relays] the relays. [android: some steps of check/device.js] only does these. With [webkit] or [webkit: some of them] it runs the page's own checks in the engine that iPhones have, and with [iphone] or
 # [iphone: some steps of check/iphone.js] the app on simulated iPhones, with [iphone18: ...] on one with iOS 18. These alone
 # leave Android out, unless it says [android] as well. [depot] tries the way updates take, with a stand-in for GitHub
-# and then with GitHub itself. [android: github] lets an old copy of the app update itself from GitHub. A Mac costs ten times as much as the others, so it only runs when
+# and then with GitHub itself. [android: github] lets the release before the newest update itself from GitHub,
+# [android: signed] tries an update signed with the real key on the newest release, and [keys] whether every Android from 8 on goes along with a change of keys. A Mac costs ten times as much as the others, so it only runs when
 # asked for.
 # Pictures and notes end up in branches named results-…
 on:
@@ -22,9 +23,9 @@ concurrency:
 
 jobs:
   phone:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[android') || !contains(github.event.head_commit.message, '[iphone') && !contains(github.event.head_commit.message, '[webkit') && !contains(github.event.head_commit.message, '[depot')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[android') || !contains(github.event.head_commit.message, '[iphone') && !contains(github.event.head_commit.message, '[webkit') && !contains(github.event.head_commit.message, '[depot') && !contains(github.event.head_commit.message, '[keys')
     runs-on: ubuntu-latest
-    timeout-minutes: 28
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -44,22 +45,32 @@ jobs:
       - name: Build
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 game/build.py
           cp game/dist/app.html app/src/main/assets/index.html
-          # two newer copies of the app, for the step update, and one signed by somebody else
+          mkdir -p check/new; COPY=app/build/outputs/apk/debug/app-debug.apk
+          released() { curl -fsSL -o "$2" "$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq "[.[] | select(.draft | not)][$1].assets[] | select(.name == \"Mahjong.apk\").browser_download_url")"; } # 0 is the newest
+          # for the step update: a copy of the newest release, two newer ones with another key that is made up here, and three that must not get in
           if ! grep -q '\[android:' <<< "$MESSAGE" || grep -q '\[android:[a-z ]*update' <<< "$MESSAGE"; then
-            mkdir -p check/new
-            BUILD=900000 gradle assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk check/new/newer.apk
-            BUILD=900001 gradle assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk check/new/newest.apk
+            check/key.sh /tmp/made; check/key.sh /tmp/heir; sign() { SIGNING_KEY=$(cat "/tmp/$1.hex") CERT=/tmp/$1.pem app/sign.sh $COPY "check/new/$2.apk"; }
+            LAST=$(git ls-remote --tags origin 'v*' | grep -v '{}' | sed 's/.*refs.tags.//' | sort -t- -k2 -n | tail -1); echo "The newest release is $LAST"
+            git fetch -q --depth 1 origin tag "$LAST"; git worktree add -q /tmp/before "$LAST"
+            (cd /tmp/before && python3 game/build.py && cp game/dist/app.html app/src/main/assets/index.html && BUILD=${LAST##*-} gradle assembleDebug); cp /tmp/before/$COPY check/new/before.apk
+            BUILD=900000 gradle assembleDebug; sign made newer
+            BUILD=900001 gradle assembleDebug; sign made newest; sign heir heir; cp $COPY check/new/leaked.apk
             keytool -genkeypair -keystore /tmp/other.jks -storepass stranger -alias other -keyalg RSA -keysize 2048 -validity 999 -dname CN=Somebody
-            $(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/apksigner sign --ks /tmp/other.jks --ks-pass pass:stranger --out check/new/stranger.apk check/new/newest.apk
+            $(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner sign --ks /tmp/other.jks --ks-pass pass:stranger --out check/new/stranger.apk $COPY
           fi
-          if grep -q '\[android:[a-z ]*github' <<< "$MESSAGE"; then # an old copy of the app, as people have it
-            mkdir -p check/new && BUILD=1 gradle assembleRelease && cp app/build/outputs/apk/release/app-release.apk check/new/old.apk
-          fi
+          if grep -q '\[android:[a-z ]*github' <<< "$MESSAGE"; then released 1 check/new/old.apk; fi
+          if grep -q '\[android:[a-z ]*signed' <<< "$MESSAGE"; then released 0 check/new/now.apk; fi
           gradle assembleRelease assembleDebug assembleTwin --no-daemon --stacktrace
           (cd game && npm ci --no-audit --no-fund)
+      - name: Sign it the way a release is signed
+        if: contains(github.event.head_commit.message, ' signed')
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: app/sign.sh app/build/outputs/apk/release/app-release.apk check/new/signed.apk
       - name: Let the emulator use the processor directly
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -78,6 +89,57 @@ jobs:
           mkdir -p out && cp app/build/outputs/apk/release/app-release.apk out/Mahjong.apk || true
           cd out && git init -q -b results && git add -A && git -c user.name=check -c user.email=check@localhost commit -qm "${{ github.sha }}" --allow-empty
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/results-api${{ matrix.api }}
+
+  copies: # five copies of the app for the job after this one (see check/keys.sh)
+    if: contains(github.event.head_commit.message, '[keys')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build and sign them
+        run: |
+          mkdir -p check/keys; COPY=app/build/outputs/apk/debug/app-debug.apk; check/key.sh /tmp/made; check/key.sh /tmp/stranger
+          sign() { SIGNING_KEY=$(cat "/tmp/$1.hex") CERT=/tmp/$1.pem app/sign.sh $COPY "check/keys/$2.apk"; }
+          BUILD=1 gradle assembleDebug; cp $COPY check/keys/1.apk
+          BUILD=2 gradle assembleDebug; sign made 2
+          BUILD=3 gradle assembleDebug; cp $COPY check/keys/3.apk
+          BUILD=4 gradle assembleDebug; sign made 4
+          BUILD=5 gradle assembleDebug; sign stranger 5
+          for i in 1 2 3 4 5; do echo "== $i"; $(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner verify -v --print-certs check/keys/$i.apk | grep -E "^Verified|SHA-256|DN" | grep -v "false\|public key"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keys
+          path: check/keys
+          retention-days: 1
+
+  keys:
+    needs: copies
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [26, 28, 29, 30, 31, 33, 34, 35, 36]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: keys
+          path: check/keys
+      - name: Let the emulator use the processor directly
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run it
+        run: check/emulator.sh ${{ matrix.api }} out keys
 
   relays:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[relays]')

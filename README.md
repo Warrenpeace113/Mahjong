@@ -19,6 +19,15 @@ Every push to `main` builds a new APK with GitHub Actions and puts it into a new
 
 Everyone who plays along on their own phone needs the app too. **Settings → Send the app to a friend** hands them the file, for example with Quick Share.
 
+## The signing key
+
+A phone only takes an update that is signed with the same key as the app it has. That key has two halves: the public one is `app/signing.pem`, and the private one is 64 letters and digits that GitHub keeps as the secret `SIGNING_KEY`. Without the secret, no new version for Android can be made.
+
+- **To put it there**, or to put it there again: in this repo, Settings → Secrets and variables → Actions → New repository secret, with the name `SIGNING_KEY` and the 64 letters and digits from your backup file.
+- **Keep the backup file, and keep it to yourself.** GitHub never shows a secret again. If the key is lost, no phone can update the app any more: everyone would have to remove it, install a new one and start from scratch.
+
+`app/mahjong.keystore` is the first key. It lay open in this repository, so since version 1.4.2 a phone with Android 9 or newer takes nothing that only has that one. It still vouches for the new key, and Android 8, which can't change keys, goes on with it.
+
 ## Get it onto iPhones
 
 The app runs on iPhones and iPads with iOS 16.4 or newer, which means the iPhone 8 and everything after it. But an iPhone only takes apps that Apple has signed. The way there is TestFlight, Apple's free app for trying out other people's apps: your friends install it from the App Store and open a link from you, and from then on every update comes by itself. Setting that up takes these steps, once:
@@ -71,5 +80,5 @@ Cards, profile, record, settings and the match you're in are kept on the phone, 
 - `game/src/tumble.js` draws the tiles that fall behind the title: on the phone's graphics chip, or by hand where there is none. `game/letters.py` makes the outlines of the letters on them.
 - `game/src/sound.js` makes everything you hear: it clacks the tiles, plays the music and mixes the room around the table. The files are in `game/sound`, and `game/src/sounds.json` says what is in them and what each set of tiles sounds like. `workshop/` holds the score of the music and the recipes for the rest, with all sources.
 - `game/icon/draw.js` draws the icons from the game's own joker.
-- `app/mahjong.keystore` signs every APK with the same key so updates install over each other.
+- `app/sign.sh` signs every APK with the same key, so updates install over each other (see [The signing key](#the-signing-key)).
 - **Actions → Try it out** runs the app on Android emulators and simulated iPhones and plays over the real relays. Pictures and notes end up in branches named `results-…`. The top of `.github/workflows/check.yml` says how to start each part.

@@ -87,14 +87,21 @@ final class Update {
         } catch (JSONException e) { /* only words */ }
     }
 
-    /** This app, newer, and signed with the same key. Android makes sure of that as well, but would only say that it can't be installed. */
+    /** This app, newer, and signed with the same key or its successor (app/sign.sh). Android makes sure of that as well, but would only say
+        that it can't be installed. */
     @SuppressWarnings("deprecation")
     private boolean genuine(File f) throws PackageManager.NameNotFoundException {
         PackageManager m = at.getPackageManager();
-        PackageInfo its = m.getPackageArchiveInfo(f.getPath(), PackageManager.GET_SIGNATURES), our = m.getPackageInfo(at.getPackageName(), PackageManager.GET_SIGNATURES);
+        boolean now = Build.VERSION.SDK_INT >= 28;          // before that there are no successors
+        int whose = PackageManager.GET_SIGNATURES | (now ? PackageManager.GET_SIGNING_CERTIFICATES : 0);
+        PackageInfo its = m.getPackageArchiveInfo(f.getPath(), whose), our = m.getPackageInfo(at.getPackageName(), whose);
         if (its == null || !our.packageName.equals(its.packageName) || build(its) <= build(our)) return false;
         Signature[] a = its.signatures, b = our.signatures;
-        return a == null || a.length == 0 || new HashSet<>(Arrays.asList(a)).equals(new HashSet<>(Arrays.asList(b))); // some phones don't say whose a file is
+        if (now && its.signingInfo != null && our.signingInfo != null) {
+            a = its.signingInfo.getSigningCertificateHistory(); // the file's own key and all that vouch for it
+            b = our.signingInfo.getApkContentsSigners();        // the one this app has
+        }
+        return a == null || a.length == 0 || new HashSet<>(Arrays.asList(a)).containsAll(Arrays.asList(b)); // some phones don't say whose a file is
     }
 
     @SuppressWarnings("deprecation")

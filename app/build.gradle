@@ -16,7 +16,7 @@ android {
         versionName "${rootProject.file('VERSION').text.trim()} (${new Date().format('d MMM yyyy')})"
     }
 
-    // A fixed key so every build can update the app already on your phone.
+    // The first key. A release then gets its successor from sign.sh, copies for a test stay with this one.
     signingConfigs {
         release {
             storeFile file('mahjong.keystore')

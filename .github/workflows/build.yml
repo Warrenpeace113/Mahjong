@@ -34,8 +34,12 @@ jobs:
         run: |
           export BUILD=$(( ($(date +%s) - 1767225600) / 60 )) # the minutes since the start of 2026, see app/build.gradle
           gradle assembleRelease --no-daemon --stacktrace
-          cp app/build/outputs/apk/release/app-release.apk Mahjong.apk
           echo "BUILD=$BUILD" >> "$GITHUB_ENV"
+
+      - name: Sign it
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: app/sign.sh app/build/outputs/apk/release/app-release.apk Mahjong.apk
 
       - uses: actions/upload-artifact@v4
         with:
