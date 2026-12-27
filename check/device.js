@@ -136,7 +136,7 @@ const steps = {
     const ok = await see(/^Update$/i, 60000, 'Android to ask about the update'); await shot('41-update', 4); tapNode(ok[ok.length - 1]); const opens = await see(/^Open$/i, 120000, 'the update to be installed'); assert(num() > old, String(num())); tapNode(opens[opens.length - 1]); await wait(9000); assert.strictEqual(front(), APP); await shot('42-after', 4); say(`ok  ${old} became ${num()}, ${sh(`dumpsys package ${APP} | grep -m1 versionName`).trim()}, straight from GitHub`);
   },
   async menus() { // every tile of the main menu turns over and back. (Once, a mask on the screens behind them froze Android 16's emulator for good)
-    const p = steps.one; adb('install', '-r', `${APK}/debug/app-debug.apk`); sh('pm clear ' + APP + '.one'); if (p) p.close(); start(APP + '.one'); const q = steps.one = await page(APP + '.one'); await q.until(() => document.readyState === 'complete' && typeof App !== 'undefined' && !document.querySelector('#home').hidden, 20000, 'the title screen'); await go(q, 'main', true);
+    const p = steps.one; adb('install', '-r', '-d', `${APK}/debug/app-debug.apk`); sh('pm clear ' + APP + '.one'); if (p) p.close(); start(APP + '.one'); const q = steps.one = await page(APP + '.one'); await q.until(() => document.readyState === 'complete' && typeof App !== 'undefined' && !document.querySelector('#home').hidden, 20000, 'the title screen'); await go(q, 'main', true);
     for (const id of ['solo', 'multi', 'cards', 'looks', 'set', 'me']) { await go(q, id, true); await shot('17-' + id, 4); key(4); await there(q, 'main'); await wait(600); } say('ok  every tile turned over and back');
   },
 };
