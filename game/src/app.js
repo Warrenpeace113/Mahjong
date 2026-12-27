@@ -170,7 +170,7 @@ const App = (() => {
     copy: async t => phone ? phone.copy(t) : navigator.clipboard.writeText(t), paste: () => ask('paste') || '', share: t => phone ? phone.share(t) : navigator.share && navigator.share({ text: t }).catch(() => {}),
     look: (top, bottom) => tell('look', top, bottom), guard: (top, bottom) => tell('guard', top, bottom), awake: on => tell('awake', on),
     picture: snap => ask('picture', !!snap), pictures: f => { pictured = f; }, gotPicture: t => pictured(t), // a photo of yourself, from the camera or chosen. It comes as data:, or as a word on what went wrong
-    /* A newer version of the app, from GitHub (Update.java). It says how things stand: lost, same, new, loading, ready or bad. iPhones get theirs from TestFlight */
+    /* A newer version of the app, from GitHub (Update.java). It says how things stand: lost, shut, same, new, loading, ready or bad. iPhones get theirs from TestFlight */
     updates: !apple && !!(phone && phone.check), check: () => ask('check'), update: () => ask('update'), mayInstall: () => ask('mayInstall') !== false, onNew: f => { newer = f; }, fromStore: x => newer(x),
     send: () => ask('send'), link: () => apple ? ask('link') || '' : '', // this app: on Android as a file, on an iPhone as a link, if there is one
     fromWifi: t => hear(t, 'wifi'), onWifi: on => { wifi = !!on; settle(); }, onBarred: on => { barred = !!on; changed(); }, // barred: the iPhone's settings keep the game from finding others nearby

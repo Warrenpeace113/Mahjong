@@ -4,8 +4,8 @@ name: Try it out
 # push to "check", or to "check-" and any name to have several going at once. A push only tries the newest Android. With [both] in its message it tries an older one, too, and with
 # [relays] the relays. [android: some steps of check/device.js] only does these. With [webkit] or [webkit: some of them] it runs the page's own checks in the engine that iPhones have, and with [iphone] or
 # [iphone: some steps of check/iphone.js] the app on simulated iPhones, with [iphone18: ...] on one with iOS 18. These alone
-# leave Android out, unless it says [android] as well. [depot] tries the way updates take through GitHub's packages, and puts
-# the newest release there. A Mac costs ten times as much as the others, so it only runs when
+# leave Android out, unless it says [android] as well. [depot] tries the way updates take, with a stand-in for GitHub
+# and then with GitHub itself. [android: github] lets an old copy of the app update itself from GitHub. A Mac costs ten times as much as the others, so it only runs when
 # asked for.
 # Pictures and notes end up in branches named results-…
 on:
@@ -54,6 +54,9 @@ jobs:
             BUILD=900001 gradle assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk check/new/newest.apk
             keytool -genkeypair -keystore /tmp/other.jks -storepass stranger -alias other -keyalg RSA -keysize 2048 -validity 999 -dname CN=Somebody
             $(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/apksigner sign --ks /tmp/other.jks --ks-pass pass:stranger --out check/new/stranger.apk check/new/newest.apk
+          fi
+          if grep -q '\[android:[a-z ]*github' <<< "$MESSAGE"; then # an old copy of the app, as people have it
+            mkdir -p check/new && BUILD=1 gradle assembleRelease && cp app/build/outputs/apk/release/app-release.apk check/new/old.apk
           fi
           gradle assembleRelease assembleDebug assembleTwin --no-daemon --stacktrace
           (cd game && npm ci --no-audit --no-fund)
@@ -113,7 +116,6 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      packages: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -122,10 +124,7 @@ jobs:
           java-version: '17'
       - name: Read a stand-in, the way the app does
         run: check/depot.sh
-      - name: Put the newest release into the package, and read it back like a stranger
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TOKEN: ${{ github.token }}
+      - name: Look at GitHub the way a phone does, without any key
         run: check/depot.sh real
 
   webkit:

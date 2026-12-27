@@ -6,13 +6,16 @@ Both apps show the same page, so whatever changes in the game changes in both. N
 
 ## Install on an Android phone
 
-Every push to `main` builds a new APK with GitHub Actions and attaches it to the **latest** release.
+Every push to `main` builds a new APK with GitHub Actions and puts it into a new release.
 
-1. On your phone, open **Releases → latest** in this repo and download `Mahjong.apk`.
+1. On your phone, open [the newest release](https://github.com/Warrenpeace113/Mahjong/releases/latest) and download `Mahjong.apk`.
 2. Open the file. If Android asks, allow your browser to install unknown apps.
-3. From version 1.3 on, the app updates itself: when you open it, it looks for a new version here on GitHub and offers to install it. The first time, Android asks whether Mahjong may install apps. To get from an older version to 1.3, download the APK once more the same way. It installs over the old one and keeps your cards, your record and your match.
+3. From version 1.4.1 on, the app updates itself: when you open it, it looks for a new version here on GitHub and offers to install it. The first time, Android asks whether Mahjong may install apps. To get from an older version to 1.4.1, download the APK once more the same way. It installs over the old one and keeps your cards, your record and your match.
 
-**So that the app can see new versions**, the package they lie in has to be public, once. This repository stays private: only the finished app can be downloaded, not the code. Open the [package's settings](https://github.com/users/Warrenpeace113/packages/container/mahjong/settings), go to **Danger Zone → Change visibility**, choose **Public** and type `mahjong`. GitHub doesn't let you make it private again.
+**So that the app can see new versions**, anybody has to be able to see them. The app looks in two places, and one is enough:
+
+- **The releases here**, as long as this repository is public.
+- **The package `mahjong`**, if you make this repository private. It has to be made public by itself, once: open the [package's settings](https://github.com/users/Warrenpeace113/packages/container/mahjong/settings), go to **Danger Zone → Change visibility**, choose **Public** and type `mahjong`. Then people can download the finished app, but not see the code. GitHub doesn't let you make a package private again.
 
 Everyone who plays along on their own phone needs the app too. **Settings → Send the app to a friend** hands them the file, for example with Quick Share.
 
@@ -61,12 +64,12 @@ Cards, profile, record, settings and the match you're in are kept on the phone, 
 - `game/` is the game itself. `python3 game/build.py` puts it together as one page, `game/dist/app.html` (and `index.html`, the test version).
 - `VERSION` is the version of both apps. `NEWS` says what's new in it, for the offer to update: the version on the first line, then a line for each thing.
 - `app/src/main/assets/index.html` is that page inside both apps, with its sounds next to it. The build makes them fresh each time.
-- `app/` is the Android app. `MainActivity.java` shows the page on the whole screen. `Lan.java` connects phones on the same Wi-Fi. `Keep.java` saves the game's files. `Shelf.java` lets the camera hand over a picture for the profile, and other apps take this app to a friend. `Update.java` and `Depot.java` look for a new version, in the package on GitHub that `app/offer.js` fills with every release. The relays are in `game/src/app.js`.
+- `app/` is the Android app. `MainActivity.java` shows the page on the whole screen. `Lan.java` connects phones on the same Wi-Fi. `Keep.java` saves the game's files. `Shelf.java` lets the camera hand over a picture for the profile, and other apps take this app to a friend. `Update.java` and `Depot.java` look for a new version, in the newest release on GitHub or in the package. `app/offer.js` gets both ready. The relays are in `game/src/app.js`.
 - `ios/` is the iPhone app. `Game.swift` shows the page, and `phone.js` is what the page can ask it for. `Lan.swift` and `Keep.swift` do what the Java files of the same name do. `build.sh` builds it on a Mac and sends it to TestFlight, and `testflight.js` hands a new build to everyone who has the link.
 - `game/src/ui.js` is the table and everything around a match, `game/src/menus.js` and `menus.css` the menus, `game/src/faces.js` the pictures for the profile.
 - `game/src/art.js` draws the Classic tiles. Every other set is a file in `game/src/sets`, drawn with what is in `game/src/kit.js`: its name, its colors, its few drawings, and what drifts over the menus. `SHELVES` in `game/src/menus.js` puts the sets in order, and `TROPHIES` in `game/src/ui.js` says which of them have to be earned.
 - `game/src/tumble.js` draws the tiles that fall behind the title: on the phone's graphics chip, or by hand where there is none. `game/letters.py` makes the outlines of the letters on them.
 - `game/src/sound.js` makes everything you hear: it clacks the tiles, plays the music and mixes the room around the table. The files are in `game/sound`, and `game/src/sounds.json` says what is in them and what each set of tiles sounds like. `workshop/` holds the score of the music and the recipes for the rest, with all sources.
 - `game/icon/draw.js` draws the icons from the game's own joker.
-- `app/mahjong.keystore` signs every APK with the same key so updates install over each other. Keep this repo private.
+- `app/mahjong.keystore` signs every APK with the same key so updates install over each other.
 - **Actions → Try it out** runs the app on Android emulators and simulated iPhones and plays over the real relays. Pictures and notes end up in branches named `results-…`. The top of `.github/workflows/check.yml` says how to start each part.

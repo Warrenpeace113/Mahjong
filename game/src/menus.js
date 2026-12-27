@@ -351,7 +351,7 @@ ${grp('Touch and motion', `<div class="box">${App && !App.buzzes() ? '' : flip('
   function look4(now) { if (!App.updates) return; asking = !!now; lookedAt = Date.now(); App.check(); }
   App.onNew(x => {
     const s = x.state; if (s === 'new') { next = x; homeState(); if (asking || $('dNew').open) offer(true); else offer(); } else if (s === 'same') { next = null; homeState(); }
-    if (asking && (s === 'same' || s === 'lost')) { const e = $('checked'); if (e) e.textContent = s === 'same' ? 'You have the newest version.' : 'GitHub can’t be reached right now. Try again later.'; } if (['new', 'same', 'lost'].includes(s)) asking = false;
+    const say = { same: 'You have the newest version.', lost: 'GitHub can’t be reached right now. Check your internet.', shut: 'New versions are set to private on GitHub, so the app can’t see them.' }[s]; if (asking && say) { const e = $('checked'); if (e) e.textContent = say; } if (say || s === 'new') asking = false;
     if ($('dNew').open && ['loading', 'ready', 'bad'].includes(s)) drawNew(s, x.part);
   });
   /* On the title screen or the main menu, with nothing else open, and not again on the day someone said later */

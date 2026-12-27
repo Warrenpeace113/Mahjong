@@ -1,4 +1,4 @@
 <resources>
     <!-- For the tests: a stand-in for GitHub (check/depot.js) on the machine that the emulator runs on -->
-    <string name="depot" translatable="false">http://127.0.0.1:8099/warrenpeace113/mahjong</string>
+    <string name="depot" translatable="false">http://127.0.0.1:8099/Warrenpeace113/Mahjong/releases/latest/download http://127.0.0.1:8099/warrenpeace113/mahjong</string>
 </resources>

@@ -1,4 +1,4 @@
 <resources>
-    <!-- Where the app looks for new versions of itself -->
-    <string name="depot" translatable="false">https://ghcr.io/warrenpeace113/mahjong</string>
+    <!-- Where the app looks for new versions of itself: the newest release, and then the package. One of them has to be public (Depot.java) -->
+    <string name="depot" translatable="false">https://github.com/Warrenpeace113/Mahjong/releases/latest/download https://ghcr.io/warrenpeace113/mahjong</string>
 </resources>

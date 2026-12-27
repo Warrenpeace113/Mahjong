@@ -18,23 +18,31 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 /**
- * Where new versions of the app lie: the package that every release of this repository fills (app/offer.js). GitHub keeps packages
- * the way container images are kept: anyone may ask for a pass, with it for a list of what is in there, and then for the file.
+ * Where new versions of the app lie. Every release of this repository has the app and a note about it (offer.json), which anyone
+ * can read as long as the repository is public. The same app also goes into a package that can be public by itself (app/offer.js).
+ * GitHub keeps packages the way container images are kept: anyone may ask for a pass, with it for a list of what is in there, and
+ * then for the file. The app looks in one place after the other, so it's enough if one of them is open to everybody.
  * Nothing in here needs Android, so it can be tried without a phone, too.
  */
 final class Depot {
-    /** What the newest version is, and where its file can be found. */
+    /** What the newest version is, and which place has it. */
     static final class Offer {
         final long build, size;
-        final String version, news, digest;
+        final String version, news, digest, at;
 
-        Offer(long build, String version, String news, String digest, long size) {
+        Offer(long build, String version, String news, String digest, long size, String at) {
             this.build = build;
             this.version = version;
             this.news = news;
             this.digest = digest;
             this.size = size;
+            this.at = at;
         }
+    }
+
+    /** GitHub answers, but there is nothing that this app may see. */
+    static final class Shut extends IOException {
+        Shut(String why) { super(why); }
     }
 
     interface Part { void done(int percent); }
@@ -44,31 +52,58 @@ final class Depot {
     private static final int WAIT = 15000;                  // for an answer, in ms
     private static final long MOST = 100L << 20;            // no version of this app is larger
 
-    private final String home, name;                        // https://ghcr.io and warrenpeace113/mahjong
+    private final String[] places;                          // .../releases/latest/download or a package, like https://ghcr.io/owner/name
 
-    Depot(String where) {
-        int at = where.indexOf('/', where.indexOf("//") + 2);
-        home = where.substring(0, at);
-        name = where.substring(at + 1);
-    }
+    /** The places to look at, one after the other, with a space in between. */
+    Depot(String where) { places = where.trim().split("\\s+"); }
 
     /** What is there now. */
-    Offer latest() throws IOException, JSONException {
-        JSONObject list = new JSONObject(text(open("/v2/" + name + "/manifests/latest", LIST, pass())));
+    Offer latest() throws IOException {
+        StringBuilder why = new StringBuilder();
+        boolean shut = true;
+        for (String at : places) {
+            try {
+                return release(at) ? noted(at) : listed(at);
+            } catch (Exception e) {                      // then the next one
+                shut &= e instanceof Shut;
+                why.append(why.length() > 0 ? "; " : "").append(e.getMessage());
+            }
+        }
+        throw shut ? new Shut(why.toString()) : new IOException(why.toString());
+    }
+
+    private static boolean release(String at) { return at.contains("/releases/"); }
+
+    /** In a release: a note next to the app. */
+    private Offer noted(String at) throws IOException, JSONException {
+        JSONObject note = new JSONObject(text(open(at + "/offer.json", "*/*", null)));
+        return new Offer(note.getLong("build"), note.getString("version"), note.optString("news"), sound(note.getString("digest")), note.getLong("size"), at);
+    }
+
+    /** In a package: the list of what is in it. */
+    private Offer listed(String at) throws IOException, JSONException {
+        JSONObject list = new JSONObject(text(open(home(at) + "/v2/" + name(at) + "/manifests/latest", LIST, pass(at))));
         JSONObject notes = list.getJSONObject("annotations"), file = null;
         JSONArray l = list.getJSONArray("layers");
         for (int i = 0; i < l.length() && file == null; i++) if (APK.equals(l.getJSONObject(i).optString("mediaType"))) file = l.getJSONObject(i);
         if (file == null) throw new IOException("no app in there");
-        String digest = file.getString("digest");
-        if (!digest.matches("sha256:[0-9a-f]{64}")) throw new IOException("a digest that can't be checked");
-        return new Offer(Long.parseLong(notes.getString("build")), notes.getString("version"), notes.optString("news"), digest, file.getLong("size"));
+        return new Offer(Long.parseLong(notes.getString("build")), notes.getString("version"), notes.optString("news"), sound(file.getString("digest")), file.getLong("size"), at);
     }
+
+    private static String sound(String digest) throws IOException {
+        if (!digest.matches("sha256:[0-9a-f]{64}")) throw new IOException("a digest that can't be checked");
+        return digest;
+    }
+
+    private static String home(String at) { return at.substring(0, at.indexOf('/', at.indexOf("//") + 2)); }
+
+    private static String name(String at) { return at.substring(home(at).length() + 1); }
 
     /** Gets the file. It's only there under this name once all of it has come and is what it should be. */
     void fetch(Offer offer, File to, Part part) throws IOException, JSONException {
         if (offer.size <= 0 || offer.size > MOST) throw new IOException("not the size of an app");
         File half = new File(to.getPath() + ".part");
-        HttpURLConnection c = open("/v2/" + name + "/blobs/" + offer.digest, "*/*", pass());
+        HttpURLConnection c = release(offer.at) ? open(offer.at + "/Mahjong.apk", "*/*", null) : open(home(offer.at) + "/v2/" + name(offer.at) + "/blobs/" + offer.digest, "*/*", pass(offer.at));
         try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(half)) {
             byte[] b = new byte[1 << 15];
             long n = 0;
@@ -107,13 +142,13 @@ final class Depot {
     }
 
     /** A pass that lets anyone read what is public. */
-    private String pass() throws IOException, JSONException {
-        return new JSONObject(text(open("/token?service=" + new URL(home).getHost() + "&scope=repository:" + name + ":pull", "application/json", null))).getString("token");
+    private String pass(String at) throws IOException, JSONException {
+        return new JSONObject(text(open(home(at) + "/token?service=" + new URL(at).getHost() + "&scope=repository:" + name(at) + ":pull", "application/json", null))).getString("token");
     }
 
     /** Files lie on another machine: GitHub says where, and there the pass must not come along. */
-    private HttpURLConnection open(String path, String what, String pass) throws IOException {
-        URL at = new URL(home + path);
+    private HttpURLConnection open(String from, String what, String pass) throws IOException {
+        URL at = new URL(from);
         for (int i = 0; i < 5; i++) {
             HttpURLConnection c = (HttpURLConnection) at.openConnection();
             c.setInstanceFollowRedirects(false);
@@ -127,9 +162,10 @@ final class Depot {
             if (code == 200) return c;
             String to = c.getHeaderField("Location");
             c.disconnect();
-            if (code < 300 || code > 399 || to == null) throw new IOException(path + " says " + code);
+            if (code == 401 || code == 403 || code == 404) throw new Shut(from + " says " + code);
+            if (code < 300 || code > 399 || to == null) throw new IOException(from + " says " + code);
             at = new URL(at, to);
-            if (home.startsWith("https:") && !"https".equals(at.getProtocol())) throw new IOException("sent somewhere that isn't safe");
+            if (from.startsWith("https:") && !"https".equals(at.getProtocol())) throw new IOException("sent somewhere that isn't safe");
         }
         throw new IOException("sent around in circles");
     }

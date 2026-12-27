@@ -46,12 +46,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete latest --yes --cleanup-tag || true
-          gh release create latest Mahjong.apk \
-            --title "Mahjong $(cat VERSION) (build ${{ github.run_number }})" \
-            --notes "$(printf '%s\n\nOn your Android phone, download Mahjong.apk and open it to install or update. From version 1.3 on, the app finds new versions by itself. How it gets onto iPhones is in README.md.' "$([ "$(head -1 NEWS)" = "$(cat VERSION)" ] && tail -n +2 NEWS | sed 's/^/- /')")"
+          # the app reads the note (Depot.java). Every release has a name of its own: GitHub never lets one be used twice
+          node app/offer.js note Mahjong.apk "$BUILD" "$(cat VERSION)" > offer.json
+          gh release create "v$(cat VERSION)-$BUILD" Mahjong.apk offer.json --latest --target "$GITHUB_SHA" \
+            --title "Mahjong $(cat VERSION)" \
+            --notes "$(printf '%s\n\nOn your Android phone, download Mahjong.apk and open it to install or update. From then on, the app finds new versions by itself. How it gets onto iPhones is in README.md.' "$([ "$(head -1 NEWS)" = "$(cat VERSION)" ] && tail -n +2 NEWS | sed 's/^/- /')")"
 
-      - name: Put it where the app looks for new versions
+      - name: Put it into the package as well, where the app looks if this repository isn't public
         env:
           TOKEN: ${{ github.token }}
         run: node app/offer.js Mahjong.apk "$BUILD" "$(cat VERSION)"

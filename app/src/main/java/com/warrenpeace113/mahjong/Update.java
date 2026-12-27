@@ -24,7 +24,7 @@ import java.util.concurrent.Executors;
  * says so, and once you've said yes, the file is fetched, looked over and handed to Android, which asks you and installs it.
  */
 final class Update {
-    /** How things stand, for the page: lost (no way to tell), same, new, loading, ready or bad. */
+    /** How things stand, for the page: lost (no way to tell), shut (GitHub keeps new versions to itself), same, new, loading, ready or bad. */
     interface Ear { void said(String json); }
 
     private final Context at;
@@ -49,7 +49,7 @@ final class Update {
                 say(offer == null ? "same" : "new", offer);
             } catch (Exception e) {
                 Log.i("Mahjong", "no word on updates: " + e);
-                say("lost", null);
+                say(e instanceof Depot.Shut ? "shut" : "lost", null);
             }
         });
     }
