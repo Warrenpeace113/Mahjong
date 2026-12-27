@@ -6,7 +6,8 @@ name: Try it out
 # [iphone: some steps of check/iphone.js] the app on simulated iPhones, with [iphone18: ...] on one with iOS 18. These alone
 # leave Android out, unless it says [android] as well. [depot] tries the way updates take, with a stand-in for GitHub
 # and then with GitHub itself. [android: github] lets the release before the newest update itself from GitHub,
-# [android: signed] tries an update signed with the real key on the newest release, and [keys] whether every Android from 8 on goes along with a change of keys. A Mac costs ten times as much as the others, so it only runs when
+# [android: signed] tries an update signed with the real key on the newest release, and [keys] whether every Android from 8 on goes along with a change of keys. [key] only
+# tells whether the secret SIGNING_KEY is there and the right one. A Mac costs ten times as much as the others, so it only runs when
 # asked for.
 # Pictures and notes end up in branches named results-…
 on:
@@ -23,7 +24,7 @@ concurrency:
 
 jobs:
   phone:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[android') || !contains(github.event.head_commit.message, '[iphone') && !contains(github.event.head_commit.message, '[webkit') && !contains(github.event.head_commit.message, '[depot') && !contains(github.event.head_commit.message, '[keys')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[android') || !contains(github.event.head_commit.message, '[iphone') && !contains(github.event.head_commit.message, '[webkit') && !contains(github.event.head_commit.message, '[depot') && !contains(github.event.head_commit.message, '[key')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -89,6 +90,21 @@ jobs:
           mkdir -p out && cp app/build/outputs/apk/release/app-release.apk out/Mahjong.apk || true
           cd out && git init -q -b results && git add -A && git -c user.name=check -c user.email=check@localhost commit -qm "${{ github.sha }}" --allow-empty
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/results-api${{ matrix.api }}
+
+  key:
+    if: contains(github.event.head_commit.message, '[key]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is it there, and is it the right one?
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          VARIABLE: ${{ vars.SIGNING_KEY != '' }}
+          OTHER_NAME: ${{ secrets.SIGNINGKEY != '' || secrets.SIGNING != '' || secrets.KEY != '' || secrets.MAHJONG != '' || secrets.MAHJONG_KEY != '' || secrets.MAHJONG_SIGNING_KEY != '' }}
+        run: |
+          echo "Saved as a variable instead of a secret: $VARIABLE. Under a name that is a little different: $OTHER_NAME."
+          app/sign.sh
 
   copies: # five copies of the app for the job after this one (see check/keys.sh)
     if: contains(github.event.head_commit.message, '[keys')
