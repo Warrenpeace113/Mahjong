@@ -111,7 +111,7 @@ final class Update {
         time, Android may only bring back the screen where you allowed that.) */
     private void install() {
         Uri app = Shelf.uri(at, Shelf.NEW);
-        Intent i = new Intent(Intent.ACTION_VIEW).setDataAndType(app, Depot.APK).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        Intent i = new Intent(Intent.ACTION_VIEW).setDataAndType(app, Shelf.APK).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         i.setClipData(ClipData.newRawUri(Shelf.NEW, app));
         at.startActivity(i);
     }

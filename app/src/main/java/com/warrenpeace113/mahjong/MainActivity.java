@@ -9,11 +9,17 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorFilter;
 import android.graphics.ImageDecoder;
+import android.graphics.Insets;
 import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.media.AudioManager;
 import android.media.ExifInterface;
 import android.net.ConnectivityManager;
@@ -32,6 +38,7 @@ import android.util.Base64;
 import android.view.DisplayCutout;
 import android.view.View;
 import android.view.Window;
+import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
@@ -41,6 +48,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.window.OnBackInvokedDispatcher;
 
 import org.json.JSONObject;
 
@@ -64,7 +72,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private Keep keep;
     private Lan lan;
-    private Update update;
+    private Outlet outlet;
+    private Bars bars;                                                   // the colors under the phone's own bars, where Android leaves them to the app
     private ConnectivityManager net;
     private ClipboardManager clip;
     private WifiManager.MulticastLock hearing;
@@ -106,7 +115,7 @@ public class MainActivity extends Activity {
                 if (n != null) n.bindSocket(s);
             }
         });
-        update = new Update(this, getString(R.string.depot), x -> tell("fromStore", x));
+        outlet = new Outlet(this, this::tell);
         WifiManager w = (WifiManager) getApplicationContext().getSystemService(WIFI_SERVICE);
         if (w != null) {
             hearing = w.createMulticastLock("mahjong"); // without it, a phone may not notice calls meant for everyone
@@ -117,13 +126,23 @@ public class MainActivity extends Activity {
             WindowManager.LayoutParams p = getWindow().getAttributes();
             p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             getWindow().setAttributes(p);
+            boolean all = Build.VERSION.SDK_INT >= 35 && getApplicationInfo().targetSdkVersion >= 35; // from here on, apps always get the whole screen, with the bars and the keyboard on top of them
+            if (all) frame.setBackground(bars = new Bars());
             frame.setOnApplyWindowInsetsListener((v, in) -> {
+                if (all) {
+                    Insets i = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()), k = in.getInsets(WindowInsets.Type.ime());
+                    bars.low = i.bottom;
+                    bars.invalidateSelf();
+                    v.setPadding(i.left, i.top, i.right, Math.max(i.bottom, k.bottom));
+                    return in;
+                }
                 DisplayCutout c = in.getDisplayCutout();
                 v.setPadding(c == null ? 0 : c.getSafeInsetLeft(), 0, c == null ? 0 : c.getSafeInsetRight(), 0);
                 return in;
             });
         }
         setContentView(frame);
+        if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);
         int table = looks.getInt("table", Color.parseColor("#8c2147"));
         paint(table, table);
         show();
@@ -248,28 +267,33 @@ public class MainActivity extends Activity {
             main.post(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null)));
         }
 
-        /** Send the app itself: a friend with an Android phone opens the file to install it. */
+        /** Send the app to a friend: as a file, or as a link to its page in the store. */
         @JavascriptInterface
-        public void send() {
-            main.post(() -> {
-                Uri app = Shelf.uri(MainActivity.this, Shelf.APP);
-                Intent i = new Intent(Intent.ACTION_SEND).setType("application/vnd.android.package-archive").putExtra(Intent.EXTRA_STREAM, app).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                i.setClipData(ClipData.newRawUri(Shelf.APP, app));
-                startActivity(Intent.createChooser(i, null));
-            });
-        }
+        public void send() { main.post(() -> startActivity(Intent.createChooser(outlet.gift(), null))); }
+
+        /** Where this app comes from: github or play. */
+        @JavascriptInterface
+        public String store() { return Outlet.NAME; }
+
+        /** Its page in the store, if it has one. */
+        @JavascriptInterface
+        public String link() { return outlet.link(); }
 
         /** Is there a newer version of the app? The answer comes through App.fromStore, and so does how far it is with update. */
         @JavascriptInterface
-        public void check() { update.look(); }
+        public void check() { outlet.check(); }
 
         /** Get the newer version and install it. */
         @JavascriptInterface
-        public void update() { update.get(); }
+        public void update() { outlet.update(); }
 
         /** Whether Android lets this app install one, or will ask first. */
         @JavascriptInterface
-        public boolean mayInstall() { return getPackageManager().canRequestPackageInstalls(); }
+        public boolean mayInstall() { return outlet.mayInstall(); }
+
+        /** What the shop in the game wants from the store: goods, buy or restore. The answer comes through App.fromShop. */
+        @JavascriptInterface
+        public void shop(String what, String x) { outlet.shop(what, x); }
 
         /** A picture for the profile, from the camera or from the ones on the phone. It comes back through App.gotPicture. */
         @JavascriptInterface
@@ -388,7 +412,12 @@ public class MainActivity extends Activity {
     private void paint(int top, int bottom) {
         Window w = getWindow();
         w.setBackgroundDrawable(new ColorDrawable(top));
-        frame.setBackgroundColor(top);
+        if (bars == null) frame.setBackgroundColor(top);
+        else {
+            bars.top = top;
+            bars.bottom = bottom;
+            bars.invalidateSelf();
+        }
         w.setStatusBarColor(top);
         w.setNavigationBarColor(bottom);
         if (Build.VERSION.SDK_INT >= 29) w.setNavigationBarContrastEnforced(false);
@@ -396,6 +425,31 @@ public class MainActivity extends Activity {
         int dark = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR, below = View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR; // dark signs on a light bar
         int f = v.getSystemUiVisibility() & ~dark & ~below;
         v.setSystemUiVisibility(f | (Color.luminance(top) > .3 ? dark : 0) | (Color.luminance(bottom) > .3 ? below : 0));
+    }
+
+    /** Behind everything: the table's color, and under the bar at the bottom its own. */
+    private static final class Bars extends Drawable {
+        private final Paint paint = new Paint();
+        int top, bottom, low;                                            // low: how high that bar is
+
+        @Override
+        public void draw(Canvas c) {
+            Rect b = getBounds();
+            paint.setColor(top);
+            c.drawRect(b.left, b.top, b.right, b.bottom - low, paint);
+            paint.setColor(bottom);
+            c.drawRect(b.left, b.bottom - low, b.right, b.bottom, paint);
+        }
+
+        @Override
+        public void setAlpha(int alpha) { }
+
+        @Override
+        public void setColorFilter(ColorFilter filter) { }
+
+        @Override
+        @SuppressWarnings("deprecation")
+        public int getOpacity() { return PixelFormat.OPAQUE; }
     }
 
     private void listen(boolean on) {
@@ -451,6 +505,7 @@ public class MainActivity extends Activity {
     protected void onStart() {
         super.onStart();
         main.removeCallbacks(nap);
+        outlet.back();
         if (!asleep) return;
         asleep = false;
         web.onResume();
@@ -470,7 +525,7 @@ public class MainActivity extends Activity {
         main.removeCallbacksAndMessages(null);
         listen(false);
         sign(0);
-        update.close();
+        outlet.close();
         if (asleep) web.resumeTimers(); // this one is shared by everything in the app
         web.destroy();
         web = null;
@@ -478,11 +533,14 @@ public class MainActivity extends Activity {
     }
 
     /** The page closes what is on top. If there is nothing to close, the app goes to the background. */
-    @Override
-    @SuppressWarnings("deprecation")
-    public void onBackPressed() {
-        web.evaluateJavascript("window.__back ? __back() : false", done -> {
+    private void back() {
+        if (web != null) web.evaluateJavascript("window.__back ? __back() : false", done -> {
             if (!"true".equals(done)) moveTaskToBack(true);
         });
     }
+
+    /** How phones before Android 13 say it. */
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() { back(); }
 }

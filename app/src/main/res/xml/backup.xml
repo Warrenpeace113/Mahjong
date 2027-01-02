@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The game's own files: cards, record, settings, people. On a new phone they are there again. -->
+<!-- The game's own files: cards, record, settings, people. On a new phone they are there again. What stays behind: the name this phone has
+     among the devices of a profile, and who is signed in on it -->
 <data-extraction-rules>
     <cloud-backup>
         <include domain="file" path="." />
+        <exclude domain="file" path="american-mahjong-device.json" />
+        <exclude domain="file" path="american-mahjong-session.json" />
     </cloud-backup>
     <device-transfer>
         <include domain="file" path="." />
+        <exclude domain="file" path="american-mahjong-device.json" />
+        <exclude domain="file" path="american-mahjong-session.json" />
     </device-transfer>
 </data-extraction-rules>

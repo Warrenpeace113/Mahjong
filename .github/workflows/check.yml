@@ -7,7 +7,9 @@ name: Try it out
 # leave Android out, unless it says [android] as well. [depot] tries the way updates take, with a stand-in for GitHub
 # and then with GitHub itself. [android: github] lets the release before the newest update itself from GitHub,
 # [android: signed] tries an update signed with the real key on the newest release, and [keys] whether every Android from 8 on goes along with a change of keys. [key] only
-# tells whether the secret SIGNING_KEY is there and the right one. A Mac costs ten times as much as the others, so it only runs when
+# tells whether the secret SIGNING_KEY is there and the right one. [play] makes the bundle for Google Play and tries the app that comes out of it, on the
+# newest Android, or on others with [play 26 34 36], and [play ...: some steps] only does these. [accounts] tries signing in with Google's own stand-in for
+# Firebase, and the rules of the studio's database with it. A Mac costs ten times as much as the others, so it only runs when
 # asked for.
 # Pictures and notes end up in branches named results-…
 on:
@@ -24,7 +26,7 @@ concurrency:
 
 jobs:
   phone:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[android') || !contains(github.event.head_commit.message, '[iphone') && !contains(github.event.head_commit.message, '[webkit') && !contains(github.event.head_commit.message, '[depot') && !contains(github.event.head_commit.message, '[key')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[android') || !contains(github.event.head_commit.message, '[iphone') && !contains(github.event.head_commit.message, '[webkit') && !contains(github.event.head_commit.message, '[depot') && !contains(github.event.head_commit.message, '[key') && !contains(github.event.head_commit.message, '[play') && !contains(github.event.head_commit.message, '[accounts')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -39,7 +41,7 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.14.3'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -50,28 +52,28 @@ jobs:
         run: |
           python3 game/build.py
           cp game/dist/app.html app/src/main/assets/index.html
-          mkdir -p check/new; COPY=app/build/outputs/apk/debug/app-debug.apk
+          mkdir -p check/new; COPY=app/build/outputs/apk/github/debug/app-github-debug.apk
           released() { curl -fsSL -o "$2" "$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq "[.[] | select(.draft | not)][$1].assets[] | select(.name == \"Mahjong.apk\").browser_download_url")"; } # 0 is the newest
           # for the step update: a copy of the newest release, two newer ones with another key that is made up here, and three that must not get in
           if ! grep -q '\[android:' <<< "$MESSAGE" || grep -q '\[android:[a-z ]*update' <<< "$MESSAGE"; then
             check/key.sh /tmp/made; check/key.sh /tmp/heir; sign() { SIGNING_KEY=$(cat "/tmp/$1.hex") CERT=/tmp/$1.pem app/sign.sh $COPY "check/new/$2.apk"; }
             LAST=$(git ls-remote --tags origin 'v*' | grep -v '{}' | sed 's/.*refs.tags.//' | sort -t- -k2 -n | tail -1); echo "The newest release is $LAST"
             git fetch -q --depth 1 origin tag "$LAST"; git worktree add -q /tmp/before "$LAST"
-            (cd /tmp/before && python3 game/build.py && cp game/dist/app.html app/src/main/assets/index.html && BUILD=${LAST##*-} gradle assembleDebug); cp /tmp/before/$COPY check/new/before.apk
-            BUILD=900000 gradle assembleDebug; sign made newer
-            BUILD=900001 gradle assembleDebug; sign made newest; sign heir heir; cp $COPY check/new/leaked.apk
+            (cd /tmp/before && python3 game/build.py && cp game/dist/app.html app/src/main/assets/index.html && BUILD=${LAST##*-} gradle assembleDebug); cp $(ls /tmp/before/$COPY /tmp/before/app/build/outputs/apk/debug/app-debug.apk 2>/dev/null | head -1) check/new/before.apk # up to 1.4.2 there was only this one version of the app
+            BUILD=900000 gradle assembleGithubDebug; sign made newer
+            BUILD=900001 gradle assembleGithubDebug; sign made newest; sign heir heir; cp $COPY check/new/leaked.apk
             keytool -genkeypair -keystore /tmp/other.jks -storepass stranger -alias other -keyalg RSA -keysize 2048 -validity 999 -dname CN=Somebody
             $(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner sign --ks /tmp/other.jks --ks-pass pass:stranger --out check/new/stranger.apk $COPY
           fi
           if grep -q '\[android:[a-z ]*github' <<< "$MESSAGE"; then released 1 check/new/old.apk; fi
           if grep -q '\[android:[a-z ]*signed' <<< "$MESSAGE"; then released 0 check/new/now.apk; fi
-          gradle assembleRelease assembleDebug assembleTwin --no-daemon --stacktrace
+          gradle assembleGithubRelease assembleGithubDebug assembleGithubTwin --no-daemon --stacktrace
           (cd game && npm ci --no-audit --no-fund)
       - name: Sign it the way a release is signed
         if: contains(github.event.head_commit.message, ' signed')
         env:
           SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-        run: app/sign.sh app/build/outputs/apk/release/app-release.apk check/new/signed.apk
+        run: app/sign.sh app/build/outputs/apk/github/release/app-github-release.apk check/new/signed.apk
       - name: Let the emulator use the processor directly
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -87,7 +89,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p out && cp app/build/outputs/apk/release/app-release.apk out/Mahjong.apk || true
+          mkdir -p out && cp app/build/outputs/apk/github/release/app-github-release.apk out/Mahjong.apk || true
           cd out && git init -q -b results && git add -A && git -c user.name=check -c user.email=check@localhost commit -qm "${{ github.sha }}" --allow-empty
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/results-api${{ matrix.api }}
 
@@ -118,16 +120,16 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.14.3'
       - name: Build and sign them
         run: |
-          mkdir -p check/keys; COPY=app/build/outputs/apk/debug/app-debug.apk; check/key.sh /tmp/made; check/key.sh /tmp/stranger
+          mkdir -p check/keys; COPY=app/build/outputs/apk/github/debug/app-github-debug.apk; check/key.sh /tmp/made; check/key.sh /tmp/stranger
           sign() { SIGNING_KEY=$(cat "/tmp/$1.hex") CERT=/tmp/$1.pem app/sign.sh $COPY "check/keys/$2.apk"; }
-          BUILD=1 gradle assembleDebug; cp $COPY check/keys/1.apk
-          BUILD=2 gradle assembleDebug; sign made 2
-          BUILD=3 gradle assembleDebug; cp $COPY check/keys/3.apk
-          BUILD=4 gradle assembleDebug; sign made 4
-          BUILD=5 gradle assembleDebug; sign stranger 5
+          BUILD=1 gradle assembleGithubDebug; cp $COPY check/keys/1.apk
+          BUILD=2 gradle assembleGithubDebug; sign made 2
+          BUILD=3 gradle assembleGithubDebug; cp $COPY check/keys/3.apk
+          BUILD=4 gradle assembleGithubDebug; sign made 4
+          BUILD=5 gradle assembleGithubDebug; sign stranger 5
           for i in 1 2 3 4 5; do echo "== $i"; $(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner verify -v --print-certs check/keys/$i.apk | grep -E "^Verified|SHA-256|DN" | grep -v "false\|public key"; done
       - uses: actions/upload-artifact@v4
         with:
@@ -156,6 +158,123 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Run it
         run: check/emulator.sh ${{ matrix.api }} out keys
+
+  bundle: # for Google Play: the bundle, signed with the upload key, and the app that Google makes out of it
+    if: contains(github.event.head_commit.message, '[play')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      apis: ${{ steps.which.outputs.apis }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - id: which
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          APIS=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[play *\([0-9 ]*\)[]:].*/\1/p' | head -1 | xargs | tr ' ' ','); echo "apis=[${APIS:-36}]" | tee -a "$GITHUB_OUTPUT"
+      - name: Build
+        run: |
+          python3 game/build.py && cp game/dist/app.html app/src/main/assets/index.html && mkdir -p out
+          gradle bundlePlayRelease assemblePlayRelease assemblePlayDebug assemblePlayTwin --no-daemon --stacktrace
+          gradle -q :app:dependencies --configuration playReleaseRuntimeClasspath > out/inside.txt || true
+      - name: Sign it with the upload key
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          [ -f app/upload.pem ] || { app/upload.sh cert > out/upload.pem; cp out/upload.pem app/upload.pem; }
+          app/upload.sh app/build/outputs/bundle/playRelease/app-play-release.aab out/Mahjong.aab
+      - name: What Google makes of it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL -o /tmp/tool.jar "$(gh api repos/google/bundletool/releases/latest --jq '.assets[] | select(.name | test("bundletool-all.*jar$")).browser_download_url')"; T="java -jar /tmp/tool.jar"
+          $T validate --bundle=out/Mahjong.aab > out/bundle.txt; $T dump manifest --bundle=out/Mahjong.aab > out/manifest.xml
+          $T build-apks --bundle=out/Mahjong.aab --output=/tmp/one.apks --mode=universal --ks=app/mahjong.keystore --ks-pass=pass:mahjong-key --ks-key-alias=mahjong; unzip -qo /tmp/one.apks universal.apk -d /tmp && cp /tmp/universal.apk app/build/outputs/apk/play/release/app-play-release.apk
+          $T build-apks --bundle=out/Mahjong.aab --output=/tmp/all.apks; $T get-size total --apks=/tmp/all.apks | tee -a out/bundle.txt
+          $(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2 dump badging app/build/outputs/apk/play/release/app-play-release.apk > out/badging.txt; ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: play
+          path: |
+            app/build/outputs/apk/play
+            out
+          retention-days: 3
+      - name: Keep the bundle and notes
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out && cd out && git init -q -b results && git add -A && git -c user.name=check -c user.email=check@localhost commit -qm "${{ github.sha }}" --allow-empty
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/results-bundle
+
+  play:
+    needs: bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ${{ fromJSON(needs.bundle.outputs.apis) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: play
+          path: /tmp/play
+      - name: Let the emulator use the processor directly
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run it
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+          OUTLET: play
+        run: |
+          mkdir -p app/build/outputs/apk && cp -r /tmp/play/app/build/outputs/apk/play app/build/outputs/apk/ && (cd game && npm ci --no-audit --no-fund)
+          check/emulator.sh ${{ matrix.api }} out $(printf '%s' "$MESSAGE" | sed -n 's/.*\[play[0-9 ]*: *\([a-z ]*\)\].*/\1/p' | head -1)
+      - name: Keep the pictures and notes
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out && cd out && git init -q -b results && git add -A && git -c user.name=check -c user.email=check@localhost commit -qm "${{ github.sha }}" --allow-empty
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/results-play-${{ matrix.api }}
+
+  accounts:
+    if: contains(github.event.head_commit.message, '[accounts')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Sign in with Google's stand-in for Firebase
+        run: |
+          mkdir -p out /tmp/s && (cd game && npm ci --no-audit --no-fund && python3 build.py)
+          cd cloud && (npx --yes firebase-tools@latest emulators:exec --only auth,firestore --project demo-mahjong "cd ../game && REAL=1 node test/fire.js" || echo FAILED) 2>&1 | tee ../out/accounts.txt; cp *.log /tmp/s/*.png ../out/ 2>/dev/null || true; ! grep -q "^FAILED" ../out/accounts.txt
+      - name: Keep the notes
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out && cd out && git init -q -b results && git add -A && git -c user.name=check -c user.email=check@localhost commit -qm "${{ github.sha }}" --allow-empty
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/results-accounts
 
   relays:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[relays]')

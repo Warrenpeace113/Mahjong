@@ -4,21 +4,23 @@
    cards.js, at is when it last changed.                                                       */
 /*[claude]*//* In the test version, a change is kept on this device first, then sent to the artifact's database
    under this person's own private path, so cards follow them between devices.
-   sent = the version (at) the database is known to have, 0 if it never had one.               *//*[/claude]*/
+   sent = the version (at) the database is known to have, 0 if it never had one. Whoever is signed in to a
+   profile has them there instead (see profile.js).                                            *//*[/claude]*/
 const Library = (() => {
   const KEY = 'american-mahjong-cards', OLD = 'american-mahjong-card', NATIONAL = 'card';
   const cards = new Map(), read = new Map();
   let gone = {};                       // id -> when it was deleted here, until the database has heard
-  let coll = null, asked = false, working = false, queued = false, tell = () => {};
+  let dead = {}, rev = 0;              // dead: id -> when it was deleted, for the other devices of the same profile. rev: goes up with every change
+  let coll = null, asked = false, working = false, queued = false, off = () => {}, tell = () => {};
   const named = (id, name) => Cards.clean(String(name || '')) || (id === NATIONAL ? 'National' : 'My card');
 
-  const dump = () => ({ cards: [...cards.values()], gone });
+  const dump = () => ({ cards: [...cards.values()], gone, dead });
   const keep = () => Store.set(KEY, JSON.stringify(dump()));
   function load(from) {
     let s = from, old = null;
     if (!s) try { s = JSON.parse(Store.get(KEY)); } catch { /* nothing kept here */ }
     for (const c of s && Array.isArray(s.cards) ? s.cards : []) if (c && c.id && typeof c.text === 'string') cards.set(String(c.id), { id: String(c.id), name: named(c.id, c.name), text: c.text, at: +c.at || 1, sent: +c.sent || 0 });
-    gone = s && s.gone || {};
+    gone = s && s.gone || {}; dead = s && s.dead || {};
     if (!s) try { old = JSON.parse(Store.get(OLD)); } catch { /* no card from the first version */ }
     if (old && typeof old.text === 'string' && old.text.trim()) { cards.set(NATIONAL, { id: NATIONAL, name: 'National', text: old.text, at: +old.at || 1, sent: 0 }); keep(); }
   }
@@ -32,11 +34,24 @@ const Library = (() => {
     if ('name' in change) c.name = named(id, change.name);
     if ('lines' in change) c.text = Cards.write(change.lines);
     c.at = Math.max(Date.now(), c.at + 1);
-    cards.set(id, c); delete gone[id]; keep(); send(); tell();
+    cards.set(id, c); delete gone[id]; delete dead[id]; rev++; keep(); send(); tell();
     return id;
   }
   const add = (name, list) => save('c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), { name, lines: list || [] });
-  function remove(id) { if (!cards.delete(id)) return; gone[id] = Date.now(); keep(); send(); tell(); }
+  function remove(id) { const c = cards.get(id); if (!c) return; cards.delete(id); gone[id] = Date.now(); dead[id] = Math.max(Date.now(), c.at + 1); rev++; keep(); send(); tell(); }
+
+  /* ---------- The cards of a profile (see sync.js) ---------- */
+  const all = () => [...cards.values()].map(({ id, name, text, at }) => ({ id, name, text, at }));
+  /* What the profile has: newer cards replace older ones, and deleted ones go. true: something changed */
+  function take(list, deadThere) {
+    let news = false;
+    for (const x of list) { const c = cards.get(x.id); if (!c || x.at > c.at) { cards.set(x.id, { id: x.id, name: named(x.id, x.name), text: x.text, at: x.at, sent: 0 }); delete dead[x.id]; news = true; } }
+    for (const [id, at] of Object.entries(deadThere)) { const c = cards.get(id); if (c && c.at <= at) { cards.delete(id); news = true; } if (!cards.has(id)) dead[id] = Math.max(dead[id] || 0, at); }
+    const old = Object.keys(dead).sort((a, b) => dead[b] - dead[a]).slice(300); for (const id of old) delete dead[id];
+    if (news) { keep(); tell(); } return news;
+  }
+  /* Nobody's cards are here any more */
+  function clear() { off(); off = () => {}; coll = null; asked = false; cards.clear(); gone = {}; dead = {}; rev++; keep(); tell(); }
 
   /* ---------- The database ---------- */
   async function send() { // one write at a time
@@ -63,22 +78,24 @@ const Library = (() => {
     for (const id of missing) { const c = cards.get(id); if (!c || there.has(id)) continue; if (c.at > c.sent) c.sent = 0; else cards.delete(id); }
     for (const id of Object.keys(gone)) if (!there.has(id)) delete gone[id];
   }
-/*[app]*/  const connect = () => {};
-/*[/app]*//*[claude]*/  async function connect() { // asked for only once a card of your own is wanted
-    if (asked || !window.claude || !window.claude.use) return;
+/*[app]*/  const connect = () => {}, part = () => {};
+/*[/app]*//*[claude]*/  let mine = false;                    // the cards belong to a profile
+  async function connect() { // asked for only once a card of your own is wanted
+    if (asked || mine || !window.claude || !window.claude.use) return;
     asked = true;
     try {
       const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]), me = db && user && await user.id();
-      if (!me) return;
+      if (!me || mine) return;
       const c = db.collection('data/users/' + me);
       let first = true;
-      c.onSnapshot(s => {
-        if (s.metadata.fromCache || s.metadata.hasPendingWrites) return; // wait for a sure answer
+      const stop = c.onSnapshot(s => {
+        if (mine || s.metadata.fromCache || s.metadata.hasPendingWrites) return; // wait for a sure answer
         merge(s, first); keep();
         if (first) { first = false; coll = c; setTimeout(send, 0); }
         tell();
-      }, () => { coll = null; tell(); });
+      }, () => { coll = null; tell(); }); off = typeof stop === 'function' ? stop : off;
     } catch { asked = false; }
   }
-/*[/claude]*/  return { NATIONAL, load, dump, get, custom, lines, save, add, remove, connect, any: () => cards.size > 0, online: () => !!coll, listen: f => { tell = f; } };
+  function part(yes) { mine = yes; if (yes) { off(); off = () => {}; coll = null; asked = false; } } // from now on they come from a profile, or no longer
+/*[/claude]*/  return { NATIONAL, load, dump, get, custom, lines, save, add, remove, all, dead: () => ({ ...dead }), take, clear, part, rev: () => rev, connect, any: () => cards.size > 0, online: () => !!coll, listen: f => { tell = f; } };
 })();

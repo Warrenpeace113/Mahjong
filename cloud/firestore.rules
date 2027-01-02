@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// Who may do what in the studio's database. In the Firebase console this goes under Firestore Database, Rules.
+// Every player has a place of their own, players/<who they are>, with one entry for each of their devices (game/src/cloud.js). Only they can
+// read it, change it or delete it. Nobody else gets in, and there is nothing else.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /players/{uid} {
+      function me() { return request.auth != null && request.auth.uid == uid; }
+
+      allow get, delete: if me();
+      allow create, update: if me() && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at is int;
+
+      match /devices/{device} {
+        allow read, delete: if me();
+        // No entries for an account that has been deleted, even if one of its devices hasn't heard of that yet
+        allow create, update: if me() && exists(/databases/$(database)/documents/players/$(uid))
+          && device.matches('d[a-z0-9]{6,24}')
+          && request.resource.data.keys().hasOnly(['r', 'at'])
+          && request.resource.data.r is string && request.resource.data.r.size() < 950000
+          && request.resource.data.at is int;
+      }
+    }
+  }
+}

@@ -1,18 +1,29 @@
 # Puts the pieces in src/ into one page: dist/app.html is the game in the phone app, dist/index.html the test version, which runs on claude.ai.
-import base64, datetime, glob, hashlib, os, re, shutil
+import base64, datetime, glob, hashlib, json, os, re, shutil
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 r = lambda f: open(f, encoding='utf8').read()
 b = lambda f: base64.b64encode(open(f, 'rb').read()).decode()
 strip = lambda s: '\n'.join(l for l in s.split('\n') if not l.startswith("if (typeof module !=="))
-parts = {'CAPRA': b('fonts/capra.woff2'), 'JOST': b('fonts/jost.woff2'), 'GLYPHS': r('glyphs.json'), 'LETTERS': r('letters.json'), 'CARD': r('src/card.js'), 'ENGINE': strip(r('src/engine.js')), 'CARDS': strip(r('src/cards.js')), 'TABLE': strip(r('src/table.js')), 'STORE': r('src/store.js'), 'LIBRARY': r('src/library.js'), 'NET': r('src/net.js'), 'PHOTO': r('src/photo.js'), 'FACES': r('src/faces.js'), 'ART': '\n'.join(r(f) for f in ['src/kit.js', *sorted(glob.glob('src/sets/*.js')), 'src/art.js']), 'TUMBLE': r('src/tumble.js'), 'SOUNDS': r('src/sounds.json'), 'SOUND': r('src/sound.js'), 'UI': r('src/ui.js'), 'MENUS': r('src/menus.js'), 'MENUCSS': r('src/menus.css'), 'DAY': datetime.date.today().strftime('%-d %B %Y')}
-# The app runs only this one script, and talks only to the relays and to itself: that's where the sounds are ('self', which an iPhone calls mahjong:)
-rules = "default-src 'none'; script-src 'sha256-%s'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'self' mahjong: %s; base-uri 'none'; form-action 'none'"
+parts = {'CAPRA': b('fonts/capra.woff2'), 'JOST': b('fonts/jost.woff2'), 'LOGO': b('studio/logo.webp'), 'STUDIO': r('src/studio.js'), 'CARD': r('src/card.js'), 'ENGINE': strip(r('src/engine.js')), 'CARDS': strip(r('src/cards.js')), 'TABLE': strip(r('src/table.js')), 'STORE': r('src/store.js'), 'LIBRARY': r('src/library.js'), 'SYNC': strip(r('src/sync.js')), 'CLOUD': r('src/cloud.js'), 'SHOP': r('src/shop.js'), 'NET': r('src/net.js'), 'PHOTO': r('src/photo.js'), 'FACES': r('src/faces.js'), 'ART': '\n'.join(r(f) for f in ['src/kit.js', *sorted(glob.glob('src/sets/*.js')), 'src/art.js']), 'TUMBLE': r('src/tumble.js'), 'SOUND': r('src/sound.js'), 'UI': r('src/ui.js'), 'MENUS': r('src/menus.js'), 'PROFILE': r('src/profile.js'), 'MENUCSS': r('src/menus.css'), 'DAY': datetime.date.today().strftime('%-d %B %Y')}
+# Where the apps keep the players' accounts: {"key": ..., "project": ...}, both from the studio's Firebase project. Neither is a secret. {} until there is one
+parts['CLOUD'] = parts['CLOUD'].replace('%%CLOUD_JSON%%', json.dumps(json.loads(r('cloud.json'))))
+# The app runs only this one script, and talks only to the relays, to Firebase and to itself: that's where the sounds are ('self', which an iPhone calls mahjong:)
+rules = "default-src 'none'; script-src 'sha256-%s'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'self' mahjong: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com %s; base-uri 'none'; form-action 'none'"
+# The studio's name and its logo belong to the game. No page is made without them, and a page that loses them doesn't run: what it needs for its
+# tiles and sounds is locked with them (SHA-256 in counter mode, opened by src/studio.js)
+NAME, LOGO = ['GREYHAVEN', 'INTERACTIVE', 'Independent Game Development Studio'], '476f9b7a1c7b56005cf0f2d9f16dd76a339269b1cc693733840b2d512ebe213f'
+def seal(h):
+    made, sha = re.search(r'<template id="maker"><img alt="[^"]+" src="([^"]+)"><b>([^<]+)</b><i>([^<]+)</i><small>([^<]+)</small></template>', h), lambda x: hashlib.sha256(x).digest()
+    assert made and list(made.groups()[1:]) == NAME and hashlib.sha256(base64.b64decode(made[1].split(',')[1])).hexdigest() == LOGO, 'The name or the logo of Greyhaven Interactive is missing, or has been changed. The game is not made without them.'
+    text, key = ('{"GLYPHS":%s,"LETTERS":%s,"SOUNDS":%s}' % (r('glyphs.json'), r('letters.json'), r('src/sounds.json'))).encode(), sha('|'.join([*made.groups()[1:], made[1]]).encode())
+    return h.replace('%%SEALED%%', base64.b64encode(sha(text) + bytes(a ^ b for a, b in zip(text, b''.join(sha(key + i.to_bytes(4, 'big')) for i in range(len(text) // 32 + 1))))).decode())
 def page(kind, more):
     h, other = r('src/page.html'), {'claude': 'app', 'app': 'claude'}[kind]
-    for k, v in {**parts, **more}.items(): h = h.replace('%%' + k + '%%', v.strip('\n') if k == 'MENUS' else v.strip())
+    for k, v in {**parts, **more}.items(): h = h.replace('%%' + k + '%%', v.strip('\n') if k in ('MENUS', 'PROFILE') else v.strip())
+    left = re.search(r'%%[A-Z]+%%', h.replace('%%CSP%%', '').replace('%%SEALED%%', '')); assert not left, left
     for a, b in (('<!--', '-->'), ('/*', '*/')): # what is only for one of the two: <!--[app]-->...<!--[/app]--> in the page, /*[app]*/.../*[/app]*/ in the script
         q = lambda w: re.escape(a + '[' + w + ']' + b); h = re.sub(q(other) + '.*?' + q('/' + other), '', h, flags=re.S); h = re.sub(q(kind) + '|' + q('/' + kind), '', h)
-    h = h.replace('Wi-Fi', 'Wi-\u2060Fi') # never at the end of one line and the start of the next
+    h = seal(h.replace('Wi-Fi', 'Wi-\u2060Fi')) # Wi-Fi: never at the end of one line and the start of the next
     if '%%CSP%%' in h:
         script = re.search(r'<script>(.*?)</script>', h, re.S).group(1)
         h = h.replace('%%CSP%%', '<meta http-equiv="Content-Security-Policy" content="' + rules % (base64.b64encode(hashlib.sha256(script.encode()).digest()).decode(), ' '.join(re.findall(r"wss://[\w.:]+", more['APP']))) + '">')

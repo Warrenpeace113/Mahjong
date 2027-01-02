@@ -13,11 +13,11 @@ import java.io.File;
 import java.io.FileNotFoundException;
 
 /**
- * Where other apps can reach one file, when they are asked to: the camera puts a picture here, the app itself can be sent to a friend
- * from here, and Android takes a new version of it from here.
+ * Where other apps can reach one file, when they are asked to: the camera puts a picture here. From the app that comes from GitHub, a friend
+ * can also get the app itself, and Android takes new versions of it from here (Outlet.FILES).
  */
 public class Shelf extends ContentProvider {
-    static final String PHOTO = "me.jpg", APP = "Mahjong.apk", NEW = "Mahjong-new.apk";
+    static final String PHOTO = "me.jpg", APP = "Mahjong.apk", NEW = "Mahjong-new.apk", APK = "application/vnd.android.package-archive";
 
     static Uri uri(Context c, String name) { return Uri.parse("content://" + c.getPackageName() + ".shelf/" + name); }
 
@@ -28,8 +28,8 @@ public class Shelf extends ContentProvider {
     private File file(Uri uri) throws FileNotFoundException {
         String name = uri.getPath() == null ? "" : uri.getPath().substring(1);
         if (PHOTO.equals(name)) return photo(getContext());
-        if (APP.equals(name)) return new File(getContext().getApplicationInfo().sourceDir);
-        if (NEW.equals(name)) return fresh(getContext());
+        if (Outlet.FILES && APP.equals(name)) return new File(getContext().getApplicationInfo().sourceDir);
+        if (Outlet.FILES && NEW.equals(name)) return fresh(getContext());
         throw new FileNotFoundException(name);
     }
 
@@ -40,7 +40,7 @@ public class Shelf extends ContentProvider {
     }
 
     @Override
-    public String getType(Uri uri) { return ("/" + PHOTO).equals(uri.getPath()) ? "image/jpeg" : Depot.APK; }
+    public String getType(Uri uri) { return ("/" + PHOTO).equals(uri.getPath()) ? "image/jpeg" : APK; }
 
     /** Its name and size, which the other app may show. */
     @Override

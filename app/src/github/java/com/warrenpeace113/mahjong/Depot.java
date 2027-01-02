@@ -47,7 +47,6 @@ final class Depot {
 
     interface Part { void done(int percent); }
 
-    static final String APK = "application/vnd.android.package-archive";
     private static final String LIST = "application/vnd.oci.image.manifest.v1+json";
     private static final int WAIT = 15000;                  // for an answer, in ms
     private static final long MOST = 100L << 20;            // no version of this app is larger
@@ -85,7 +84,7 @@ final class Depot {
         JSONObject list = new JSONObject(text(open(home(at) + "/v2/" + name(at) + "/manifests/latest", LIST, pass(at))));
         JSONObject notes = list.getJSONObject("annotations"), file = null;
         JSONArray l = list.getJSONArray("layers");
-        for (int i = 0; i < l.length() && file == null; i++) if (APK.equals(l.getJSONObject(i).optString("mediaType"))) file = l.getJSONObject(i);
+        for (int i = 0; i < l.length() && file == null; i++) if (Shelf.APK.equals(l.getJSONObject(i).optString("mediaType"))) file = l.getJSONObject(i);
         if (file == null) throw new IOException("no app in there");
         return new Offer(Long.parseLong(notes.getString("build")), notes.getString("version"), notes.optString("news"), sound(file.getString("digest")), file.getLong("size"), at);
     }

@@ -4,19 +4,35 @@ plugins {
 
 android {
     namespace 'com.warrenpeace113.mahjong'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
-        applicationId 'com.warrenpeace113.mahjong'
         minSdk 26
-        targetSdk 34
         // The version is in the file VERSION, for the iPhone app as well. Every build gets a higher number than the ones
         // before it, wherever it is made, so new APKs install as updates: the minutes since the start of 2026.
         versionCode((System.getenv('BUILD') ?: (System.currentTimeMillis() - 1767225600000L).intdiv(60000)) as Integer)
         versionName "${rootProject.file('VERSION').text.trim()} (${new Date().format('d MMM yyyy')})"
     }
 
-    // The first key. A release then gets its successor from sign.sh, copies for a test stay with this one.
+    // The same game, for two places. What is different between them is in src/github and src/play
+    flavorDimensions = ['outlet']
+    productFlavors {
+        // From this repository: an APK that looks for new versions here by itself
+        github {
+            dimension 'outlet'
+            applicationId 'com.warrenpeace113.mahjong'
+            targetSdk 34
+        }
+        // From Google Play: a bundle, with the shop. Its name there can never change once it has been uploaded
+        play {
+            dimension 'outlet'
+            applicationId 'com.greyhaveninteractive.mahjong'
+            targetSdk 36
+        }
+    }
+
+    // The first key. A release then gets its successor from sign.sh, copies for a test stay with this one. The bundle for Google Play
+    // is signed with the upload key instead, by upload.sh.
     signingConfigs {
         release {
             storeFile file('mahjong.keystore')
@@ -46,4 +62,8 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+
+dependencies {
+    playImplementation 'com.android.billingclient:billing:9.2.1'
 }
