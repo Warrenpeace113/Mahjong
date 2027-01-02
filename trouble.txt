@@ -1,0 +1,400 @@
+01-02 09:13:08.779 W/ziparchive( 8999): Unable to open '/data/app/~~_IhUGGKZWTM6UjUD_sxNHw==/com.warrenpeace113.mahjong.one-ev9BZXJeF_irYt_VVqN9HQ==/base.dm': No such file or directory
+01-02 09:13:08.781 D/nativeloader( 8999): Configuring clns-6 for other apk /data/app/~~_IhUGGKZWTM6UjUD_sxNHw==/com.warrenpeace113.mahjong.one-ev9BZXJeF_irYt_VVqN9HQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~_IhUGGKZWTM6UjUD_sxNHw==/com.warrenpeace113.mahjong.one-e
+01-02 09:13:08.794 V/GraphicsEnvironment( 8999): ANGLE GameManagerService for com.warrenpeace113.mahjong.one: false
+01-02 09:13:08.794 V/GraphicsEnvironment( 8999): com.warrenpeace113.mahjong.one is not listed in per-application setting
+01-02 09:13:08.837 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{45c1309 com.android.cts.priv.ctsshim/10185} BLOCKED
+01-02 09:13:08.837 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{af7090e com.google.android.youtube/10139} BLOCKED
+01-02 09:13:08.837 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{a4436c7 com.android.internal.display.cutout.emulation.corner/10022} BLOCKED
+01-02 09:13:08.837 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{ca624f4 com.android.internal.display.cutout.emulation.double/10049} BLOCKED
+01-02 09:13:08.837 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{ec54f2f com.google.android.googlequicksearchbox/10132} BLOCKED
+01-02 09:13:08.837 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{57d393c com.warrenpeace113.mahjong/10192} BLOCKED
+01-02 09:13:08.837 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{e29d6c5 com.google.android.onetimeinitializer/10125} BLOCKED
+01-02 09:13:08.837 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{89ea81a com.google.android.ext.shared/10101} BLOCKED
+01-02 09:13:08.837 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{51a0519 com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+01-02 09:13:08.837 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{e1af4b com.android.virtualmachine.res/10170} BLOCKED
+01-02 09:13:08.837 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{282ad28 com.google.android.federatedcompute/10190} BLOCKED
+01-02 09:13:08.837 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{b5d1e8c com.android.managedprovisioning.auto_generated_rro_product__/10021} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{23cd9d5 com.android.carrierconfig.auto_generated_rro_vendor__/10081} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{e05d5ea com.android.systemui.emulation.pixel_3_xl/10031} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{ca590db com.android.systemui.emulation.pixel_4_xl/10058} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{9039778 com.android.systemui.emulation.pixel_fold/10008} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{d7e3e51 com.android.simappdialog.auto_generated_rro_product__/10027} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{7561a41 com.android.htmlviewer/10115} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{aef2be6 com.google.android.health.connect.backuprestore/10178} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{496b324 com.android.systemui.auto_generated_rro_product__/10028} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{119f527 com.google.android.apps.messaging/10131} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{3e973d4 com.google.android.soundpicker/10137} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{9b34053 com.google.android.marvin.talkbackoverlay/10076} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{5a9197d com.google.android.configupdater/10129} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{d996689 com.android.internal.emulation.pixel_3a_xl/10045} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{e84968e com.android.internal.emulation.pixel_6_pro/10015} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{4278eaf com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{cab42bc com.android.internal.emulation.pixel_8_pro/10057} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{ca8e245 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{f378d9a com.android.internal.emulation.pixel_4a/10012} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{6e866cb com.android.internal.emulation.pixel_6a/10020} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{c47cea8 com.android.internal.emulation.pixel_7a/10030} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{97a5dc1 com.google.android.overlay.googlewebview/10048} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{2722072 com.google.android.hotspot2.osulogin/10184} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{aa6bcc3 com.android.simappdialog/10112} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{e9f2d54 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{c8e14fd com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{b9235f2 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{853f940 com.android.camera2/10147} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{e6bcac0 com.android.systemui.auto_generated_rro_vendor__/10079} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{932d079 com.google.android.deskclock/10153} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{389bf3e com.android.internal.systemui.navbar.twobutton/10018} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{cbdd1be com.google.android.as/10127} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{9ae621f com.google.android.gm/10140} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{11fe6b5 com.android.internal.systemui.navbar.gestural_extra_wide_back/10044} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{7de914a com.android.systemui.emulation.pixel_3/10017} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{34498bb com.android.systemui.emulation.pixel_4/10039} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{66031d8 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{b353931 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{9fc7816 com.android.systemui.emulation.pixel_7/10072} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{41a0597 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{6929384 com.android.nfc.auto_generated_rro_product__/10024} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{41f696c com.android.printspooler/10103} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{43fffa2 com.android.emergency.auto_generated_rro_product__/10042} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{86f6433 com.google.android.connectivity.resources.goldfish.overlay/10080} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{906fb35 com.android.dreams.basic/10102} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{a18dd69 com.google.android.networkstack.tethering.emulator/10019} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{84273ee com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{8814bca com.google.android.as.oss/10121} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{976cf1c com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{c61013b com.google.android.devicelockcontroller/10189} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{24fb058 com.google.android.dialer/10130} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{8c926ab com.android.internal.emulation.pixel_3/10046} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{aafc108 com.android.internal.emulation.pixel_4/10060} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{dd5d0a1 com.android.internal.emulation.pixel_5/10034} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{72112c6 com.android.internal.emulation.pixel_6/10040} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{7f18287 com.android.internal.emulation.pixel_7/10067} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{303e5b4 com.android.internal.emulation.pixel_8/10036} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{fb915b1 com.google.android.captiveportallogin/10114} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{e505a96 com.android.musicfx/10088} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{9d47617 com.google.android.apps.docs/10156} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{35991a2 com.google.android.apps.maps/10152} BLOCKED
+01-02 09:13:08.838 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{83b7a04 com.google.android.modulemetadata/10146} BLOCKED
+01-02 09:13:08.843 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{3985bed com.google.android.markup/10135} BLOCKED
+01-02 09:13:08.843 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{edffef1 com.android.providers.settings.auto_generated_rro_vendor__/10077} BLOCKED
+01-02 09:13:08.843 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{a2f8a22 com.google.android.rkpdapp/10171} BLOCKED
+01-02 09:13:08.843 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{aa05cb3 com.google.android.contacts/10154} BLOCKED
+01-02 09:13:08.843 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{6496444 com.android.server.telecom.auto_generated_rro_product__/10029} BLOCKED
+01-02 09:13:08.843 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{a64992d com.google.android.overlay.googleconfig/10055} BLOCKED
+01-02 09:13:08.843 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{7f83270 com.android.chrome/10149} BLOCKED
+01-02 09:13:08.844 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{3bdfbf3 com.android.bips.auto_generated_rro_product__/10038} BLOCKED
+01-02 09:13:08.844 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{6abc9e9 com.google.android.apps.customization.pixel/10145} BLOCKED
+01-02 09:13:08.844 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{1e0266e com.google.android.tag/10083} BLOCKED
+01-02 09:13:08.844 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{5725f3 com.warrenpeace113.mahjong.two/10194} BLOCKED
+01-02 09:13:08.844 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{704beae com.google.android.overlay.permissioncontroller/10003} BLOCKED
+01-02 09:13:08.844 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{f3a110f com.google.android.partnersetup/10124} BLOCKED
+01-02 09:13:08.844 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{d86059c com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+01-02 09:13:08.844 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{a6e1ba5 com.google.android.apps.nexuslauncher/10168} BLOCKED
+01-02 09:13:08.844 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{3ec3b7a com.google.android.nearby.halfsheet/10188} BLOCKED
+01-02 09:13:08.844 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{4daf66b com.android.theme.font.notoserifsource/10066} BLOCKED
+01-02 09:13:08.844 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{10af2b com.google.android.safetycenter.resources/10179} BLOCKED
+01-02 09:13:08.844 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{f9d8661 com.android.internal.display.cutout.emulation.waterfall/10037} BLOCKED
+01-02 09:13:08.844 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{509f586 com.android.internal.systemui.navbar.transparent/10026} BLOCKED
+01-02 09:13:08.844 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{2bbdf88 com.google.android.connectivity.resources/10187} BLOCKED
+01-02 09:13:08.844 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{d706674 com.android.providers.contacts.auto_generated_rro_product__/10016} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{349cd21 com.google.android.feedback/10162} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{b729546 com.google.android.printservice.recommendation/10109} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{3691307 com.google.android.apps.photos/10142} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{440ea16 com.google.android.calendar/10144} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{5f36c34 com.google.android.documentsui/10098} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{937a099 com.android.systemui.emulation.pixel_3a_xl/10032} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{ef42f5e com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{51aff3f com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{ffe100c com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{7d51a5d com.google.mainline.telemetry/10151} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{84fe36a com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{4b2bfd2 com.android.providers.partnerbookmarks/10100} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{4f9d8a3 com.android.wallpaper.livepicker/10090} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{d43c9d1 com.android.providers.telephony.auto_generated_rro_product__/10059} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{600cc36 com.android.phone.auto_generated_rro_vendor__/10078} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{f7517a0 com.google.mainline.adservices/10136} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{7cdff59 com.android.imsserviceentitlement/10117} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{e59071e com.google.android.healthconnect.controller/10177} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{f0575c2 com.android.internal.emulation.pixel_2_xl/10013} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{5406fd3 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{eb41710 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{814e209 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{b475bff com.android.bookmarkprovider/10113} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{18362f com.google.android.overlay.pixelconfigcommon/10011} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{22b943c com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{62095c5 com.android.systemui.emulation.pixel_3a/10010} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{4dffb1a com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{1fc064b com.android.systemui.emulation.pixel_6a/10041} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{b3bb828 com.android.systemui.emulation.pixel_7a/10014} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{1a40dcc com.google.android.settings.intelligence/10118} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{2ef1e11 com.google.android.projection.gearhead/10123} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{6d63815 com.google.android.uwb.resources/10172} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{d1f2b76 com.android.cts.ctsshim/10186} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{38a772a com.google.android.wifi.resources/10182} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{6bfb91b com.google.android.wifi.dialog/10183} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{fea3ab8 com.google.android.apps.wallpaper/10161} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{6ef4091 com.google.android.odad/10122} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{bd4f3c3 com.android.settings.auto_generated_rro_product__/10025} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{7c36440 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{ab0dbf6 com.google.android.apps.youtube.music/10155} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{696cbf7 com.android.bluetoothmidiservice/10107} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{509091f com.android.storagemanager.auto_generated_rro_product__/10023} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{8644a64 com.google.android.cellbroadcastreceiver/10173} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{7ab7a35 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{d3d5eca android.auto_generated_rro_product__/10069} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{3f183b com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{eb654cd com.google.android.inputmethod.latin/10143} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{da684b1 android.auto_generated_rro_vendor__/10075} BLOCKED
+01-02 09:13:08.849 I/AppsFilter(  546): interaction: PackageSetting{c490d92 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{506c182 com.google.android.apps.restore/10120} BLOCKED
+01-02 09:13:08.872 I/cr_VariationsUtils( 8999): Failed reading seed file "/data/user/0/com.warrenpeace113.mahjong.one/app_webview/variations_seed_new"
+01-02 09:13:08.929 I/ActivityManager(  546): Start proc 9030:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i9 for  {com.warrenpeace113.mahjong.one/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 09:13:09.020 E/chromium( 8999): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.warrenpeace113.mahjong.one/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+01-02 09:13:09.020 E/chromium( 8999): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.warrenpeace113.mahjong.one/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 09:13:09.079 D/ConnectivityService(  546): requestNetwork for uid/pid:10195/8999 activeRequest: null callbackRequest: 176 [NetworkRequest [ REQUEST id=177, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10195 RequestorUid: 10195 RequestorPkg: com.warrenpeace113.mahjong.on
+01-02 09:13:09.082 D/WifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=177, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10195 RequestorUid: 10195 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:13:09.082 D/UntrustedWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=177, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10195 RequestorUid: 10195 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:13:09.083 D/OemPaidWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=177, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10195 RequestorUid: 10195 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:13:09.083 D/MultiInternetWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=177, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10195 RequestorUid: 10195 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:13:09.207 D/CoreBackPreview(  546): Window{3933b38 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9670b5a, mPriority=-1, mIsAnimationCallback=false}
+01-02 09:13:09.207 D/CoreBackPreview(  546): Window{3933b38 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7f1718b, mPriority=0, mIsAnimationCallback=false}
+01-02 09:13:09.596 W/ziparchive(  546): Unable to open '/data/app/~~_IhUGGKZWTM6UjUD_sxNHw==/com.warrenpeace113.mahjong.one-ev9BZXJeF_irYt_VVqN9HQ==/base.dm': No such file or directory
+01-02 09:13:09.596 I/ActivityTaskManager(  546): Displayed com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity for user 0: +997ms
+01-02 09:13:09.678 I/ImeTracker(  546): com.warrenpeace113.mahjong.one:f1df776a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-02 09:13:09.678 I/ImeTracker(  546): com.warrenpeace113.mahjong.one:f1df776a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 09:13:09.685 I/GoogleInputMethodService( 1676): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=nul
+01-02 09:13:10.078 W/InputManager-JNI(  546): Input channel object '8288df Splash Screen com.warrenpeace113.mahjong.one (client)' was disposed without first being removed with the input manager!
+01-02 09:13:20.671 I/GoogleInputMethodService( 1676): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintT
+01-02 09:13:22.735 W/ziparchive( 8845): Unable to open '/data/app/~~_IhUGGKZWTM6UjUD_sxNHw==/com.warrenpeace113.mahjong.one-ev9BZXJeF_irYt_VVqN9HQ==/base.dm': No such file or directory
+01-02 09:13:22.735 W/ziparchive( 8845): Unable to open '/data/app/~~_IhUGGKZWTM6UjUD_sxNHw==/com.warrenpeace113.mahjong.one-ev9BZXJeF_irYt_VVqN9HQ==/base.dm': No such file or directory
+01-02 09:13:24.820 W/ziparchive( 8845): Unable to open '/data/app/~~_IhUGGKZWTM6UjUD_sxNHw==/com.warrenpeace113.mahjong.one-ev9BZXJeF_irYt_VVqN9HQ==/base.dm': No such file or directory
+01-02 09:13:24.820 W/ziparchive( 8845): Unable to open '/data/app/~~_IhUGGKZWTM6UjUD_sxNHw==/com.warrenpeace113.mahjong.one-ev9BZXJeF_irYt_VVqN9HQ==/base.dm': No such file or directory
+01-02 09:13:26.993 W/ziparchive( 8845): Unable to open '/data/app/~~_IhUGGKZWTM6UjUD_sxNHw==/com.warrenpeace113.mahjong.one-ev9BZXJeF_irYt_VVqN9HQ==/base.dm': No such file or directory
+01-02 09:13:26.993 W/ziparchive( 8845): Unable to open '/data/app/~~_IhUGGKZWTM6UjUD_sxNHw==/com.warrenpeace113.mahjong.one-ev9BZXJeF_irYt_VVqN9HQ==/base.dm': No such file or directory
+01-02 09:13:30.841 V/WindowManagerShell(  903): Transition requested: android.os.BinderProxy@13542e1 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.warrenpeace113.mahjong.o
+01-02 09:13:30.847 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.VIEW dat=content://com.warrenpeace113.mahjong.one.shelf/... typ=application/vnd.android.package-archive flg=0x10008001 cmp=com.google.android.packageinstaller/com.android.packageinstaller.InstallStart clip={text/uri
+01-02 09:13:31.103 E/ClipboardService(  546): Denying clipboard access to com.warrenpeace113.mahjong.one, application is not in focus nor is it a system service for user 0
+01-02 09:13:31.104 I/ImeTracker(  546): com.warrenpeace113.mahjong.one:3c620221: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR
+01-02 09:13:31.104 I/ImeTracker(  546): com.warrenpeace113.mahjong.one:3c620221: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 09:13:31.109 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.VIEW dat=content://com.warrenpeace113.mahjong.one.shelf/... typ=application/vnd.android.package-archive flg=0x2000001 cmp=com.google.android.packageinstaller/com.android.packageinstaller.InstallStaging clip={text/ur
+01-02 09:13:31.117 I/GoogleInputMethodService( 1676): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintT
+01-02 09:13:31.245 V/WindowManager(  546): Sent Transition #39 createdAt=01-02 09:13:30.832 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.warrenpeace113.mahjon
+01-02 09:13:31.268 V/WindowManagerShell(  903): Transition requested: android.os.BinderProxy@3e6a68c TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.warrenpeace113.mahjong.o
+01-02 09:13:31.579 V/WindowManager(  546): Sent Transition #40 createdAt=01-02 09:13:31.265 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.warrenpeace113.mahjon
+01-02 09:13:34.256 V/WindowManagerShell(  903): Transition requested: android.os.BinderProxy@3c10042 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.warrenpeace113.mahjong.o
+01-02 09:13:34.851 V/WindowManager(  546): Sent Transition #41 createdAt=01-02 09:13:34.233 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.warrenpeace113.mahjon
+01-02 09:13:35.081 I/ActivityManager(  546): Force stopping com.warrenpeace113.mahjong.one appid=10195 user=-1: installPackageLI
+01-02 09:13:35.103 I/ActivityManager(  546): Killing 8999:com.warrenpeace113.mahjong.one/u0a195 (adj 0): stop com.warrenpeace113.mahjong.one due to installPackageLI
+01-02 09:13:35.110 W/ActivityTaskManager(  546): Force removing ActivityRecord{2be8e32 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity t18 f}}: app died, no saved state
+01-02 09:13:35.114 V/WindowManagerShell(  903): Transition requested: android.os.BinderProxy@f32559a TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=18 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong.one/com.warrenpeace113.ma
+01-02 09:13:35.128 I/PackageManager(  546): Update package com.warrenpeace113.mahjong.one code path from /data/app/~~_IhUGGKZWTM6UjUD_sxNHw==/com.warrenpeace113.mahjong.one-ev9BZXJeF_irYt_VVqN9HQ== to /data/app/~~tRH8ndtdyBgyQQK6PUr1pg==/com.warrenpeace113.mahjong.one-MKEz05VCgMbcuxl4WwnQAA==; Retai
+01-02 09:13:35.128 I/AppsFilter(  546): interaction: PackageSetting{1d80fc com.warrenpeace113.mahjong.two/10194} -> PackageSetting{f5c8847 com.warrenpeace113.mahjong.one/10195} BLOCKED
+01-02 09:13:35.128 I/AppsFilter(  546): interaction: PackageSetting{1d80fc com.warrenpeace113.mahjong.two/10194} -> PackageSetting{76f66f4 com.warrenpeace113.mahjong.one/10195} BLOCKED
+01-02 09:13:35.265 I/ImeTracker(  546): com.warrenpeace113.mahjong.one:c974afca: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-02 09:13:35.266 D/ConnectivityService(  546): releasing NetworkRequest [ REQUEST id=177, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10195 RequestorUid: 10195 RequestorPkg: com.warrenpeace113.mahjong.one UnderlyingNetworks: Null] ] (release request)
+01-02 09:13:35.267 I/ImeTracker(  546): com.warrenpeace113.mahjong.one:c974afca: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 09:13:35.297 I/AppsFilter(  546): interaction: PackageSetting{1d80fc com.warrenpeace113.mahjong.two/10194} -> PackageSetting{76f66f4 com.warrenpeace113.mahjong.one/10195} BLOCKED
+01-02 09:13:35.359 V/WindowManager(  546): Sent Transition #42 createdAt=01-02 09:13:35.113 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=18 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong.one/com.warrenpeace113
+01-02 09:13:35.359 V/WindowManager(  546):     info={id=42 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{e5b98ad Task{721f783 #18 type=standard A=10195:com.warrenpeace113.mahjong.one}}} m=CLOSE f=NONE leash=Surface(name=Task=18)/@0xcaeb4d7 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 16
+01-02 09:13:35.368 I/WindowManager(  546): WIN DEATH: Window{3933b38 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity}
+01-02 09:13:35.368 W/InputManager-JNI(  546): Input channel object '3933b38 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity (client)' was disposed without first being removed with the input manager!
+01-02 09:13:35.374 V/ActivityManager(  546): Got obituary of 8999:com.warrenpeace113.mahjong.one
+01-02 09:13:35.392 I/ActivityManager(  546): Force stopping com.warrenpeace113.mahjong.one appid=10195 user=0: pkg removed
+01-02 09:13:35.392 I/WindowManager(  546):   Force removing ActivityRecord{2be8e32 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity t18 f} isExiting}
+01-02 09:13:35.392 W/WindowManager(  546): removeAppToken: Attempted to remove non-existing token: Token{5327d00 ActivityRecord{2be8e32 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity t18 f} isExiting}}
+01-02 09:13:35.448 I/ActivityManager(  546): Force stopping com.warrenpeace113.mahjong.one appid=10195 user=0: pkg removed
+01-02 09:13:35.449 I/WindowManager(  546):   Force removing ActivityRecord{2be8e32 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity t18 f} isExiting}
+01-02 09:13:35.449 W/WindowManager(  546): removeAppToken: Attempted to remove non-existing token: Token{5327d00 ActivityRecord{2be8e32 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity t18 f} isExiting}}
+01-02 09:13:35.498 I/Telecom (  546): CarModeTracker: Package com.warrenpeace113.mahjong.one is not tracked.: SSH.oR@AXo🔒
+01-02 09:13:35.533 W/AlarmManager(  546): Package com.warrenpeace113.mahjong.one, uid 10195 lost permission to set exact alarms!
+01-02 09:13:35.533 W/PackageConfigPersister(  546): App-specific configuration not found for packageName: com.warrenpeace113.mahjong.one and userId: 0
+01-02 09:13:35.546 I/SdkSandboxManager(  546): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10195, mPackageName='com.warrenpeace113.mahjong.one, mAppProcessToken='null'}
+01-02 09:13:35.549 D/CarrierSvcBindHelper( 1133): onPackageUpdateFinished: com.warrenpeace113.mahjong.one
+01-02 09:13:35.552 D/CarrierSvcBindHelper( 1133): onPackageModified: com.warrenpeace113.mahjong.one
+01-02 09:13:35.589 I/SdkSandboxManager(  546): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10195, mPackageName='com.warrenpeace113.mahjong.one, mAppProcessToken='null'}
+01-02 09:13:35.603 D/ImsResolver( 1133): maybeAddedImsService, packageName: com.warrenpeace113.mahjong.one
+01-02 09:13:35.666 V/WindowManagerShell(  903): Transition requested: android.os.BinderProxy@a15c0bb TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.warrenpeace113.mahjong.o
+01-02 09:13:35.680 I/SafetyLabelChangedBroadcastReceiver( 7891): received broadcast packageName: com.warrenpeace113.mahjong.one, current user: UserHandle{0}, packageChangeEvent: UPDATE, intent user: UserHandle{0}
+01-02 09:13:35.685 W/WindowManager(  546): Failed to deliver inset control state change to w=Window{3933b38 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity EXITING}
+01-02 09:13:35.703 W/PackageManager( 4172): Failure retrieving resources for com.warrenpeace113.mahjong.one
+01-02 09:13:35.863 W/WindowManager(  546): Failed to deliver inset control state change to w=Window{3933b38 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity EXITING}
+01-02 09:13:35.906 W/WindowManager(  546): Exception thrown during dispatchAppVisibility Window{3933b38 u0 com.warrenpeace113.mahjong.one/com.warrenpeace113.mahjong.MainActivity EXITING}
+01-02 09:13:36.001 I/AiAiEcho( 1785): AppFetcherImpl onPackageChanged com.warrenpeace113.mahjong.one.
+01-02 09:13:36.002 V/WindowManager(  546): Sent Transition #43 createdAt=01-02 09:13:35.652 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://com.warrenpeace113.mahjon
+01-02 09:13:36.005 I/AiAiEcho( 1785): AppIndexer Package:[com.warrenpeace113.mahjong.one] UserProfile:[0] Enabled:[true].
+01-02 09:13:36.005 I/AiAiEcho( 1785): AppFetcherImplV2 updateApps package:[com.warrenpeace113.mahjong.one], userId:[0], reason:[package is updated.].
+01-02 09:13:36.052 I/ProximityAuth( 5405): [RecentAppsMediator] Package added: (user=UserHandle{0}) com.warrenpeace113.mahjong.one
+01-02 09:13:36.084 I/FontLog ( 5405): Package com.warrenpeace113.mahjong.one has no metadata [CONTEXT service_id=132 ]
+01-02 09:13:36.253 W/SQLiteLog( 5516): (28) double-quoted string literal: "com.warrenpeace113.mahjong.one"
+01-02 09:13:38.074 W/ziparchive( 8845): Unable to open '/data/app/~~tRH8ndtdyBgyQQK6PUr1pg==/com.warrenpeace113.mahjong.one-MKEz05VCgMbcuxl4WwnQAA==/base.dm': No such file or directory
+01-02 09:13:38.074 W/ziparchive( 8845): Unable to open '/data/app/~~tRH8ndtdyBgyQQK6PUr1pg==/com.warrenpeace113.mahjong.one-MKEz05VCgMbcuxl4WwnQAA==/base.dm': No such file or directory
+01-02 09:13:38.128 I/ActivityManager(  546): Force stopping com.warrenpeace113.mahjong appid=10192 user=-1: deletePackageX
+01-02 09:13:38.128 I/AppsFilter(  546): interaction: PackageSetting{1d80fc com.warrenpeace113.mahjong.two/10194} -> PackageSetting{353619d com.warrenpeace113.mahjong/10192} BLOCKED
+01-02 09:13:38.129 I/AppsFilter(  546): interaction: PackageSetting{76f66f4 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{353619d com.warrenpeace113.mahjong/10192} BLOCKED
+01-02 09:13:38.176 I/ActivityManager(  546): Force stopping com.warrenpeace113.mahjong appid=10192 user=0: pkg removed
+01-02 09:13:38.191 D/CarrierSvcBindHelper( 1133): onPackageRemoved: com.warrenpeace113.mahjong
+01-02 09:13:38.231 I/ProximityAuth( 5405): [RecentAppsMediator] Package removed: (user=UserHandle{0}) com.warrenpeace113.mahjong
+01-02 09:13:38.234 D/MediaProvider( 1780): Deleted 0 Android/media items belonging to com.warrenpeace113.mahjong on /data/user/0/com.google.android.providers.media.module/databases/external.db
+01-02 09:13:38.234 W/WifiService(  546): Couldn't get PackageInfo for package:com.warrenpeace113.mahjong
+01-02 09:13:38.234 D/WifiService(  546): Remove settings for package:com.warrenpeace113.mahjong
+01-02 09:13:38.234 D/WifiConfigManager(  546): Remove all networks for app ApplicationInfo{9f32d31 com.warrenpeace113.mahjong}
+01-02 09:13:38.234 I/RollbackManager(  546): broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.warrenpeace113.mahjong
+01-02 09:13:38.234 V/StorageManagerService(  546): Package com.warrenpeace113.mahjong does not have legacy storage
+01-02 09:13:38.250 I/Telecom (  546): CarModeTracker: Package com.warrenpeace113.mahjong is not tracked.: SSH.oR@AX8🔒
+01-02 09:13:38.253 D/MediaGrants( 1780): Removed 0 media_grants for 0 user for com.warrenpeace113.mahjong. Reason: Package orphaned
+01-02 09:13:38.271 I/ConditionProviders(  546): Disallowing condition provider com.warrenpeace113.mahjong (userSet: true)
+01-02 09:13:38.273 I/PasspointManager(  546): No app ops listener found for com.warrenpeace113.mahjong
+01-02 09:13:38.273 W/WifiService(  546): Couldn't get PackageInfo for package:com.warrenpeace113.mahjong
+01-02 09:13:38.273 D/WifiService(  546): Remove settings for package:com.warrenpeace113.mahjong
+01-02 09:13:38.273 D/WifiConfigManager(  546): Remove all networks for app ApplicationInfo{3375e50 com.warrenpeace113.mahjong}
+01-02 09:13:38.305 I/PasspointManager(  546): No app ops listener found for com.warrenpeace113.mahjong
+01-02 09:13:38.364 I/BlockstoreStorage( 5516): Clearing all the Blockstore Data for package com.warrenpeace113.mahjong [CONTEXT service_id=258 ]
+01-02 09:13:38.377 D/PersistedStoragePackageUninstalledReceiver( 7891): Received android.intent.action.PACKAGE_FULLY_REMOVED for com.warrenpeace113.mahjong for u0
+01-02 09:13:38.439 D/Launcher.Model( 1172): package removed received com.warrenpeace113.mahjong
+01-02 09:13:38.439 I/AiAiEcho( 1785): AppFetcherImplV2 onPackageRemoved com.warrenpeace113.mahjong.
+01-02 09:13:38.509 I/ActivityManager(  546): Process com.android.externalstorage (pid 2678) has died: fg  RCVR
+01-02 09:13:38.510 W/ProvidersCache( 9350): android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+01-02 09:13:38.719 I/binder  (    0): undelivered transaction 909984, process died.
+01-02 09:13:38.721 I/binder  (    0): undelivered transaction 910437, process died.
+01-02 09:13:38.725 I/binder  (    0): undelivered transaction 910552, process died.
+01-02 09:13:38.728 I/binder  (    0): undelivered transaction 939110, process died.
+01-02 09:13:38.731 I/binder  (    0): undelivered transaction 939196, process died.
+01-02 09:13:38.733 I/binder  (    0): undelivered transaction 939592, process died.
+01-02 09:13:38.538 D/PackageUpdatedTask( 1172): Removing app iconcom.warrenpeace113.mahjong
+01-02 09:13:38.545 D/ModelWriter( 1172): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.warrenpeace113.mahjong] removedComponents=[]]
+01-02 09:13:38.549 W/SQLiteLog( 5516): (28) double-quoted string literal: "com.warrenpeace113.mahjong"
+01-02 09:13:38.558 I/Icing   ( 5516): doRemovePackageData com.warrenpeace113.mahjong
+01-02 09:13:38.592 W/ziparchive( 8845): Unable to open '/data/app/~~e85eRWXaUC2QbDZKxw0RTw==/com.warrenpeace113.mahjong-lc6LBMupTDR6AHDhjoCsaA==/base.dm': No such file or directory
+01-02 09:13:38.592 W/ziparchive( 8845): Unable to open '/data/app/~~e85eRWXaUC2QbDZKxw0RTw==/com.warrenpeace113.mahjong-lc6LBMupTDR6AHDhjoCsaA==/base.dm': No such file or directory
+01-02 09:13:38.608 I/artd    ( 8845): Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~e85eRWXaUC2QbDZKxw0RTw==/com
+01-02 09:13:38.608 I/artd    ( 8845): Opened FDs: 7:/data/app/~~e85eRWXaUC2QbDZKxw0RTw==/com.warrenpeace113.mahjong-lc6LBMupTDR6AHDhjoCsaA==/base.apk 8:/data/app/~~e85eRWXaUC2QbDZKxw0RTw==/com.warrenpeace113.mahjong-lc6LBMupTDR6AHDhjoCsaA==/oat/x86_64/base.odex.Bd2MEY.tmp 9:/data/app/~~e85eRWXaUC2Qb
+01-02 09:13:38.676 W/dex2oat64( 9405): /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~e85eRWXaUC2QbDZKxw0RTw==/com.warrenpeace113.mahjong-lc6LBMupTDR6AHDhjoCsaA==/base.apk --oat-fd=8 --oat-location=/data/app/~~e85eRWXaUC2QbDZKxw0RTw==/com.warrenpeace113.mahjong-lc6LBMupTDR
+01-02 09:13:38.676 I/dex2oat64( 9405): /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~e85eRWXaUC2QbDZKxw0RTw==/com.warrenpeace113.mahjong-lc6LBMupTDR6AHDhjoCsaA== --compiler-filter=verify --compilation-reason=install --compact-dex-leve
+01-02 09:13:38.745 I/ArtService(  546): Dexopt result: [packageName = com.warrenpeace113.mahjong] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~e85eRWXaUC2QbDZKxw0RTw==/com.warrenpeace113.mahjong-lc6LBMupTDR6AHDhjoCsaA==/base.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=verify,
+01-02 09:13:38.746 V/BackupManagerService(  546): [UserID:0] restoreAtInstall pkg=com.warrenpeace113.mahjong token=7 restoreSet=0
+01-02 09:13:38.747 I/AppsFilter(  546): interaction: PackageSetting{5725f3 com.warrenpeace113.mahjong.two/10194} -> PackageSetting{fcc192f com.warrenpeace113.mahjong/10196} BLOCKED
+01-02 09:13:38.747 I/AppsFilter(  546): interaction: PackageSetting{8c216a1 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{fcc192f com.warrenpeace113.mahjong/10196} BLOCKED
+01-02 09:13:38.759 D/CarrierSvcBindHelper( 1133): onPackageAdded: com.warrenpeace113.mahjong
+01-02 09:13:38.759 I/SdkSandboxManager(  546): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10196, mPackageName='com.warrenpeace113.mahjong, mAppProcessToken='null'}
+01-02 09:13:38.770 I/SafetyLabelChangedBroadcastReceiver( 7891): received broadcast packageName: com.warrenpeace113.mahjong, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+01-02 09:13:38.785 I/AppsFilter(  546): interaction: PackageSetting{fb715ac com.warrenpeace113.mahjong.two/10194} -> PackageSetting{896d275 com.warrenpeace113.mahjong/10196} BLOCKED
+01-02 09:13:38.785 I/AppsFilter(  546): interaction: PackageSetting{7d5720a com.warrenpeace113.mahjong.one/10195} -> PackageSetting{896d275 com.warrenpeace113.mahjong/10196} BLOCKED
+01-02 09:13:38.801 D/ImsResolver( 1133): maybeAddedImsService, packageName: com.warrenpeace113.mahjong
+01-02 09:13:38.807 D/CarrierSvcBindHelper( 1133): onPackageModified: com.warrenpeace113.mahjong
+01-02 09:13:38.838 D/ImsResolver( 1133): maybeAddedImsService, packageName: com.warrenpeace113.mahjong
+01-02 09:13:38.862 I/AiAiEcho( 1785): AppFetcherImplV2 updateApps package:[com.warrenpeace113.mahjong], userId:[0], reason:[package is added.].
+01-02 09:13:38.870 V/SplashScreenExceptionList(  546): SplashScreen checking exception for package com.warrenpeace113.mahjong (target sdk:34) -> false
+01-02 09:13:38.873 V/WindowManagerShell(  903): Transition requested: android.os.BinderProxy@6defe3 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=19 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong/.MainActivity } baseActivity
+01-02 09:13:38.875 I/ActivityTaskManager(  546): START u0 {flg=0x10000000 cmp=com.warrenpeace113.mahjong/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 09:13:38.896 I/ActivityManager(  546): Start proc 9421:com.warrenpeace113.mahjong/u0a196 for next-top-activity {com.warrenpeace113.mahjong/com.warrenpeace113.mahjong.MainActivity}
+01-02 09:13:38.915 D/CoreBackPreview(  546): Window{188378d u0 Splash Screen com.warrenpeace113.mahjong}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@331619b, mPriority=0, mIsAnimationCallback=false}
+01-02 09:13:38.977 I/AiAiEcho( 1785): AppFetcherImpl onPackageChanged com.warrenpeace113.mahjong.
+01-02 09:13:38.980 I/AiAiEcho( 1785): AppIndexer Package:[com.warrenpeace113.mahjong] UserProfile:[0] Enabled:[true].
+01-02 09:13:38.980 I/AiAiEcho( 1785): AppFetcherImplV2 updateApps package:[com.warrenpeace113.mahjong], userId:[0], reason:[package is updated.].
+01-02 09:13:39.126 V/WindowManager(  546): Sent Transition #44 createdAt=01-02 09:13:38.858 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=19 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong/.MainActivity } baseActi
+01-02 09:13:39.126 V/WindowManager(  546):     info={id=44 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{74813c Task{c6ec948 #19 type=standard A=10196:com.warrenpeace113.mahjong}}} m=OPEN f=NONE leash=Surface(name=Task=19)/@0xa583410 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0
+01-02 09:13:39.177 D/nativeloader( 9421): Configuring clns-6 for other apk /data/app/~~e85eRWXaUC2QbDZKxw0RTw==/com.warrenpeace113.mahjong-lc6LBMupTDR6AHDhjoCsaA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~e85eRWXaUC2QbDZKxw0RTw==/com.warrenpeace113.mahjong-lc6LBMupT
+01-02 09:13:39.187 V/GraphicsEnvironment( 9421): ANGLE GameManagerService for com.warrenpeace113.mahjong: false
+01-02 09:13:39.187 V/GraphicsEnvironment( 9421): com.warrenpeace113.mahjong is not listed in per-application setting
+01-02 09:13:39.282 I/cr_VariationsUtils( 9421): Failed reading seed file "/data/user/0/com.warrenpeace113.mahjong/app_webview/variations_seed_new"
+01-02 09:13:39.283 I/cr_VariationsUtils( 9421): Failed reading seed file "/data/user/0/com.warrenpeace113.mahjong/app_webview/variations_seed"
+01-02 09:13:39.380 I/BlockstoreStorage( 5516): Clearing Blockstore Data for package com.warrenpeace113.mahjong [CONTEXT service_id=258 ]
+01-02 09:13:39.388 I/ProximityAuth( 5405): [RecentAppsMediator] Package added: (user=UserHandle{0}) com.warrenpeace113.mahjong
+01-02 09:13:39.389 I/FontLog ( 5405): Package com.warrenpeace113.mahjong has no metadata [CONTEXT service_id=132 ]
+01-02 09:13:39.551 I/ActivityManager(  546): Start proc 9493:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i10 for  {com.warrenpeace113.mahjong/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 09:13:39.563 D/ConnectivityService(  546): requestNetwork for uid/pid:10196/9421 activeRequest: null callbackRequest: 180 [NetworkRequest [ REQUEST id=181, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10196 RequestorUid: 10196 RequestorPkg: com.warrenpeace113.mahjong Un
+01-02 09:13:39.568 D/WifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=181, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10196 RequestorUid: 10196 RequestorPkg: com.warrenpeace113.mahjong UnderlyingNetworks: Null] ]
+01-02 09:13:39.569 D/UntrustedWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=181, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10196 RequestorUid: 10196 RequestorPkg: com.warrenpeace113.mahjong UnderlyingNetworks: Null] ]
+01-02 09:13:39.570 D/OemPaidWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=181, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10196 RequestorUid: 10196 RequestorPkg: com.warrenpeace113.mahjong UnderlyingNetworks: Null] ]
+01-02 09:13:39.570 D/MultiInternetWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=181, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10196 RequestorUid: 10196 RequestorPkg: com.warrenpeace113.mahjong UnderlyingNetworks: Null] ]
+01-02 09:13:39.775 D/CoreBackPreview(  546): Window{2bdfaad u0 com.warrenpeace113.mahjong/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e8c39fd, mPriority=0, mIsAnimationCallback=false}
+01-02 09:13:40.053 I/ActivityTaskManager(  546): Displayed com.warrenpeace113.mahjong/.MainActivity for user 0: +1s200ms
+01-02 09:13:40.110 I/ImeTracker(  546): com.warrenpeace113.mahjong:f4418898: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-02 09:13:40.110 I/ImeTracker(  546): com.warrenpeace113.mahjong:f4418898: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 09:13:40.115 I/GoogleInputMethodService( 1676): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=nul
+01-02 09:13:40.163 W/UsageStatsService(  546): Unexpected activity event reported! (com.warrenpeace113.mahjong.two/com.warrenpeace113.mahjong.MainActivity event : 23 instanceId : 7640235)
+01-02 09:13:40.468 W/InputManager-JNI(  546): Input channel object '188378d Splash Screen com.warrenpeace113.mahjong (client)' was disposed without first being removed with the input manager!
+01-02 09:13:40.480 D/CoreBackPreview(  546): Window{188378d u0 Splash Screen com.warrenpeace113.mahjong EXITING}: Setting back callback null
+01-02 09:13:49.376 I/ActivityManager(  546): Force stopping com.warrenpeace113.mahjong appid=10196 user=-1: installPackageLI
+01-02 09:13:49.383 I/ActivityManager(  546): Killing 9421:com.warrenpeace113.mahjong/u0a196 (adj 0): stop com.warrenpeace113.mahjong due to installPackageLI
+01-02 09:13:49.385 I/PackageManager(  546): Update package com.warrenpeace113.mahjong code path from /data/app/~~e85eRWXaUC2QbDZKxw0RTw==/com.warrenpeace113.mahjong-lc6LBMupTDR6AHDhjoCsaA== to /data/app/~~zfYRZ6PuOujY8nugvwCppw==/com.warrenpeace113.mahjong-pfcDYO4XtWwtFPJvCrLULQ==; Retain data and u
+01-02 09:13:49.385 I/AppsFilter(  546): interaction: PackageSetting{1d80fc com.warrenpeace113.mahjong.two/10194} -> PackageSetting{dbbd0e com.warrenpeace113.mahjong/10196} BLOCKED
+01-02 09:13:49.385 I/AppsFilter(  546): interaction: PackageSetting{76f66f4 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{dbbd0e com.warrenpeace113.mahjong/10196} BLOCKED
+01-02 09:13:49.385 I/AppsFilter(  546): interaction: PackageSetting{1d80fc com.warrenpeace113.mahjong.two/10194} -> PackageSetting{de2dbd5 com.warrenpeace113.mahjong/10196} BLOCKED
+01-02 09:13:49.385 I/AppsFilter(  546): interaction: PackageSetting{76f66f4 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{de2dbd5 com.warrenpeace113.mahjong/10196} BLOCKED
+01-02 09:13:49.386 W/ActivityTaskManager(  546): Force removing ActivityRecord{bfa27eb u0 com.warrenpeace113.mahjong/.MainActivity t19 f}}: app died, no saved state
+01-02 09:13:49.389 V/WindowManagerShell(  903): Transition requested: android.os.BinderProxy@ec5a2ed TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=19 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong/.MainActivity } baseActiv
+01-02 09:13:49.402 I/ImeTracker(  546): com.warrenpeace113.mahjong:4d0bca63: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-02 09:13:49.402 I/ImeTracker(  546): com.warrenpeace113.mahjong:4d0bca63: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 09:13:49.411 D/ConnectivityService(  546): releasing NetworkRequest [ REQUEST id=181, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10196 RequestorUid: 10196 RequestorPkg: com.warrenpeace113.mahjong UnderlyingNetworks: Null] ] (release request)
+01-02 09:13:49.621 I/binder  (    0): undelivered transaction 970208, process died.
+01-02 09:13:49.624 I/binder  (    0): undelivered transaction 970209, process died.
+01-02 09:13:49.626 I/binder  (    0): undelivered transaction 970210, process died.
+01-02 09:13:49.451 I/WindowManager(  546): WIN DEATH: Window{2bdfaad u0 com.warrenpeace113.mahjong/com.warrenpeace113.mahjong.MainActivity}
+01-02 09:13:49.451 W/InputManager-JNI(  546): Input channel object '2bdfaad com.warrenpeace113.mahjong/com.warrenpeace113.mahjong.MainActivity (client)' was disposed without first being removed with the input manager!
+01-02 09:13:49.452 V/ActivityManager(  546): Got obituary of 9421:com.warrenpeace113.mahjong
+01-02 09:13:49.465 W/WindowManager(  546): Failed to deliver inset control state change to w=Window{2bdfaad u0 com.warrenpeace113.mahjong/com.warrenpeace113.mahjong.MainActivity EXITING}
+01-02 09:13:49.601 V/WindowManager(  546): Sent Transition #45 createdAt=01-02 09:13:49.386 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=19 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong/.MainActivity } baseAc
+01-02 09:13:49.621 V/WindowManager(  546):     info={id=45 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{74813c Task{c6ec948 #19 type=standard A=10196:com.warrenpeace113.mahjong}}} m=CLOSE f=NONE leash=Surface(name=Task=19)/@0xa583410 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d
+01-02 09:13:49.633 W/ziparchive( 9586): Unable to open '/data/app/~~zfYRZ6PuOujY8nugvwCppw==/com.warrenpeace113.mahjong-pfcDYO4XtWwtFPJvCrLULQ==/base.dm': No such file or directory
+01-02 09:13:49.633 W/ziparchive( 9586): Unable to open '/data/app/~~zfYRZ6PuOujY8nugvwCppw==/com.warrenpeace113.mahjong-pfcDYO4XtWwtFPJvCrLULQ==/base.dm': No such file or directory
+01-02 09:13:49.653 I/artd    ( 9586): Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~zfYRZ6PuOujY8nugvwCppw==/com
+01-02 09:13:49.653 I/artd    ( 9586): Opened FDs: 7:/data/app/~~zfYRZ6PuOujY8nugvwCppw==/com.warrenpeace113.mahjong-pfcDYO4XtWwtFPJvCrLULQ==/base.apk 8:/data/app/~~zfYRZ6PuOujY8nugvwCppw==/com.warrenpeace113.mahjong-pfcDYO4XtWwtFPJvCrLULQ==/oat/x86_64/base.odex.Ni6UBX.tmp 9:/data/app/~~zfYRZ6PuOujY8
+01-02 09:13:49.720 W/dex2oat64( 9598): /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~zfYRZ6PuOujY8nugvwCppw==/com.warrenpeace113.mahjong-pfcDYO4XtWwtFPJvCrLULQ==/base.apk --oat-fd=8 --oat-location=/data/app/~~zfYRZ6PuOujY8nugvwCppw==/com.warrenpeace113.mahjong-pfcDYO4XtWw
+01-02 09:13:49.720 I/dex2oat64( 9598): /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~zfYRZ6PuOujY8nugvwCppw==/com.warrenpeace113.mahjong-pfcDYO4XtWwtFPJvCrLULQ== --compiler-filter=verify --compilation-reason=install --compact-dex-leve
+01-02 09:13:49.847 I/ArtService(  546): Dexopt result: [packageName = com.warrenpeace113.mahjong] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~zfYRZ6PuOujY8nugvwCppw==/com.warrenpeace113.mahjong-pfcDYO4XtWwtFPJvCrLULQ==/base.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=verify,
+01-02 09:13:49.851 I/AppsFilter(  546): interaction: PackageSetting{1d80fc com.warrenpeace113.mahjong.two/10194} -> PackageSetting{de2dbd5 com.warrenpeace113.mahjong/10196} BLOCKED
+01-02 09:13:49.851 I/AppsFilter(  546): interaction: PackageSetting{76f66f4 com.warrenpeace113.mahjong.one/10195} -> PackageSetting{de2dbd5 com.warrenpeace113.mahjong/10196} BLOCKED
+01-02 09:13:49.865 I/ActivityManager(  546): Force stopping com.warrenpeace113.mahjong appid=10196 user=0: pkg removed
+01-02 09:13:49.865 I/WindowManager(  546):   Force removing ActivityRecord{bfa27eb u0 com.warrenpeace113.mahjong/.MainActivity t19 f} isExiting}
+01-02 09:13:49.865 W/WindowManager(  546): removeAppToken: Attempted to remove non-existing token: Token{22fd3e1 ActivityRecord{bfa27eb u0 com.warrenpeace113.mahjong/.MainActivity t19 f} isExiting}}
+01-02 09:13:49.949 W/PackageConfigPersister(  546): App-specific configuration not found for packageName: com.warrenpeace113.mahjong and userId: 0
+01-02 09:13:49.981 I/SafetyLabelChangedBroadcastReceiver( 7891): received broadcast packageName: com.warrenpeace113.mahjong, current user: UserHandle{0}, packageChangeEvent: UPDATE, intent user: UserHandle{0}
+01-02 09:13:49.984 I/Telecom (  546): CarModeTracker: Package com.warrenpeace113.mahjong is not tracked.: SSH.oR@AYY🔒
+01-02 09:13:49.988 I/SdkSandboxManager(  546): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10196, mPackageName='com.warrenpeace113.mahjong, mAppProcessToken='null'}
+01-02 09:13:49.995 W/AlarmManager(  546): Package com.warrenpeace113.mahjong, uid 10196 lost permission to set exact alarms!
+01-02 09:13:50.017 D/CarrierSvcBindHelper( 1133): onPackageUpdateFinished: com.warrenpeace113.mahjong
+01-02 09:13:50.017 D/CarrierSvcBindHelper( 1133): onPackageModified: com.warrenpeace113.mahjong
+01-02 09:13:50.032 I/SdkSandboxManager(  546): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10196, mPackageName='com.warrenpeace113.mahjong, mAppProcessToken='null'}
+01-02 09:13:50.140 W/WindowManager(  546): Exception thrown during dispatchAppVisibility Window{2bdfaad u0 com.warrenpeace113.mahjong/com.warrenpeace113.mahjong.MainActivity EXITING}
+01-02 09:13:50.181 D/ImsResolver( 1133): maybeAddedImsService, packageName: com.warrenpeace113.mahjong
+01-02 09:13:50.251 I/AiAiEcho( 1785): AppFetcherImpl onPackageChanged com.warrenpeace113.mahjong.
+01-02 09:13:50.255 I/AiAiEcho( 1785): AppIndexer Package:[com.warrenpeace113.mahjong] UserProfile:[0] Enabled:[true].
+01-02 09:13:50.258 I/AiAiEcho( 1785): AppFetcherImplV2 updateApps package:[com.warrenpeace113.mahjong], userId:[0], reason:[package is updated.].
+01-02 09:13:50.296 V/SplashScreenExceptionList(  546): SplashScreen checking exception for package com.warrenpeace113.mahjong (target sdk:34) -> false
+01-02 09:13:50.300 V/WindowManagerShell(  903): Transition requested: android.os.BinderProxy@78f098e TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=20 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong/.MainActivity } baseActivit
+01-02 09:13:50.300 I/ActivityTaskManager(  546): START u0 {flg=0x10000000 cmp=com.warrenpeace113.mahjong/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 09:13:50.372 I/ActivityManager(  546): Start proc 9621:com.warrenpeace113.mahjong/u0a196 for next-top-activity {com.warrenpeace113.mahjong/com.warrenpeace113.mahjong.MainActivity}
+01-02 09:13:50.596 V/WindowManager(  546): Sent Transition #46 createdAt=01-02 09:13:50.288 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=20 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.warrenpeace113.mahjong/.MainActivity } baseActi
+01-02 09:13:50.596 V/WindowManager(  546):     info={id=46 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{a786285 Task{cee912f #20 type=standard A=10196:com.warrenpeace113.mahjong}}} m=OPEN f=NONE leash=Surface(name=Task=20)/@0x90562c9 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=
+01-02 09:13:50.646 I/eace113.mahjong( 9621): Failed to add image file: Failed to find OatDexFile for DexFile /data/app/~~e85eRWXaUC2QbDZKxw0RTw==/com.warrenpeace113.mahjong-lc6LBMupTDR6AHDhjoCsaA==/base.apk (canonical path /data/app/~~e85eRWXaUC2QbDZKxw0RTw==/com.warrenpeace113.mahjong-lc6LBMupTDR6A
+01-02 09:13:50.646 D/nativeloader( 9621): Configuring clns-6 for other apk /data/app/~~zfYRZ6PuOujY8nugvwCppw==/com.warrenpeace113.mahjong-pfcDYO4XtWwtFPJvCrLULQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~zfYRZ6PuOujY8nugvwCppw==/com.warrenpeace113.mahjong-pfcDYO4Xt
+01-02 09:13:50.649 V/GraphicsEnvironment( 9621): ANGLE GameManagerService for com.warrenpeace113.mahjong: false
+01-02 09:13:50.649 V/GraphicsEnvironment( 9621): com.warrenpeace113.mahjong is not listed in per-application setting
+01-02 09:13:50.657 I/ProximityAuth( 5405): [RecentAppsMediator] Package added: (user=UserHandle{0}) com.warrenpeace113.mahjong
+01-02 09:13:50.780 W/SQLiteLog( 5516): (28) double-quoted string literal: "com.warrenpeace113.mahjong"
+01-02 09:13:50.792 I/FontLog ( 5405): Package com.warrenpeace113.mahjong has no metadata [CONTEXT service_id=132 ]
+01-02 09:13:50.875 I/ActivityManager(  546): Start proc 9693:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i11 for  {com.warrenpeace113.mahjong/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 09:13:50.964 D/ConnectivityService(  546): requestNetwork for uid/pid:10196/9621 activeRequest: null callbackRequest: 183 [NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10196 RequestorUid: 10196 RequestorPkg: com.warrenpeace113.mahjong Un
+01-02 09:13:50.968 D/WifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10196 RequestorUid: 10196 RequestorPkg: com.warrenpeace113.mahjong UnderlyingNetworks: Null] ]
+01-02 09:13:50.968 D/UntrustedWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10196 RequestorUid: 10196 RequestorPkg: com.warrenpeace113.mahjong UnderlyingNetworks: Null] ]
+01-02 09:13:50.968 D/OemPaidWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10196 RequestorUid: 10196 RequestorPkg: com.warrenpeace113.mahjong UnderlyingNetworks: Null] ]
+01-02 09:13:50.968 D/MultiInternetWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10196 RequestorUid: 10196 RequestorPkg: com.warrenpeace113.mahjong UnderlyingNetworks: Null] ]
+01-02 09:13:51.080 D/CoreBackPreview(  546): Window{9a15ddd u0 com.warrenpeace113.mahjong/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3bccbe4, mPriority=-1, mIsAnimationCallback=false}
+01-02 09:13:51.081 D/CoreBackPreview(  546): Window{9a15ddd u0 com.warrenpeace113.mahjong/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3da784d, mPriority=0, mIsAnimationCallback=false}
+01-02 09:13:51.547 I/ActivityTaskManager(  546): Displayed com.warrenpeace113.mahjong/.MainActivity for user 0: +1s259ms
+01-02 09:13:51.590 I/ImeTracker(  546): com.warrenpeace113.mahjong:e180b4e0: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-02 09:13:51.590 I/ImeTracker(  546): com.warrenpeace113.mahjong:e180b4e0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 09:13:51.601 I/GoogleInputMethodService( 1676): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=nul
+01-02 09:13:51.668 W/UsageStatsService(  546): Unexpected activity event reported! (com.warrenpeace113.mahjong.two/com.warrenpeace113.mahjong.MainActivity event : 23 instanceId : 7640235)
+01-02 09:13:51.951 W/InputManager-JNI(  546): Input channel object '7f96b7d Splash Screen com.warrenpeace113.mahjong (client)' was disposed without first being removed with the input manager!
+01-02 09:13:56.987 I/binder  (    0): undelivered transaction 909960, process died.
+01-02 09:13:56.990 I/binder  (    0): undelivered transaction 910410, process died.
+01-02 09:13:56.992 I/binder  (    0): undelivered transaction 910526, process died.
+01-02 09:13:56.993 I/binder  (    0): undelivered transaction 939070, process died.
+01-02 09:13:57.000 I/binder  (    0): undelivered transaction 939172, process died.
+01-02 09:13:57.005 I/binder  (    0): undelivered transaction 939555, process died.
+01-02 09:13:57.006 I/binder  (    0): undelivered transaction 940508, process died.
+01-02 09:13:57.034 I/binder  (    0): undelivered transaction 949470, process died.
+01-02 09:13:57.036 I/binder  (    0): undelivered transaction 971270, process died.
+01-02 09:13:57.039 I/binder  (    0): undelivered transaction 971397, process died.
+01-02 09:13:56.897 I/StatusBarManagerService(  546): binder died for pkg=com.google.android.googlesdksetup

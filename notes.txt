@@ -1,0 +1,62 @@
+ 161 s  settled: 3.72 4.13 1.81 1/2712 6225
+ 166 s  network: --- prod-blue.public-broker.com ping statistics --- 2 packets transmitted, 0 received, 100% packet loss, time 1018ms / DnsAddresses: [ /10.0.2.3 ] DnsAddresses: [10.0.2.3] DnsAddresses: [ /10.0.2.3,/10.0.2.4 ]
+ 166 s  Android 14, API 34, versionName=113.0.5672.136
+ 166 s  versionCode=527581 minSdk=26 targetSdk=34 versionName=1.5.0 (2 Jan 2027)
+ 179 s  TotalTime: 787 ms to open
+ 192 s  OK release
+ 202 s  page: {"secure":true,"crypto":true,"squeeze":"function","fonts":true,"size":[412,818,1.75],"code":"MEV3-8EQ6","version":"1.5.0 (2 Jan 2027)","online":true,"agent":"Chrome/113.0.5672.136","ways":{"wifi":true,"barred":false,"older":false,"net":true}}
+ 211 s  from Play to the main menu: 1482 ms, 12 frames, half of them within 50 ms
+ 215 s  solo opens
+ 218 s  multi opens
+ 223 s  cards opens
+ 228 s  set opens
+ 232 s  me opens
+ 240 s  looks opens
+ 265 s  opening, in ms: {"answer":170.20000000001164,"ready":1075.8999999999942,"drawn":4489.5}
+ 267 s  swiping a tile from the edge moved it: true
+ 268 s  a swipe from the edge of the table opens the menu: true
+ 284 s  moves: Pick 3 tiles / Pass 3 blind / vote / No trade / Pick a tile
+ 300 s  ok  the match is still there after the app was killed
+ 300 s  OK play
+ 303 s  on its side: 842,364,842,true
+ 322 s  OK landscape
+ 329 s  ok  copy, paste, share
+ 329 s  screen stays on: true
+ 350 s  ok  a photo from the phone, by Photo taken on Jan 2, 2027, 9:09:25 AM: 320x320, 855 characters for others, top red, bottom blue
+ 358 s  what goes to a friend: Mahjong.apk
+ 372 s  OK small
+ 376 s  ways: {"wifi":true,"barred":false,"older":false,"net":true}
+ 393 s  ok  the other app saw the table 17.4 s after it was started
+ 414 s  signs for iPhones:
+2027-01-02T09:10:12.562838 - [MdnsAdvertiser] Adding service name: e74c111412e95985-a, type: _amjong._tcp, hostAddresses: , port: 42097, network: null, txtRecord:  with ID 6 and subtype null
+  2027-01-02T09:08:47.878049 - [MdnsAdvertiser] Adding service name: 1269eb677abc752f-a, type: _amjong._tcp, hostAddresses: , port: 33013, network: null, txtRecord:  with ID 5 and subtype null
+  2027-01-02T09:07:09.272990 - [MdnsAdvertiser] Adding service name: 0d454b8a86450903-a, type: _amjong._tcp, hostAddresses: , port: 38537, network: null, txtRecord:  with ID 4 and subtype null
+  2027-01-02T09:06:54.404368 - [MdnsAdvertiser] Adding service name: 9dd1a5a3e9ea6ed5-a, type: _amjong._tcp, hostAddresses: , port: 46169, network: null, txtRecord:  with ID 3 and subtype null
+  2027-01-02T09:06:42.855351 - [MdnsAdvertiser] Adding service name: 02400b35236b72a5-a, type: _amjong._tcp, hostAddresses: , port: 45597, network: null, txtRecord:  with ID 2 and subtype null
+ 437 s  two apps, one table: hand 1, 4 thrown, 96 left; the other app is in hand 1
+ 446 s  OK wifi
+ 447 s  the newest release: 518578, versionName=1.4.2 (2 Jan 2027)
+ 463 s  http://127.0.0.1:8099/warrenpeace113/mahjong: version 9.9 (900000), 9767354 bytes, sha256:3e2eee548f1a8bae945705082912cab33b3dca85159ff37a0a8d884c98c9801b
+ 482 s  ok  quiet while there is nothing to get, and asked, it says: New versions are set to private on GitHub, so the app can’t see them.
+ 494 s  it says: Version 9.9 is here You have version 1.4.2. Your cards, your record and your match stay as they are. Everything is new. Really everything. The first time, your phone asks whether Mahjong may install apps. Tap Settings, turn it on, then go back. Later Update now
+ 545 s  ok  updated by itself to a version with a new key, and everything is still there
+ 545 s  signatures=PackageSignatures{1cc311e version:3, signatures:[34a6e6c8], past signatures:[1505e28a flags: 1, 34a6e6c8 flags: 17]}
+ 554 s  http://127.0.0.1:8099/warrenpeace113/mahjong: version 10 (900001), 9767350 bytes, sha256:9efb09be3575d71c1f28e7d8b3bee0ba8ec8fd8ee7d2bafd26499574ccafb89c
+ 568 s  ok  an app from somebody else is refused
+ 569 s  http://127.0.0.1:8099/warrenpeace113/mahjong: version 10 (900001), 9755413 bytes, sha256:02ae1ba387574004b062f5c8b842c1c417d0eb2ad27d43c42a980085cfac081e
+ 570 s  ok  one with only the old key is refused
+ 571 s  http://127.0.0.1:8099/warrenpeace113/mahjong: version 10 (900001), 9767354 bytes, sha256:38d189c8328cc0f59c057f44837a1c81aa2cd338b3d83fc39b2f94ea0c0ed4f1
+ 573 s  ok  one with a stranger’s key that the old one vouches for is refused
+ 573 s  http://127.0.0.1:8099/warrenpeace113/mahjong: version 10 (900001), 9767354 bytes, sha256:d0406ce0893a38e41181c8da735be16961fcf6327499fdd095f80b85771784e4
+ 584 s  ok  the second time it’s two taps, and it came out of the package
+ 584 s  OK update
+ 595 s  the newest release: 518578
+ 595 s  Success
+ 608 s  ok  518578 became 527581, signed with the real key
+ 608 s  signatures=PackageSignatures{6ec59e3 version:3, signatures:[f5a35630], past signatures:[1505e28a flags: 1, f5a35630 flags: 17]}
+ 608 s  OK signed
+ 608 s  no traces: Command failed: adb shell cat /data/anr/anr_2027-01-02-09-10-27-199
+cat: /data/anr/anr_2027-01-02-09-10-27-199: Permission denied
+
+ 608 s  others that did not respond on this slow emulator: 0
+ 608 s  all fine
