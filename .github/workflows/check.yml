@@ -279,6 +279,26 @@ jobs:
           mkdir -p out && cd out && git init -q -b results && git add -A && git -c user.name=check -c user.email=check@localhost commit -qm "${{ github.sha }}" --allow-empty
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/results-accounts
 
+  cloud: # [cloud]: does the studio's real Firebase project answer as it should?
+    if: contains(github.event.head_commit.message, '[cloud')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Knock
+        run: |
+          mkdir -p out && (cd game && npm ci --no-audit --no-fund) && (check/cloud.sh || echo FAILED) 2>&1 | tee out/cloud.txt
+      - name: Keep the notes
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out && cd out && git init -q -b results && git add -A && git -c user.name=check -c user.email=check@localhost commit -qm "${{ github.sha }}" --allow-empty
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/results-cloud
+
   relays:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[relays]')
     runs-on: ubuntu-latest
