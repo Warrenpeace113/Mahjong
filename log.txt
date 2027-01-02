@@ -1,0 +1,161 @@
+01-02 05:03:21.781 I/PackageManager.DexOptimizer( 1696): Running dexopt (dexoptNeeded=1) on: /data/app/vmdl1292409044.tmp/base.apk pkg=com.greyhaveninteractive.mahjong isa=x86_64 dexoptFlags=boot_complete,public target-filter=quicken oatDir=/data/app/vmdl1292409044.tmp/oat sharedLibraries=null
+01-02 05:03:22.143 V/BackupManagerService( 1696): restoreAtInstall pkg=com.greyhaveninteractive.mahjong token=1 restoreSet=0
+01-02 05:03:22.147 W/BroadcastQueue( 1696): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.greyhaveninteractive.mahjong flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+01-02 05:03:22.148 W/BroadcastQueue( 1696): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.greyhaveninteractive.mahjong flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+01-02 05:03:22.148 W/BroadcastQueue( 1696): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.greyhaveninteractive.mahjong flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+01-02 05:03:22.151 W/BroadcastQueue( 1696): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.greyhaveninteractive.mahjong flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+01-02 05:03:22.163 D/ImsResolver( 1992): maybeAddedImsService, packageName: com.greyhaveninteractive.mahjong
+01-02 05:03:22.168 I/ActivityManager( 1696): START u0 {flg=0x10000000 cmp=com.greyhaveninteractive.mahjong/com.warrenpeace113.mahjong.MainActivity} from uid 2000
+01-02 05:03:22.175 W/GCM     ( 1835): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.greyhaveninteractive.mahjong flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+01-02 05:03:22.175 W/GCM     ( 1835): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.greyhaveninteractive.mahjong flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+01-02 05:03:22.186 I/ActivityManager( 1696): Start proc 4649:com.greyhaveninteractive.mahjong/u0a77 for activity com.greyhaveninteractive.mahjong/com.warrenpeace113.mahjong.MainActivity
+01-02 05:03:22.200 I/zygote64( 4649): Rejecting re-init on previously-failed class java.lang.Class<com.warrenpeace113.mahjong.MainActivity$$ExternalSyntheticLambda7>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/graphics/ImageDecoder$OnHeaderDecodedListener;
+01-02 05:03:22.200 I/zygote64( 4649): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.graphics.ImageDecoder$OnHeaderDecodedListener" on path: DexPathList[[zip file "/data/app/com.greyhaveninteractive.mahjong-yNxlvKHF381rc4v6lkCPNA==/base.apk"],nativeLibraryDirectories=[/data/app/com.greyhaveninteractive.mahjong-yNxlvKHF381rc4v6lkCPNA==/lib/x86_64, /system/lib64, /vendor/lib64]]
+01-02 05:03:22.200 I/zygote64( 4649): Rejecting re-init on previously-failed class java.lang.Class<com.warrenpeace113.mahjong.MainActivity$$ExternalSyntheticLambda7>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/graphics/ImageDecoder$OnHeaderDecodedListener;
+01-02 05:03:22.200 I/zygote64( 4649): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.graphics.ImageDecoder$OnHeaderDecodedListener" on path: DexPathList[[zip file "/data/app/com.greyhaveninteractive.mahjong-yNxlvKHF381rc4v6lkCPNA==/base.apk"],nativeLibraryDirectories=[/data/app/com.greyhaveninteractive.mahjong-yNxlvKHF381rc4v6lkCPNA==/lib/x86_64, /system/lib64, /vendor/lib64]]
+01-02 05:03:22.200 I/zygote64( 4649): Rejecting re-init on previously-failed class java.lang.Class<com.warrenpeace113.mahjong.MainActivity$$ExternalSyntheticLambda7>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/graphics/ImageDecoder$OnHeaderDecodedListener;
+01-02 05:03:22.200 I/zygote64( 4649): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.graphics.ImageDecoder$OnHeaderDecodedListener" on path: DexPathList[[zip file "/data/app/com.greyhaveninteractive.mahjong-yNxlvKHF381rc4v6lkCPNA==/base.apk"],nativeLibraryDirectories=[/data/app/com.greyhaveninteractive.mahjong-yNxlvKHF381rc4v6lkCPNA==/lib/x86_64, /system/lib64, /vendor/lib64]]
+01-02 05:03:22.226 I/ChromeSync( 2150): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.greyhaveninteractive.mahjong flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+01-02 05:03:22.235 I/ChromeSync( 2150): [Persistence,AffiliationManager] One of affiliation or grouping data for android://Fd0IuYxG7nGTUQNcNvfkISX8ncm-4gz8H7uHAM92YuAQje98pd7rWRjfYRj1lmvqIpgfk1WW8lW9FLGh_yrVgg==@com.greyhaveninteractive.mahjong/ was not found. Marking affiliation data as stale...
+01-02 05:03:22.242 I/WebViewFactory( 4649): Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+01-02 05:03:22.279 I/zygote64( 4649):   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+01-02 05:03:22.279 I/zygote64( 4649):   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+01-02 05:03:22.279 I/zygote64( 4649):   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+01-02 05:03:22.279 I/zygote64( 4649):   at boolean com.warrenpeace113.mahjong.Older.is(android.app.Activity) (Older.java:30)
+01-02 05:03:22.279 I/zygote64( 4649):   at void com.warrenpeace113.mahjong.MainActivity.show() (MainActivity.java:152)
+01-02 05:03:22.279 I/zygote64( 4649):   at void com.warrenpeace113.mahjong.MainActivity.onCreate(android.os.Bundle) (MainActivity.java:148)
+01-02 05:03:22.279 I/zygote64( 4649):   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+01-02 05:03:22.279 I/zygote64( 4649):   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+01-02 05:03:22.279 I/zygote64( 4649):   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+01-02 05:03:22.279 I/zygote64( 4649):   at boolean com.warrenpeace113.mahjong.Older.is(android.app.Activity) (Older.java:30)
+01-02 05:03:22.279 I/zygote64( 4649):   at void com.warrenpeace113.mahjong.MainActivity.show() (MainActivity.java:152)
+01-02 05:03:22.279 I/zygote64( 4649):   at void com.warrenpeace113.mahjong.MainActivity.onCreate(android.os.Bundle) (MainActivity.java:148)
+01-02 05:03:22.280 I/zygote64( 4649):   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+01-02 05:03:22.280 I/zygote64( 4649):   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+01-02 05:03:22.280 I/zygote64( 4649):   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+01-02 05:03:22.280 I/zygote64( 4649):   at boolean com.warrenpeace113.mahjong.Older.is(android.app.Activity) (Older.java:30)
+01-02 05:03:22.280 I/zygote64( 4649):   at void com.warrenpeace113.mahjong.MainActivity.show() (MainActivity.java:152)
+01-02 05:03:22.280 I/zygote64( 4649):   at void com.warrenpeace113.mahjong.MainActivity.onCreate(android.os.Bundle) (MainActivity.java:148)
+01-02 05:03:22.280 I/zygote64( 4649):   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+01-02 05:03:22.280 I/zygote64( 4649):   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+01-02 05:03:22.280 I/zygote64( 4649):   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+01-02 05:03:22.280 I/zygote64( 4649):   at boolean com.warrenpeace113.mahjong.Older.is(android.app.Activity) (Older.java:30)
+01-02 05:03:22.280 I/zygote64( 4649):   at void com.warrenpeace113.mahjong.MainActivity.show() (MainActivity.java:152)
+01-02 05:03:22.280 I/zygote64( 4649):   at void com.warrenpeace113.mahjong.MainActivity.onCreate(android.os.Bundle) (MainActivity.java:148)
+01-02 05:03:22.280 I/zygote64( 4649):   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+01-02 05:03:22.280 I/zygote64( 4649):   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+01-02 05:03:22.280 I/zygote64( 4649):   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+01-02 05:03:22.280 I/zygote64( 4649):   at boolean com.warrenpeace113.mahjong.Older.is(android.app.Activity) (Older.java:30)
+01-02 05:03:22.280 I/zygote64( 4649):   at void com.warrenpeace113.mahjong.MainActivity.show() (MainActivity.java:152)
+01-02 05:03:22.280 I/zygote64( 4649):   at void com.warrenpeace113.mahjong.MainActivity.onCreate(android.os.Bundle) (MainActivity.java:148)
+01-02 05:03:22.280 I/zygote64( 4649):   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+01-02 05:03:22.280 I/zygote64( 4649):   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+01-02 05:03:22.280 I/zygote64( 4649):   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+01-02 05:03:22.280 I/zygote64( 4649):   at boolean com.warrenpeace113.mahjong.Older.is(android.app.Activity) (Older.java:30)
+01-02 05:03:22.280 I/zygote64( 4649):   at void com.warrenpeace113.mahjong.MainActivity.show() (MainActivity.java:152)
+01-02 05:03:22.280 I/zygote64( 4649):   at void com.warrenpeace113.mahjong.MainActivity.onCreate(android.os.Bundle) (MainActivity.java:148)
+01-02 05:03:22.290 E/cr_VariationsUtils( 4649): Failed reading seed file "/data/user/0/com.greyhaveninteractive.mahjong/app_webview/variations_seed_new": /data/user/0/com.greyhaveninteractive.mahjong/app_webview/variations_seed_new (No such file or directory)
+01-02 05:03:22.290 E/cr_VariationsUtils( 4649): Failed reading seed file "/data/user/0/com.greyhaveninteractive.mahjong/app_webview/variations_seed": /data/user/0/com.greyhaveninteractive.mahjong/app_webview/variations_seed (No such file or directory)
+01-02 05:03:22.290 I/chromium( 4649): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+01-02 05:03:22.301 I/ActivityManager( 1696): Start proc 4690:com.android.chrome:webview_service/u0a43 for service com.android.chrome/org.chromium.android_webview.services.VariationsSeedServer
+01-02 05:03:22.312 I/Zygote  ( 1696): Process: zygote socket webview_zygote opened, supported ABIS: x86_64,x86
+01-02 05:03:22.312 D/WebViewZygote( 1696): Preloading package /system/app/Chrome/Chrome.apk /system/app/Chrome/lib/x86:/system/app/Chrome/Chrome.apk!/lib/x86
+01-02 05:03:22.322 I/Zygote  ( 1696): Process: zygote socket webview_zygote opened, supported ABIS: x86_64,x86
+01-02 05:03:22.323 I/WebViewZygoteInit( 1890): Beginning package preload
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890): Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at boolean com.android.internal.os.WebViewZygoteInit$WebViewZygoteConnection.handlePreloadPackage(java.lang.String, java.lang.String, java.lang.String) (WebViewZygoteInit.java:92)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at boolean com.android.internal.os.ZygoteConnection.runOnce(com.android.internal.os.ZygoteServer) (ZygoteConnection.java:179)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at void com.android.internal.os.ZygoteServer.runSelectLoop(java.lang.String) (ZygoteServer.java:164)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at void com.android.internal.os.WebViewZygoteInit.main(java.lang.String[]) (WebViewZygoteInit.java:118)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86, /system/app/Chrome/Chrome.apk!/lib/x86, /system/lib, /vendor/lib]]
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:93)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:379)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at boolean com.android.internal.os.WebViewZygoteInit$WebViewZygoteConnection.handlePreloadPackage(java.lang.String, java.lang.String, java.lang.String) (WebViewZygoteInit.java:92)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at boolean com.android.internal.os.ZygoteConnection.runOnce(com.android.internal.os.ZygoteServer) (ZygoteConnection.java:179)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at void com.android.internal.os.ZygoteServer.runSelectLoop(java.lang.String) (ZygoteServer.java:164)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at void com.android.internal.os.WebViewZygoteInit.main(java.lang.String[]) (WebViewZygoteInit.java:118)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890): 
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890): Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at boolean com.android.internal.os.WebViewZygoteInit$WebViewZygoteConnection.handlePreloadPackage(java.lang.String, java.lang.String, java.lang.String) (WebViewZygoteInit.java:92)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at boolean com.android.internal.os.ZygoteConnection.runOnce(com.android.internal.os.ZygoteServer) (ZygoteConnection.java:179)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at void com.android.internal.os.ZygoteServer.runSelectLoop(java.lang.String) (ZygoteServer.java:164)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at void com.android.internal.os.WebViewZygoteInit.main(java.lang.String[]) (WebViewZygoteInit.java:118)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86, /system/app/Chrome/Chrome.apk!/lib/x86, /system/lib, /vendor/lib]]
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:93)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:379)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at boolean com.android.internal.os.WebViewZygoteInit$WebViewZygoteConnection.handlePreloadPackage(java.lang.String, java.lang.String, java.lang.String) (WebViewZygoteInit.java:92)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at boolean com.android.internal.os.ZygoteConnection.runOnce(com.android.internal.os.ZygoteServer) (ZygoteConnection.java:179)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at void com.android.internal.os.ZygoteServer.runSelectLoop(java.lang.String) (ZygoteServer.java:164)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at void com.android.internal.os.WebViewZygoteInit.main(java.lang.String[]) (WebViewZygoteInit.java:118)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890): 
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890): Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at boolean com.android.internal.os.WebViewZygoteInit$WebViewZygoteConnection.handlePreloadPackage(java.lang.String, java.lang.String, java.lang.String) (WebViewZygoteInit.java:92)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at boolean com.android.internal.os.ZygoteConnection.runOnce(com.android.internal.os.ZygoteServer) (ZygoteConnection.java:179)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at void com.android.internal.os.ZygoteServer.runSelectLoop(java.lang.String) (ZygoteServer.java:164)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at void com.android.internal.os.WebViewZygoteInit.main(java.lang.String[]) (WebViewZygoteInit.java:118)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86, /system/app/Chrome/Chrome.apk!/lib/x86, /system/lib, /vendor/lib]]
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:93)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:379)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at boolean com.android.internal.os.WebViewZygoteInit$WebViewZygoteConnection.handlePreloadPackage(java.lang.String, java.lang.String, java.lang.String) (WebViewZygoteInit.java:92)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at boolean com.android.internal.os.ZygoteConnection.runOnce(com.android.internal.os.ZygoteServer) (ZygoteConnection.java:179)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at void com.android.internal.os.ZygoteServer.runSelectLoop(java.lang.String) (ZygoteServer.java:164)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890):   at void com.android.internal.os.WebViewZygoteInit.main(java.lang.String[]) (WebViewZygoteInit.java:118)
+01-02 05:03:22.326 I//system/bin/webview_zygote32( 1890): 
+01-02 05:03:22.330 I/WebViewZygoteInit( 1890): Package preload done
+01-02 05:03:22.341 E//system/bin/webview_zygote32( 4706): failed to make and chown /acct/uid_99000: Permission denied
+01-02 05:03:22.341 W//system/bin/webview_zygote32( 4706): Unexpected CPU variant for X86 using defaults: x86_64
+01-02 05:03:22.343 I/ActivityManager( 1696): Start proc 4706:com.android.chrome:sandboxed_process0/u0i0 for webview_service com.greyhaveninteractive.mahjong/org.chromium.content.app.SandboxedProcessService0
+01-02 05:03:22.346 I/cr_BrowserStartup( 4649): Initializing chromium process, singleProcess=false
+01-02 05:03:22.649 I/ActivityManager( 1696): Displayed com.greyhaveninteractive.mahjong/com.warrenpeace113.mahjong.MainActivity: +473ms
+01-02 05:03:22.656 W/cr_CrashFileManager( 4649): /data/user/0/com.greyhaveninteractive.mahjong/cache/WebView/Crash Reports does not exist or is not a directory
+01-02 05:03:26.748 D/AndroidRuntime( 4756): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 05:03:26.878 D/AndroidRuntime( 4756): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 05:03:27.893 D/AndroidRuntime( 4756): Shutting down VM
+01-02 05:03:28.181 D/ProfileInstaller( 4649): Installing profile for com.greyhaveninteractive.mahjong
+01-02 05:03:29.536 I/ActivityManager( 1696): START u0 {flg=0x10000000 cmp=com.greyhaveninteractive.mahjong/com.warrenpeace113.mahjong.MainActivity} from uid 2000
+01-02 05:03:31.122 D/AndroidRuntime( 4803): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 05:03:31.151 D/AndroidRuntime( 4803): Calling main entry com.android.commands.input.Input
+01-02 05:03:31.154 D/AndroidRuntime( 4803): Shutting down VM
+01-02 05:03:37.784 I/ActivityManager( 1696): START u0 {flg=0x10000000 cmp=com.greyhaveninteractive.mahjong/com.warrenpeace113.mahjong.MainActivity} from uid 2000
+01-02 05:05:37.800 I/ActivityManager( 1696): START u0 {flg=0x10000000 cmp=com.greyhaveninteractive.mahjong/com.warrenpeace113.mahjong.MainActivity} from uid 2000
+01-02 05:05:39.384 D/AndroidRuntime( 5028): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 05:05:39.413 D/AndroidRuntime( 5028): Calling main entry com.android.commands.input.Input
+01-02 05:05:39.417 D/AndroidRuntime( 5028): Shutting down VM
+01-02 05:05:39.430 I/ActivityManager( 1696): START u0 {cmp=com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity (has extras)} from uid 10043
+01-02 05:05:39.532 I/chromium( 4781): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+01-02 05:05:40.086 I/cr_BrowserStartup( 4781): Initializing chromium process, singleProcess=false
+01-02 05:05:40.086 I/ActivityManager( 1696): Displayed com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity: +616ms (total +669ms)
+01-02 05:05:40.094 E//system/bin/webview_zygote32( 5063): failed to make and chown /acct/uid_99001: Permission denied
+01-02 05:05:40.094 W//system/bin/webview_zygote32( 5063): Unexpected CPU variant for X86 using defaults: x86_64
+01-02 05:05:40.103 I/ActivityManager( 1696): Start proc 5063:com.android.chrome:sandboxed_process0/u0i1 for webview_service com.android.chrome/org.chromium.content.app.SandboxedProcessService0
+01-02 05:05:40.159 E/WebViewFactory( 5063): can't load with relro file; address space not reserved
+01-02 05:05:40.246 I/ActivityManager( 1696): Start proc 5092:com.android.chrome:privileged_process0/u0a43 for service com.android.chrome/org.chromium.content.app.PrivilegedProcessService0
+01-02 05:05:40.307 I/chromium( 5092): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+01-02 05:05:40.953 I/ActivityManager( 1696): START u0 {flg=0x10000000 cmp=com.greyhaveninteractive.mahjong/com.warrenpeace113.mahjong.MainActivity} from uid 2000
+01-02 05:05:41.049 I/ActivityManager( 1696): Displayed com.greyhaveninteractive.mahjong/com.warrenpeace113.mahjong.MainActivity: +86ms
+01-02 05:05:42.633 D/AndroidRuntime( 5134): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 05:05:42.662 D/AndroidRuntime( 5134): Calling main entry com.android.commands.input.Input
+01-02 05:05:42.666 D/AndroidRuntime( 5134): Shutting down VM
+01-02 05:05:42.860 W/ErrorProcessor( 2615): onFatalError, processing error from engine(4)
+01-02 05:05:43.687 I/ActivityManager( 1696): START u0 {flg=0x10000000 cmp=com.greyhaveninteractive.mahjong/com.warrenpeace113.mahjong.MainActivity} from uid 2000

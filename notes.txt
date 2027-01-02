@@ -1,0 +1,10 @@
+  20 s  settled: 3.97 1.02 0.34 15/1381 4407
+  25 s  network: --- prod-blue.public-broker.com ping statistics --- 2 packets transmitted, 0 received, 100% packet loss, time 1006ms / DnsAddresses: [10.0.2.3,] DnsAddresses: [10.0.2.3,]
+  40 s  Android 8.0.0, API 26, versionName=69.0.3497.100
+  40 s  Chrome 69 is too old for the game
+  47 s  an old phone says:  |  |  |  |  | One update first | The game needs a newer version of Chrome. It’s a part of your phone, and Google Play has the update. | Update Chrome |  | 
+  55 s  and the button leads to com.android.internal.app.ResolverActivity
+ 177 s  the phone dropped off the line: spawnSync adb ETIMEDOUT
+ 184 s  OK old
+ 184 s  others that did not respond on this slow emulator: 0
+ 184 s  all fine

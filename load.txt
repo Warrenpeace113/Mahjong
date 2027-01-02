@@ -1,0 +1,13 @@
+05:02:41 1.88 0.40 0.13 8/620 2448 MemAvailable: 2435332 kB SwapFree: 0 kB  host 1.95 2424MB of 11962 free
+05:02:56 4.31 1.04 0.35 2/1366 4339 MemAvailable: 2117072 kB SwapFree: 0 kB  host 2.24 3264MB of 11149 free
+05:03:11 3.36 0.99 0.34 1/1363 4569 MemAvailable: 2109348 kB SwapFree: 0 kB  host 1.88 3265MB of 11160 free
+05:03:26 2.61 0.94 0.33 1/1359 4752 MemAvailable: 2102136 kB SwapFree: 0 kB  host 1.62 3269MB of 11196 free
+05:03:41 2.03 0.89 0.33 1/1179 4889 MemAvailable: 2158892 kB SwapFree: 0 kB  host 1.26 3310MB of 11153 free
+05:03:56 1.58 0.85 0.32 1/1145 4932 MemAvailable: 2172776 kB SwapFree: 0 kB  host 0.98 3310MB of 11152 free
+05:04:11 1.23 0.81 0.32 1/1140 4939 MemAvailable: 2168452 kB SwapFree: 0 kB  host 0.76 3310MB of 11153 free
+05:04:26 0.96 0.77 0.31 1/1135 4945 MemAvailable: 2168676 kB SwapFree: 0 kB  host 0.59 3309MB of 11152 free
+05:04:41 0.74 0.73 0.30 1/1135 4981 MemAvailable: 2168080 kB SwapFree: 0 kB  host 0.46 3309MB of 11149 free
+05:04:56 0.58 0.69 0.30 1/1121 4993 MemAvailable: 2171208 kB SwapFree: 0 kB  host 0.36 3309MB of 11153 free
+05:05:11 0.45 0.66 0.29 1/1119 5011 MemAvailable: 2168592 kB SwapFree: 0 kB  host 0.28 3309MB of 11152 free
+05:05:26 0.35 0.62 0.29 1/1119 5020 MemAvailable: 2178616 kB SwapFree: 0 kB  host 0.28 3309MB of 11514 free
+05:05:41 0.27 0.59 0.28 3/1172 5132 MemAvailable: 2141344 kB SwapFree: 0 kB  host 0.54 3387MB of 11438 free
