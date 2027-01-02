@@ -1,0 +1,31 @@
+  79 s  built in 34 s
+  79 s  OK build, 34 s
+ 230 s  iPhone 17, iOS 26.5, on after 149 s
+ 371 s  the finger is there after 118 s
+ 432 s  open after 59.3 s
+ 435 s  page: {"secure":true,"crypto":true,"squeeze":"function","fonts":true,"size":[402,874,3],"edges":["62px","0px","34px","0px"],"kind":"iPhone","version":"1.5.0 (2 Jan 2027)","online":true,"ways":{"wifi":false,"barred":false,"older":false,"net":true},"sound":"suspended/running","session":"ambient","code":"ADNN-QFHD","touch":5,"agent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"}
+ 627 s  no picture 1-title
+ 703 s  OK start, 625 s
+ 718 s  a swipe from the left edge goes back: true
+ 727 s  a swipe from the left edge goes back: true
+ 742 s  OK tour, 39 s
+ 759 s  dragging the first tile to the fifth place: 0 to 4
+ 786 s  moves: Pick 3 tiles / Pass 3 blind / vote / No trade / Pick a tile
+ 808 s  ok  closed and opened again: right where you were
+ 808 s  OK play, 66 s
+ 814 s  turned: [874,402,874,"0px","62px","20px","62px"]
+ 847 s  writing on its side: 66,122,126 {"active":"meName","scroll":[55,1127,66],"short":true,"sits":"static"}
+ 852 s  OK turn, 45 s
+ 856 s  writing: {"page":471,"field":[257,313],"shift":0,"name":"Bridget"}
+ 861 s  it came into sight 350 ms after the keyboard
+ 863 s  a field further down, with the keyboard: 229,281,471
+ 866 s  OK keys, 14 s
+ 934 s  iOS asks before pasting: true
+ 935 s  pasted: "[Mine]\nFF 1111a 2222b 3333c run X 25"
+ 955 s  ok  copy, paste, share
+ 955 s  OK small, 89 s
+ 993 s  a tap on [data-tb=host] got lost, once more
+ 997 s  ok  the Android phone saw the iPhone's table after 8.6 s
+1015 s  one table, an iPhone and an Android phone: 6 moves from there in 9.1 s
+1016 s  OK wifi, 62 s
+1020 s  all fine
