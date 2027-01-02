@@ -1,0 +1,400 @@
+01-02 09:31:22.837 V/GraphicsEnvironment( 6666): ANGLE GameManagerService for com.oathwardgames.mahjong.one: false
+01-02 09:31:22.837 V/GraphicsEnvironment( 6666): com.oathwardgames.mahjong.one is not listed in per-application setting
+01-02 09:31:23.018 V/WindowManager(  543): Sent Transition #14 createdAt=01-02 09:31:22.326 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one/com.warrenpeace113.ma
+01-02 09:31:23.018 V/WindowManager(  543):     info={id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{32ee078 Task{2e6702d #10 type=standard A=10193:com.oathwardgames.mahjong.one}}} m=OPEN f=NONE leash=Surface(name=Task=10)/@0xbf34bf sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) 
+01-02 09:31:23.315 I/BlockstoreStorage( 5283): Clearing Blockstore Data for package com.oathwardgames.mahjong.one [CONTEXT service_id=258 ]
+01-02 09:31:23.375 I/AiAiEcho( 1737): AppFetcherImplV2 updateApps package:[com.oathwardgames.mahjong.one], userId:[0], reason:[package is added.].
+01-02 09:31:23.434 I/ProximityAuth( 5216): [RecentAppsMediator] Package added: (user=UserHandle{0}) com.oathwardgames.mahjong.one
+01-02 09:31:23.438 I/FontLog ( 5216): Package com.oathwardgames.mahjong.one has no metadata [CONTEXT service_id=132 ]
+01-02 09:31:23.514 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{9f46ff7 com.android.cts.priv.ctsshim/10170} BLOCKED
+01-02 09:31:23.514 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{d133fe4 com.google.android.youtube/10139} BLOCKED
+01-02 09:31:23.514 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{d01dc4d com.android.internal.display.cutout.emulation.corner/10039} BLOCKED
+01-02 09:31:23.514 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{b787302 com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+01-02 09:31:23.514 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{adfc413 com.google.android.googlequicksearchbox/10132} BLOCKED
+01-02 09:31:23.514 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{8b67650 com.google.android.onetimeinitializer/10126} BLOCKED
+01-02 09:31:23.514 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{f9cf049 com.google.android.ext.shared/10100} BLOCKED
+01-02 09:31:23.514 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{87ebd4e com.android.internal.systemui.navbar.gestural_wide_back/10004} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{3f88e6f com.android.virtualmachine.res/10191} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{514a77c com.google.android.federatedcompute/10176} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{abb4805 com.android.managedprovisioning.auto_generated_rro_product__/10021} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{a8d605a com.android.carrierconfig.auto_generated_rro_vendor__/10080} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{129a28b com.android.systemui.emulation.pixel_3_xl/10031} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{c2bf68 com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{bad5f81 com.android.systemui.emulation.pixel_fold/10006} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{ab12826 com.android.simappdialog.auto_generated_rro_product__/10027} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{b0ddc67 com.android.htmlviewer/10115} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{cb86a14 com.google.android.health.connect.backuprestore/10180} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{a4f72bd com.android.systemui.auto_generated_rro_product__/10028} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{3f7a0b2 com.google.android.apps.messaging/10131} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{f11d803 com.google.android.soundpicker/10136} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{fbc1380 com.google.android.marvin.talkbackoverlay/10075} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{6057db9 com.google.android.configupdater/10129} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{2bb15fe com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{acff15f com.android.internal.emulation.pixel_6_pro/10023} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{48ee7ac com.android.internal.emulation.pixel_7_pro/10013} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{6773c75 com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{cae940a com.android.internal.emulation.pixel_3a/10053} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{12c447b com.android.internal.emulation.pixel_4a/10008} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{ed8d298 com.android.internal.emulation.pixel_6a/10020} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{c0c2af1 com.android.internal.emulation.pixel_7a/10030} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{da9e6d6 com.google.android.overlay.googlewebview/10049} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{530ad57 com.oathwardgames.mahjong/10192} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{2d48044 com.google.android.hotspot2.osulogin/10183} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{c27852d com.android.simappdialog/10112} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{5359a62 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{6a8c7f3 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{bbb5cb0 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{5244729 com.android.camera2/10142} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{d6faae com.android.systemui.auto_generated_rro_vendor__/10079} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{c7df04f com.google.android.deskclock/10153} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{cf193dc com.android.internal.systemui.navbar.twobutton/10017} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{6112ce5 com.google.android.as/10124} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{f1c13ba com.google.android.gm/10138} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{8d3426b com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{9f211c8 com.android.systemui.emulation.pixel_3/10014} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{62cb261 com.android.systemui.emulation.pixel_4/10034} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{767b186 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{2e19a47 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{fa8274 com.android.systemui.emulation.pixel_7/10072} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{821139d com.android.systemui.emulation.pixel_8/10070} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{27d6012 com.android.nfc.auto_generated_rro_product__/10024} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{29393e3 com.android.printspooler/10103} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{47751e0 com.android.emergency.auto_generated_rro_product__/10040} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{5004c99 com.google.android.connectivity.resources.goldfish.overlay/10076} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{fcd6b5e com.android.dreams.basic/10105} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{9e18b3f com.google.android.networkstack.tethering.emulator/10019} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{f2fac0c com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{b001955 com.google.android.as.oss/10120} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{380df6a com.android.traceur.auto_generated_rro_product__/10015} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{7ed9c5b com.google.android.devicelockcontroller/10190} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{f317cf8 com.google.android.dialer/10130} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{bf5f5d1 com.android.internal.emulation.pixel_3/10046} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{9458836 com.android.internal.emulation.pixel_4/10060} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{1dfa337 com.android.internal.emulation.pixel_5/10009} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{37d70a4 com.android.internal.emulation.pixel_6/10035} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{7931e0d com.android.internal.emulation.pixel_7/10067} BLOCKED
+01-02 09:31:23.515 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{7d9f1c2 com.android.internal.emulation.pixel_8/10036} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{d813bd3 com.google.android.captiveportallogin/10113} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{872f310 com.android.musicfx/10088} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{d608e09 com.google.android.apps.docs/10154} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{fc60e6d com.google.android.apps.maps/10152} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{159680e com.google.android.modulemetadata/10146} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{999c22f com.google.android.markup/10135} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{efc303c com.android.providers.settings.auto_generated_rro_vendor__/10077} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{27b01c5 com.google.android.rkpdapp/10189} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{c47f71a com.google.android.contacts/10155} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{a524b com.android.server.telecom.auto_generated_rro_product__/10029} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{a7a1428 com.google.android.overlay.googleconfig/10055} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{70ef541 com.android.chrome/10150} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{15e6ae6 com.android.bips.auto_generated_rro_product__/10032} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{da9c827 com.google.android.apps.customization.pixel/10143} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{1704ad4 com.google.android.tag/10082} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{794a47d com.google.android.overlay.permissioncontroller/10003} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{a164f72 com.google.android.partnersetup/10125} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{be0bfc3 com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{cf14040 com.google.android.apps.nexuslauncher/10169} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{5cc0b79 com.google.android.nearby.halfsheet/10175} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{bf5f0be com.android.theme.font.notoserifsource/10066} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{805951f com.google.android.safetycenter.resources/10186} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{2ca206c com.android.internal.display.cutout.emulation.waterfall/10037} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{578e635 com.android.internal.systemui.navbar.transparent/10026} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{c9c5aca com.google.android.connectivity.resources/10174} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{478643b com.android.providers.contacts.auto_generated_rro_product__/10016} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{66ed758 com.google.android.feedback/10162} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{8deb0b1 com.google.android.printservice.recommendation/10110} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{a8d5996 com.google.android.apps.photos/10144} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{f38a031 com.google.android.calendar/10145} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{f7f0917 com.google.android.documentsui/10098} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{ca61104 com.android.systemui.emulation.pixel_3a_xl/10018} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{8fca6ed com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{6bd7922 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{be11fb3 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{df53970 com.google.mainline.telemetry/10151} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{589c4e9 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{ade056e com.android.providers.partnerbookmarks/10101} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{744040f com.android.wallpaper.livepicker/10089} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{3cc7c9c com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{8b0c6a5 com.android.phone.auto_generated_rro_vendor__/10078} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{8690a7a com.google.mainline.adservices/10137} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{a46d22b com.android.imsserviceentitlement/10117} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{c72c688 com.google.android.healthconnect.controller/10179} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{a8c2821 com.android.internal.emulation.pixel_2_xl/10038} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{c6d5446 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{e5e6607 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{1b1c334 com.android.internal.emulation.pixel_fold/10012} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{62255d com.android.bookmarkprovider/10114} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{41a6ed2 com.google.android.overlay.pixelconfigcommon/10011} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{5715ba3 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+01-02 09:31:23.516 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{e41dea0 com.android.systemui.emulation.pixel_3a/10010} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{3a0ba59 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{e0ca61e com.android.systemui.emulation.pixel_6a/10041} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{f340eff com.android.systemui.emulation.pixel_7a/10022} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{df644cc com.google.android.settings.intelligence/10118} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{84b9f38 com.google.android.projection.gearhead/10123} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{c99a315 com.google.android.uwb.resources/10185} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{60b11 com.android.cts.ctsshim/10171} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{459062a com.google.android.wifi.resources/10181} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{8449c1b com.google.android.wifi.dialog/10182} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{4a8e1b8 com.google.android.apps.wallpaper/10161} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{cfe5b91 com.google.android.odad/10121} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{b595af6 com.android.settings.auto_generated_rro_product__/10025} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{f06def7 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{7e66164 com.google.android.apps.youtube.music/10156} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{61c1fcd com.android.bluetoothmidiservice/10107} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{1383082 com.android.storagemanager.auto_generated_rro_product__/10043} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{a407393 com.google.android.cellbroadcastreceiver/10188} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{75a2fd0 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{6d7ebc9 android.auto_generated_rro_product__/10069} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{a3cd2ce com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+01-02 09:31:23.517 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{d74b5ef com.google.android.inputmethod.latin/10147} BLOCKED
+01-02 09:31:23.518 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{ffa78fc android.auto_generated_rro_vendor__/10081} BLOCKED
+01-02 09:31:23.518 I/AppsFilter(  543): interaction: PackageSetting{82e8ff6 com.oathwardgames.mahjong.one/10193} -> PackageSetting{d6a7b85 com.google.android.apps.restore/10122} BLOCKED
+01-02 09:31:23.568 I/cr_VariationsUtils( 6666): Failed reading seed file "/data/user/0/com.oathwardgames.mahjong.one/app_webview/variations_seed_new"
+01-02 09:31:23.568 I/cr_VariationsUtils( 6666): Failed reading seed file "/data/user/0/com.oathwardgames.mahjong.one/app_webview/variations_seed"
+01-02 09:31:23.696 I/ActivityManager(  543): Start proc 6738:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.oathwardgames.mahjong.one/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 09:31:23.705 I/AiAiEcho( 1737): AppFetcherImpl onPackageChanged com.oathwardgames.mahjong.one.
+01-02 09:31:23.707 I/AiAiEcho( 1737): AppIndexer Package:[com.oathwardgames.mahjong.one] UserProfile:[0] Enabled:[true].
+01-02 09:31:23.708 I/AiAiEcho( 1737): AppFetcherImplV2 updateApps package:[com.oathwardgames.mahjong.one], userId:[0], reason:[package is updated.].
+01-02 09:31:23.813 D/ConnectivityService(  543): requestNetwork for uid/pid:10193/6666 activeRequest: null callbackRequest: 158 [NetworkRequest [ REQUEST id=159, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.oathwardgames.mahjong.one
+01-02 09:31:23.817 D/WifiNetworkFactory(  543): got request NetworkRequest [ REQUEST id=159, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:31:23.817 D/UntrustedWifiNetworkFactory(  543): got request NetworkRequest [ REQUEST id=159, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:31:23.817 D/OemPaidWifiNetworkFactory(  543): got request NetworkRequest [ REQUEST id=159, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:31:23.817 D/MultiInternetWifiNetworkFactory(  543): got request NetworkRequest [ REQUEST id=159, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:31:23.970 D/CoreBackPreview(  543): Window{53735b0 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@659881a, mPriority=-1, mIsAnimationCallback=false}
+01-02 09:31:23.972 D/CoreBackPreview(  543): Window{53735b0 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9b30f4b, mPriority=0, mIsAnimationCallback=false}
+01-02 09:31:24.314 W/ziparchive(  543): Unable to open '/data/app/~~dqkTDRTL3kT0-ptA_rF-JQ==/com.oathwardgames.mahjong.one-1wZcOYZ1AUn6z6m-ti3WLw==/base.dm': No such file or directory
+01-02 09:31:24.320 I/ActivityTaskManager(  543): Displayed com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity for user 0: +2s12ms
+01-02 09:31:24.452 I/ImeTracker(  543): com.oathwardgames.mahjong.one:c2f51ae9: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-02 09:31:24.452 I/ImeTracker(  543): com.oathwardgames.mahjong.one:c2f51ae9: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 09:31:24.473 I/GoogleInputMethodService( 1645): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=nul
+01-02 09:31:24.787 W/InputManager-JNI(  543): Input channel object '90b046e Splash Screen com.oathwardgames.mahjong.one (client)' was disposed without first being removed with the input manager!
+01-02 09:31:36.235 I/GoogleInputMethodService( 1645): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintT
+01-02 09:32:43.161 D/CoreBackPreview(  543): startBackNavigation currentTask=Task{2e6702d #10 type=standard A=10193:com.oathwardgames.mahjong.one}, topRunningActivity=ActivityRecord{82265f1 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity t10}, callbackInfo=OnBackInvokedCallb
+01-02 09:32:43.185 I/InputDispatcher(  543): Channel [Gesture Monitor] edge-swipe (server) is stealing touch from [53735b0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity (server), [Gesture Monitor] swipe-up (server)]
+01-02 09:33:03.992 I/lowmemorykiller(  154): lmkd data connection established
+01-02 09:33:04.026 I/lowmemorykiller(  154): Using psi monitors for memory pressure detection
+01-02 09:33:04.026 I/lowmemorykiller(  154): Properties reinitilized
+01-02 09:33:04.027 I/lowmemorykiller( 7036): lmkd updated properties successfully
+01-02 09:33:04.029 I/lowmemorykiller(  154): lmkd data connection dropped
+01-02 09:33:04.030 I/lowmemorykiller(  154): closing lmkd data connection
+01-02 09:33:08.779 I/ActivityManager(  543): Force stopping com.oathwardgames.mahjong.one appid=10193 user=0: from pid 7049
+01-02 09:33:08.782 I/ActivityManager(  543): Killing 6666:com.oathwardgames.mahjong.one/u0a193 (adj 0): stop com.oathwardgames.mahjong.one due to from pid 7049
+01-02 09:33:08.790 W/ActivityTaskManager(  543): Force removing ActivityRecord{82265f1 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity t10 f}}: app died, no saved state
+01-02 09:33:08.792 V/WindowManagerShell(  902): Transition requested: android.os.BinderProxy@59f8780 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one/com.warrenpeace113.mah
+01-02 09:33:08.850 W/WindowManager(  543): Failed to deliver inset control state change to w=Window{53735b0 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}
+01-02 09:33:08.870 D/ConnectivityService(  543): releasing NetworkRequest [ REQUEST id=159, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ] (release request)
+01-02 09:33:08.889 I/ImeTracker(  543): com.oathwardgames.mahjong.one:fc546dd5: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-02 09:33:08.890 I/ImeTracker(  543): com.oathwardgames.mahjong.one:fc546dd5: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 09:33:08.904 I/WindowManager(  543): WIN DEATH: Window{53735b0 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}
+01-02 09:33:08.905 W/InputManager-JNI(  543): Input channel object '53735b0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity (client)' was disposed without first being removed with the input manager!
+01-02 09:33:08.921 V/ActivityManager(  543): Got obituary of 6666:com.oathwardgames.mahjong.one
+01-02 09:33:08.936 D/CarrierSvcBindHelper( 1130): onHandleForceStop: [com.oathwardgames.mahjong.one]
+01-02 09:33:09.010 I/ActivityTaskManager(  543): Add Task{2e6702d #10 type=standard A=10193:com.oathwardgames.mahjong.one} to hidden list because adding Task{8084653 #11 type=standard A=10193:com.oathwardgames.mahjong.one}
+01-02 09:33:09.014 I/ActivityTaskManager(  543): START u0 {flg=0x10000000 cmp=com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 09:33:09.039 I/ActivityManager(  543): Start proc 7062:com.oathwardgames.mahjong.one/u0a193 for next-top-activity {com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}
+01-02 09:33:09.112 W/WindowManager(  543): Failed to deliver inset control state change to w=Window{53735b0 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity EXITING}
+01-02 09:33:09.309 V/WindowManager(  543): Sent Transition #15 createdAt=01-02 09:33:08.791 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one/com.warrenpeace113.
+01-02 09:33:09.310 V/WindowManager(  543):     info={id=15 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{27d2f4a Task{8084653 #11 type=standard A=10193:com.oathwardgames.mahjong.one}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=11)/@0x924679f sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 72
+01-02 09:33:09.334 W/ziparchive( 7062): Unable to open '/data/app/~~dqkTDRTL3kT0-ptA_rF-JQ==/com.oathwardgames.mahjong.one-1wZcOYZ1AUn6z6m-ti3WLw==/base.dm': No such file or directory
+01-02 09:33:09.334 W/ziparchive( 7062): Unable to open '/data/app/~~dqkTDRTL3kT0-ptA_rF-JQ==/com.oathwardgames.mahjong.one-1wZcOYZ1AUn6z6m-ti3WLw==/base.dm': No such file or directory
+01-02 09:33:09.337 D/nativeloader( 7062): Configuring clns-6 for other apk /data/app/~~dqkTDRTL3kT0-ptA_rF-JQ==/com.oathwardgames.mahjong.one-1wZcOYZ1AUn6z6m-ti3WLw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~dqkTDRTL3kT0-ptA_rF-JQ==/com.oathwardgames.mahjong.one-1wZ
+01-02 09:33:09.346 V/GraphicsEnvironment( 7062): ANGLE GameManagerService for com.oathwardgames.mahjong.one: false
+01-02 09:33:09.346 V/GraphicsEnvironment( 7062): com.oathwardgames.mahjong.one is not listed in per-application setting
+01-02 09:33:09.463 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{9f46ff7 com.android.cts.priv.ctsshim/10170} BLOCKED
+01-02 09:33:09.463 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{d133fe4 com.google.android.youtube/10139} BLOCKED
+01-02 09:33:09.463 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{d01dc4d com.android.internal.display.cutout.emulation.corner/10039} BLOCKED
+01-02 09:33:09.463 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{b787302 com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+01-02 09:33:09.463 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{adfc413 com.google.android.googlequicksearchbox/10132} BLOCKED
+01-02 09:33:09.463 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{8b67650 com.google.android.onetimeinitializer/10126} BLOCKED
+01-02 09:33:09.463 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{f9cf049 com.google.android.ext.shared/10100} BLOCKED
+01-02 09:33:09.463 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{87ebd4e com.android.internal.systemui.navbar.gestural_wide_back/10004} BLOCKED
+01-02 09:33:09.463 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{3f88e6f com.android.virtualmachine.res/10191} BLOCKED
+01-02 09:33:09.463 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{514a77c com.google.android.federatedcompute/10176} BLOCKED
+01-02 09:33:09.463 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{abb4805 com.android.managedprovisioning.auto_generated_rro_product__/10021} BLOCKED
+01-02 09:33:09.463 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{a8d605a com.android.carrierconfig.auto_generated_rro_vendor__/10080} BLOCKED
+01-02 09:33:09.463 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{129a28b com.android.systemui.emulation.pixel_3_xl/10031} BLOCKED
+01-02 09:33:09.463 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{c2bf68 com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+01-02 09:33:09.463 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{bad5f81 com.android.systemui.emulation.pixel_fold/10006} BLOCKED
+01-02 09:33:09.463 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{ab12826 com.android.simappdialog.auto_generated_rro_product__/10027} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{b0ddc67 com.android.htmlviewer/10115} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{cb86a14 com.google.android.health.connect.backuprestore/10180} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{a4f72bd com.android.systemui.auto_generated_rro_product__/10028} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{3f7a0b2 com.google.android.apps.messaging/10131} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{f11d803 com.google.android.soundpicker/10136} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{fbc1380 com.google.android.marvin.talkbackoverlay/10075} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{6057db9 com.google.android.configupdater/10129} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{2bb15fe com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{acff15f com.android.internal.emulation.pixel_6_pro/10023} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{48ee7ac com.android.internal.emulation.pixel_7_pro/10013} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{6773c75 com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{cae940a com.android.internal.emulation.pixel_3a/10053} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{12c447b com.android.internal.emulation.pixel_4a/10008} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{ed8d298 com.android.internal.emulation.pixel_6a/10020} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{c0c2af1 com.android.internal.emulation.pixel_7a/10030} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{da9e6d6 com.google.android.overlay.googlewebview/10049} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{530ad57 com.oathwardgames.mahjong/10192} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{2d48044 com.google.android.hotspot2.osulogin/10183} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{c27852d com.android.simappdialog/10112} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{5359a62 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{6a8c7f3 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{bbb5cb0 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{5244729 com.android.camera2/10142} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{d6faae com.android.systemui.auto_generated_rro_vendor__/10079} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{c7df04f com.google.android.deskclock/10153} BLOCKED
+01-02 09:33:09.464 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{cf193dc com.android.internal.systemui.navbar.twobutton/10017} BLOCKED
+01-02 09:33:09.466 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{6112ce5 com.google.android.as/10124} BLOCKED
+01-02 09:33:09.466 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{f1c13ba com.google.android.gm/10138} BLOCKED
+01-02 09:33:09.466 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{8d3426b com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+01-02 09:33:09.466 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{9f211c8 com.android.systemui.emulation.pixel_3/10014} BLOCKED
+01-02 09:33:09.466 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{62cb261 com.android.systemui.emulation.pixel_4/10034} BLOCKED
+01-02 09:33:09.466 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{767b186 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+01-02 09:33:09.466 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{2e19a47 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+01-02 09:33:09.466 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{fa8274 com.android.systemui.emulation.pixel_7/10072} BLOCKED
+01-02 09:33:09.466 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{821139d com.android.systemui.emulation.pixel_8/10070} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{27d6012 com.android.nfc.auto_generated_rro_product__/10024} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{29393e3 com.android.printspooler/10103} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{47751e0 com.android.emergency.auto_generated_rro_product__/10040} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{5004c99 com.google.android.connectivity.resources.goldfish.overlay/10076} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{fcd6b5e com.android.dreams.basic/10105} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{9e18b3f com.google.android.networkstack.tethering.emulator/10019} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{f2fac0c com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{b001955 com.google.android.as.oss/10120} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{380df6a com.android.traceur.auto_generated_rro_product__/10015} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{7ed9c5b com.google.android.devicelockcontroller/10190} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{f317cf8 com.google.android.dialer/10130} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{bf5f5d1 com.android.internal.emulation.pixel_3/10046} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{9458836 com.android.internal.emulation.pixel_4/10060} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{1dfa337 com.android.internal.emulation.pixel_5/10009} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{37d70a4 com.android.internal.emulation.pixel_6/10035} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{7931e0d com.android.internal.emulation.pixel_7/10067} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{7d9f1c2 com.android.internal.emulation.pixel_8/10036} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{d813bd3 com.google.android.captiveportallogin/10113} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{872f310 com.android.musicfx/10088} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{d608e09 com.google.android.apps.docs/10154} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{fc60e6d com.google.android.apps.maps/10152} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{159680e com.google.android.modulemetadata/10146} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{999c22f com.google.android.markup/10135} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{efc303c com.android.providers.settings.auto_generated_rro_vendor__/10077} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{27b01c5 com.google.android.rkpdapp/10189} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{c47f71a com.google.android.contacts/10155} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{a524b com.android.server.telecom.auto_generated_rro_product__/10029} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{a7a1428 com.google.android.overlay.googleconfig/10055} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{70ef541 com.android.chrome/10150} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{15e6ae6 com.android.bips.auto_generated_rro_product__/10032} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{da9c827 com.google.android.apps.customization.pixel/10143} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{1704ad4 com.google.android.tag/10082} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{794a47d com.google.android.overlay.permissioncontroller/10003} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{a164f72 com.google.android.partnersetup/10125} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{be0bfc3 com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{cf14040 com.google.android.apps.nexuslauncher/10169} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{5cc0b79 com.google.android.nearby.halfsheet/10175} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{bf5f0be com.android.theme.font.notoserifsource/10066} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{805951f com.google.android.safetycenter.resources/10186} BLOCKED
+01-02 09:33:09.467 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{2ca206c com.android.internal.display.cutout.emulation.waterfall/10037} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{578e635 com.android.internal.systemui.navbar.transparent/10026} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{c9c5aca com.google.android.connectivity.resources/10174} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{478643b com.android.providers.contacts.auto_generated_rro_product__/10016} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{66ed758 com.google.android.feedback/10162} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{8deb0b1 com.google.android.printservice.recommendation/10110} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{a8d5996 com.google.android.apps.photos/10144} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{f38a031 com.google.android.calendar/10145} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{f7f0917 com.google.android.documentsui/10098} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{ca61104 com.android.systemui.emulation.pixel_3a_xl/10018} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{8fca6ed com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{6bd7922 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{be11fb3 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{df53970 com.google.mainline.telemetry/10151} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{589c4e9 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{ade056e com.android.providers.partnerbookmarks/10101} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{744040f com.android.wallpaper.livepicker/10089} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{3cc7c9c com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{8b0c6a5 com.android.phone.auto_generated_rro_vendor__/10078} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{8690a7a com.google.mainline.adservices/10137} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{a46d22b com.android.imsserviceentitlement/10117} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{c72c688 com.google.android.healthconnect.controller/10179} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{a8c2821 com.android.internal.emulation.pixel_2_xl/10038} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{c6d5446 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{e5e6607 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{1b1c334 com.android.internal.emulation.pixel_fold/10012} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{62255d com.android.bookmarkprovider/10114} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{41a6ed2 com.google.android.overlay.pixelconfigcommon/10011} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{5715ba3 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{e41dea0 com.android.systemui.emulation.pixel_3a/10010} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{3a0ba59 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{e0ca61e com.android.systemui.emulation.pixel_6a/10041} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{f340eff com.android.systemui.emulation.pixel_7a/10022} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{df644cc com.google.android.settings.intelligence/10118} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{84b9f38 com.google.android.projection.gearhead/10123} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{c99a315 com.google.android.uwb.resources/10185} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{60b11 com.android.cts.ctsshim/10171} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{459062a com.google.android.wifi.resources/10181} BLOCKED
+01-02 09:33:09.468 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{8449c1b com.google.android.wifi.dialog/10182} BLOCKED
+01-02 09:33:09.469 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{4a8e1b8 com.google.android.apps.wallpaper/10161} BLOCKED
+01-02 09:33:09.469 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{cfe5b91 com.google.android.odad/10121} BLOCKED
+01-02 09:33:09.469 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{b595af6 com.android.settings.auto_generated_rro_product__/10025} BLOCKED
+01-02 09:33:09.469 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{f06def7 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+01-02 09:33:09.469 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{7e66164 com.google.android.apps.youtube.music/10156} BLOCKED
+01-02 09:33:09.469 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{61c1fcd com.android.bluetoothmidiservice/10107} BLOCKED
+01-02 09:33:09.469 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{1383082 com.android.storagemanager.auto_generated_rro_product__/10043} BLOCKED
+01-02 09:33:09.469 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{a407393 com.google.android.cellbroadcastreceiver/10188} BLOCKED
+01-02 09:33:09.469 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{75a2fd0 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+01-02 09:33:09.469 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{6d7ebc9 android.auto_generated_rro_product__/10069} BLOCKED
+01-02 09:33:09.469 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{a3cd2ce com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+01-02 09:33:09.469 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{d74b5ef com.google.android.inputmethod.latin/10147} BLOCKED
+01-02 09:33:09.469 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{ffa78fc android.auto_generated_rro_vendor__/10081} BLOCKED
+01-02 09:33:09.469 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{d6a7b85 com.google.android.apps.restore/10122} BLOCKED
+01-02 09:33:09.725 I/ActivityManager(  543): Start proc 7093:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {com.oathwardgames.mahjong.one/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 09:33:09.869 W/WindowManager(  543): Exception thrown during dispatchAppVisibility Window{53735b0 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity EXITING}
+01-02 09:33:09.882 W/WindowManager(  543): Failed to deliver inset control state change to w=Window{53735b0 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity EXITING}
+01-02 09:33:09.934 E/chromium( 7062): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.oathwardgames.mahjong.one/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 09:33:10.027 D/ConnectivityService(  543): requestNetwork for uid/pid:10193/7062 activeRequest: null callbackRequest: 164 [NetworkRequest [ REQUEST id=165, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.oathwardgames.mahjong.one
+01-02 09:33:10.030 D/WifiNetworkFactory(  543): got request NetworkRequest [ REQUEST id=165, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:33:10.030 D/UntrustedWifiNetworkFactory(  543): got request NetworkRequest [ REQUEST id=165, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:33:10.030 D/OemPaidWifiNetworkFactory(  543): got request NetworkRequest [ REQUEST id=165, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:33:10.030 D/MultiInternetWifiNetworkFactory(  543): got request NetworkRequest [ REQUEST id=165, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 10193 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:33:10.164 D/CoreBackPreview(  543): Window{5200355 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@779ff41, mPriority=-1, mIsAnimationCallback=false}
+01-02 09:33:10.165 D/CoreBackPreview(  543): Window{5200355 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7fdace6, mPriority=0, mIsAnimationCallback=false}
+01-02 09:33:10.471 W/ziparchive(  543): Unable to open '/data/app/~~dqkTDRTL3kT0-ptA_rF-JQ==/com.oathwardgames.mahjong.one-1wZcOYZ1AUn6z6m-ti3WLw==/base.dm': No such file or directory
+01-02 09:33:10.472 I/ActivityTaskManager(  543): Displayed com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity for user 0: +1s477ms
+01-02 09:33:10.590 I/ImeTracker(  543): com.oathwardgames.mahjong.one:47fbe3a0: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-02 09:33:10.590 I/ImeTracker(  543): com.oathwardgames.mahjong.one:47fbe3a0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 09:33:10.617 I/GoogleInputMethodService( 1645): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=nul
+01-02 09:33:10.862 W/InputManager-JNI(  543): Input channel object 'a65b845 Splash Screen com.oathwardgames.mahjong.one (client)' was disposed without first being removed with the input manager!
+01-02 09:33:18.986 W/ziparchive( 7180): Unable to open '/data/app/~~dqkTDRTL3kT0-ptA_rF-JQ==/com.oathwardgames.mahjong.one-1wZcOYZ1AUn6z6m-ti3WLw==/base.dm': No such file or directory
+01-02 09:33:18.987 W/ziparchive( 7180): Unable to open '/data/app/~~dqkTDRTL3kT0-ptA_rF-JQ==/com.oathwardgames.mahjong.one-1wZcOYZ1AUn6z6m-ti3WLw==/base.dm': No such file or directory
+01-02 09:33:45.338 I/GoogleInputMethodService( 1645): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintT
+01-02 09:33:46.291 V/WindowManagerShell(  902): Transition requested: android.os.BinderProxy@2eebd39 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one/com.warrenpeace113.mahjo
+01-02 09:33:48.519 V/WindowManager(  543): Sent Transition #16 createdAt=01-02 09:33:46.273 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one/com.warrenpeace113.ma
+01-02 09:33:58.270 I/ImeTracker(  543): com.oathwardgames.mahjong.one:6ec44b19: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-02 09:33:58.270 I/ImeTracker(  543): com.oathwardgames.mahjong.one:6ec44b19: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 09:33:58.280 I/GoogleInputMethodService( 1645): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintT
+01-02 09:34:15.734 V/WindowManagerShell(  902): Transition requested: android.os.BinderProxy@dcd14d8 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one/com.warrenpeace113.mahjo
+01-02 09:34:17.447 V/WindowManager(  543): Sent Transition #18 createdAt=01-02 09:34:15.726 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one/com.warrenpeace113.ma
+01-02 09:34:21.086 I/ImeTracker(  543): com.oathwardgames.mahjong.one:7939eda9: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-02 09:34:21.087 I/ImeTracker(  543): com.oathwardgames.mahjong.one:7939eda9: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 09:34:21.096 I/GoogleInputMethodService( 1645): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintT
+01-02 09:34:31.438 I/binder  (    0): undelivered transaction 842660, process died.
+01-02 09:34:31.610 V/WindowManagerShell(  902): Transition requested: android.os.BinderProxy@430ac20 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one/com.warrenpeace113.mahjo
+01-02 09:34:32.633 V/WindowManager(  543): Sent Transition #20 createdAt=01-02 09:34:31.591 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one/com.warrenpeace113.ma
+01-02 09:34:48.640 I/ImeTracker(  543): com.oathwardgames.mahjong.one:8509e8f7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-02 09:34:48.641 I/ImeTracker(  543): com.oathwardgames.mahjong.one:8509e8f7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 09:34:48.692 I/GoogleInputMethodService( 1645): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintT
+01-02 09:34:58.049 I/GoogleInputMethodService( 1645): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8c0a1(WebEditText) imeOptions=0x12000002 privateImeOptions=null actionName=GO actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintT
+01-02 09:34:58.051 I/ImeTracker( 7062): com.oathwardgames.mahjong.one:35fb519a: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+01-02 09:34:58.058 I/GoogleInputMethodService( 1645): GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8c0a1(WebEditText) imeOptions=0x12000002 privateImeOptions=null actionName=GO actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0
+01-02 09:34:58.062 I/AppsFilter(  543): interaction: PackageSetting{9c64d6d com.oathwardgames.mahjong.one/10193} -> PackageSetting{d74b5ef com.google.android.inputmethod.latin/10147} BLOCKED
+01-02 09:34:58.074 D/ContentCapturePerUserService(  543): Notified activity assist data for activity: Token{8256b90 ActivityRecord{c449642 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity t11}} without a session Id
+01-02 09:34:58.150 I/AndroidIME( 1645): AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8c0a1(WebEditText) imeOptions=0x12000002 privateImeOptions=null actionName=GO actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=nul
+01-02 09:34:58.252 D/CoreBackPreview(  543): Window{5200355 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@38b1486, mPriority=0, mIsAnimationCallback=false}
+01-02 09:35:00.140 I/ImeTracker( 7062): com.oathwardgames.mahjong.one:35fb519a: onShown
+01-02 09:35:04.400 I/ImeTracker(  543): com.oathwardgames.mahjong.one:d36fb3f6: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SOFT_INPUT_BY_BACK_KEY
+01-02 09:35:04.473 D/CoreBackPreview(  543): Window{5200355 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8429ac9, mPriority=0, mIsAnimationCallback=false}
+01-02 09:35:04.589 W/FrameTracker( 7062): Missed App frame:UNKNOWN: 74, 53613, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.oathwardgames.mahjong.one>
+01-02 09:35:04.596 W/FrameTracker( 7062): Missed SF frame:UNKNOWN: 74, 53613, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.oathwardgames.mahjong.one>
+01-02 09:35:04.596 W/FrameTracker( 7062): Missed SF frame:PREDICTION_ERROR, 53697, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.oathwardgames.mahjong.one>
+01-02 09:35:04.597 W/FrameTracker( 7062): Missed SF frame:JANK_SURFACEFLINGER_DEADLINE_MISSED, 53712, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.oathwardgames.mahjong.one>
+01-02 09:35:04.597 W/FrameTracker( 7062): Missed App frame:UNKNOWN: 264, 53741, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.oathwardgames.mahjong.one>
+01-02 09:35:04.597 W/FrameTracker( 7062): Missed SF frame:PREDICTION_ERROR, 53770, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.oathwardgames.mahjong.one>
+01-02 09:35:04.667 I/ImeTracker( 7062): com.oathwardgames.mahjong.one:739d7425: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+01-02 09:35:04.668 I/ImeTracker(  543): com.oathwardgames.mahjong.one:739d7425: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 09:35:04.676 I/ImeTracker( 7062): com.oathwardgames.mahjong.one:d36fb3f6: onHidden

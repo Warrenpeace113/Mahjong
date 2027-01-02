@@ -1,0 +1,34 @@
+ 171 s  settled: 3.91 4.82 2.16 1/2685 6183
+ 176 s  network: --- prod-blue.public-broker.com ping statistics --- 2 packets transmitted, 0 received, 100% packet loss, time 1023ms / DnsAddresses: [ /10.0.2.3,/10.0.2.4 ] DnsAddresses: [ /10.0.2.3 ] DnsAddresses: [10.0.2.3]
+ 176 s  Android 14, API 34, versionName=113.0.5672.136
+ 177 s  versionCode=527605 minSdk=26 targetSdk=36 versionName=1.5.0 (2 Jan 2027)
+ 191 s  TotalTime: 1319 ms to open
+ 205 s  OK release
+ 218 s  page: {"secure":true,"crypto":true,"squeeze":"function","fonts":true,"size":[412,818,1.75],"code":"BYWC-92SY","version":"1.5.0 (2 Jan 2027)","online":true,"agent":"Chrome/113.0.5672.136","ways":{"wifi":true,"barred":false,"older":false,"net":true}}
+ 227 s  from Play to the main menu: 1530 ms, 9 frames, half of them within 167 ms
+ 231 s  solo opens
+ 234 s  multi opens
+ 240 s  cards opens
+ 245 s  set opens
+ 249 s  me opens
+ 258 s  looks opens
+ 285 s  opening, in ms: {"answer":91.60000000000582,"ready":1105.2000000000116,"drawn":1326.9000000000233}
+ 287 s  swiping a tile from the edge moved it: true
+ 288 s  a swipe from the edge of the table opens the menu: true
+ 305 s  moves: Pick 3 tiles / Pass 3 blind / vote / Pick a tile
+ 323 s  ok  the match is still there after the app was killed
+ 323 s  OK play
+ 323 s  it may: ACCESS_NETWORK_STATE ACCESS_WIFI_STATE CHANGE_WIFI_MULTICAST_STATE INTERNET VIBRATE
+ 338 s  the shop says: nothing
+ 349 s  bars: type=navigationBars frame=[0,1558][720,1600] type=statusBars frame=[0,0][720,128]
+ 350 s  the game begins at 128 and is 1432 high
+ 350 s  OK outlet
+ 363 s  ok  copy, paste, share
+ 363 s  screen stays on: true
+ 395 s  ok  a photo from the phone, by Photo taken on Jan 2, 2027, 9:34:02 AM: 320x320, 855 characters for others, top red, bottom blue
+ 412 s  what goes to a friend: https://play.google.com/store/apps/details?id=com.oathwardgames.mahjong.one
+ 429 s  OK small
+ 429 s  com.oathwardgames.mahjong.one said:
+warning: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+ 429 s  others that did not respond on this slow emulator: 0
+ 429 s  all fine
