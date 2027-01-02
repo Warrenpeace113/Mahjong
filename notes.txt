@@ -1,0 +1,10 @@
+ 176 s  settled: 3.86 5.89 2.69 1/2662 5083
+ 181 s  network: --- prod-blue.public-broker.com ping statistics --- 2 packets transmitted, 0 received, 100% packet loss, time 1009ms / DnsAddresses: [ /10.0.2.3,/10.0.2.4 ] DnsAddresses: [ /10.0.2.3 ] DnsAddresses: [10.0.2.3]
+ 181 s  Android 16, API 36, versionName=133.0.6943.137
+ 181 s  the release before: 518578
+ 199 s  it says: Version 1.5.0 is here
+ 239 s  ok  518578 became 527695, versionName=1.5.0 (2 Jan 2027), straight from GitHub
+ 239 s  signatures=PackageSignatures{81d3df1 version:3, signatures:[f5a35630], past signatures:[1505e28a flags: 1, f5a35630 flags: 17]}
+ 239 s  OK github
+ 239 s  others that did not respond on this slow emulator: 0
+ 239 s  all fine
