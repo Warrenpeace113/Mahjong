@@ -5,8 +5,11 @@ r = lambda f: open(f, encoding='utf8').read()
 b = lambda f: base64.b64encode(open(f, 'rb').read()).decode()
 strip = lambda s: '\n'.join(l for l in s.split('\n') if not l.startswith("if (typeof module !=="))
 parts = {'CAPRA': b('fonts/capra.woff2'), 'JOST': b('fonts/jost.woff2'), 'LOGO': b('studio/logo.webp'), 'STUDIO': r('src/studio.js'), 'CARD': r('src/card.js'), 'ENGINE': strip(r('src/engine.js')), 'CARDS': strip(r('src/cards.js')), 'TABLE': strip(r('src/table.js')), 'STORE': r('src/store.js'), 'LIBRARY': r('src/library.js'), 'SYNC': strip(r('src/sync.js')), 'CLOUD': r('src/cloud.js'), 'SHOP': r('src/shop.js'), 'NET': r('src/net.js'), 'PHOTO': r('src/photo.js'), 'FACES': r('src/faces.js'), 'ART': '\n'.join(r(f) for f in ['src/kit.js', *sorted(glob.glob('src/sets/*.js')), 'src/art.js']), 'TUMBLE': r('src/tumble.js'), 'SOUND': r('src/sound.js'), 'UI': r('src/ui.js'), 'MENUS': r('src/menus.js'), 'PROFILE': r('src/profile.js'), 'MENUCSS': r('src/menus.css'), 'DAY': datetime.date.today().strftime('%-d %B %Y')}
-# Where the apps keep the players' accounts: {"key": ..., "project": ...}, both from the studio's Firebase project. Neither is a secret. {} until there is one
-parts['CLOUD'] = parts['CLOUD'].replace('%%CLOUD_JSON%%', json.dumps(json.loads(r('cloud.json'))))
+# Where the apps keep the players' accounts: {"key": ..., "project": ..., "mail": ...}. The first two are from the studio's Firebase project, and mail is where
+# players can write to. Nothing of it is a secret. {} until all that is there. (CLOUD_JSON: something else for a test)
+cloud = json.loads(os.environ.get('CLOUD_JSON') or r('cloud.json')); assert not cloud.get('key') or cloud.get('mail'), 'No accounts without a word on privacy, and that needs an address to write to'
+parts['CLOUD'] = parts['CLOUD'].replace('%%CLOUD_JSON%%', json.dumps({k: v for k, v in cloud.items() if k != 'mail'}))
+parts['PRIVACY'] = r('studio/privacy.html').replace('{{mail}}', cloud['mail']) if cloud.get('mail') else ''
 # The app runs only this one script, and talks only to the relays, to Firebase and to itself: that's where the sounds are ('self', which an iPhone calls mahjong:)
 rules = "default-src 'none'; script-src 'sha256-%s'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'self' mahjong: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com %s; base-uri 'none'; form-action 'none'"
 # The studio's name and its logo belong to the game. No page is made without them, and a page that loses them doesn't run: what it needs for its
