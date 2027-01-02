@@ -44,10 +44,12 @@ const App = (() => {
   let wifi = false, barred = false, online = true, seeking = 0, slow = false; // seeking: since when we've been looking for a relay without finding one. slow: that has been a while
   const near = d => [...peers.values()].some(p => p.c && p.c.d === d && Date.now() - p.wifi < NEAR);
   const show = () => { if (onPeers) onPeers({ peers: [...peers.values()].filter(p => p.c).map(p => ({ sameTab: false, presence: { mj: p.c } })) }); };
-  /* Whether other phones can be reached at all. The relays are only tried once there is a reason to. */
-  function settle() { const up = wifi || links.some(l => l.up) || online && !rooms().length; if (onUp && up !== wasUp) onUp(wasUp = up); changed(); }
+  /* Whether other phones can be reached at all. The relays are only tried once there is a reason to. resting: our own could be there in a moment, but nobody needs it */
+  const resting = () => !!BASE && Date.now() - used > 30000; let rests = false;
+  function settle() { const up = wifi || links.some(l => l.up) || online && (!rooms().length || resting()); if (onUp && up !== wasUp) onUp(wasUp = up); changed(); }
 
   /* ---------- What this phone says ---------- */
+  let used = 0;                        // when this phone last had something to say, or somebody might have been looking for a table
   let mine = null, no = 0, echo = 0, sentAt = 0, soon = 0, more = 0, answered = 0, hosted = '', room = ''; // echo: the last message a relay sent back to us. room: the code whose room we talk in
   const tables = new Map();            // id of a table -> code of the phone that runs it
   const left = c => typeof c.x === 'string'; // the word that someone leaves or closes a table. In the card of a table in play, x is something else
@@ -203,10 +205,10 @@ const App = (() => {
     }
     return l;
   }
-  const links = BASE ? [base()] : RELAYS.map(relay); let used = 0; // used: when somebody last might have been looking for a table
+  const links = BASE ? [base()] : RELAYS.map(relay);
   const looking = () => !document.hidden && !document.querySelector('#home').hidden && !!document.querySelector('#p-main:not([hidden]),#p-multi:not([hidden])');
   function tend() { // as many relays as it takes, with the right rooms on each
-    if (!onUp) return; if (mine || looking()) used = Date.now(); if (!rooms().length || BASE && Date.now() - used > 30000) { for (const l of links) l.stop(); seeking = 0; return; }
+    if (!onUp) return; if (mine || looking()) used = Date.now(); if (!rooms().length || resting()) { for (const l of links) l.stop(); seeking = 0; return; }
     for (const l of links) { l.check(); l.join(); } let k = links.filter(l => l.up || l.busy()).length; for (const l of links) if (k < LINKS && l.idle()) { l.start(); k++; }
     seeking = links.some(l => l.up) ? 0 : seeking || Date.now();
   }
@@ -217,7 +219,7 @@ const App = (() => {
     if (slept > 5000) for (const p of peers.values()) { p.wifi += slept; p.net += slept; } // it was this phone that was gone, not the others
     let left = false; for (const [i, p] of peers) if (now - Math.max(p.wifi, p.net) > GONE) { peers.delete(i); left = true; } if (left) show();
     if (mine && now - sentAt > BEAT - 500) send(true); tend();
-    const was = [online, slow].join(), off = !online; online = phone ? ask('online') !== false : navigator.onLine; slow = !!seeking && now - seeking > 8000; if (was !== [online, slow].join()) settle(); if (dated !== now - older < 15000) { dated = !dated; changed(); } if (off && online) rouse(); // the internet is back: no need to wait for the next try
+    const was = [online, slow].join(), off = !online; online = phone ? ask('online') !== false : navigator.onLine; slow = !!seeking && now - seeking > 8000; if (was !== [online, slow].join() || rests !== resting()) { rests = resting(); settle(); } if (dated !== now - older < 15000) { dated = !dated; changed(); } if (off && online) rouse(); // the internet is back: no need to wait for the next try
   }, 1000);
   const rouse = () => { if (document.hidden || !onUp) return; for (const l of links) l.rouse(); if (mine) send(true); tend(); };
   document.addEventListener('visibilitychange', rouse); addEventListener('online', rouse);

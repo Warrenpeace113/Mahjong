@@ -19,6 +19,24 @@ Every push to `main` builds a new APK with GitHub Actions and puts it into a new
 
 Everyone who plays along on their own phone needs the app too. **Settings → Send the app to a friend** hands them the file, for example with Quick Share.
 
+## Google Play
+
+The app for Google Play is the same game in a second wrapping (`play` next to `github` in `app/build.gradle`). It has an ID of its own, `com.greyhaveninteractive.mahjong`, so on one phone it can sit next to the one from here. It sells tiles and mats through Google Play, and new versions come from there, because Google doesn't let an app update itself.
+
+- **The file to upload** is `Mahjong.aab`. Push to a branch `check-…` with `[play]` in the message, and it's in the branch `results-bundle`, tried out on an emulator. Google makes the key that phones see. The bundle is signed with an upload key worked out from `SIGNING_KEY`, and `app/upload.pem` is its public half.
+- **What's for sale** is in `GOODS` in `game/src/shop.js`. Every line there needs a product with the same ID in the Play Console, which also sets the price.
+- **The pictures for the store** come out of the game: `node game/store/draw.js <folder>`.
+
+## Accounts and online play
+
+With a free [Firebase](https://console.firebase.google.com) project, players can sign in and take their progress to other devices, and phones in different places talk through the studio's own database. `game/cloud.json` says where that is:
+
+```json
+{ "key": "the web API key", "project": "the project ID", "base": "https://….firebaseio.com", "mail": "where players can write to" }
+```
+
+None of it is secret. What keeps the data safe are the rules in `cloud/`, one text for Firestore Database and one for Realtime Database. They have to be pasted into the Firebase console. As long as `game/cloud.json` is `{}`, the apps have no accounts and use the free relays below. `game/studio/privacy.html` is the privacy policy. It shows up in the apps, and as a page for the web in `game/dist/site`.
+
 ## The signing key
 
 A phone only takes an update that is signed with the same key as the app it has. That key has two halves: the public one is `app/signing.pem`, and the private one is 64 letters and digits that GitHub keeps as the secret `SIGNING_KEY`. Without the secret, no new version for Android can be made.
@@ -61,12 +79,13 @@ Solid tiles of the set in use tumble down slowly behind the title and the main m
 ## How phones find each other
 
 - **On the same Wi-Fi** (or on one phone's hotspot) they talk to each other directly, iPhones and Android phones alike. Nothing to set up, and it works without internet. An iPhone asks once whether the app may look for others, the first time you open Multiplayer.
-- **From different places** they meet through free public relays on the internet: broker.emqx.io, public.cloud.shiftr.io and broker.hivemq.com. Each phone uses two of the three, so any two phones have one in common. One player gives the other a code once. Everything is locked with a key made from that code, so the relays can't read it. The relays belong to companies that offer them for trying things out. They come without any promise, so now and then one may be down.
+- **From different places** they meet through the studio's own database, if there is one (see [Accounts and online play](#accounts-and-online-play)). Otherwise it's free public relays on the internet: broker.emqx.io, public.cloud.shiftr.io and broker.hivemq.com. Each phone uses two of the three, so any two phones have one in common. One player gives the other a code once. Everything is locked with a key made from that code, so the relays can't read it. The relays belong to companies that offer them for trying things out. They come without any promise, so now and then one may be down.
+- What phones say on the Wi-Fi is locked, too, with keys they agree on when they meet. That's new in version 1.5, so an older app and a newer one don't find each other. The newer one says so.
 - Phones that sat at a table together remember each other's code. You can remove them under **Multiplayer → Online**.
 
 ## Your data
 
-Cards, profile, record, settings and the match you're in are kept on the phone, and in its Google or iCloud backup if that is on. The National Mah Jongg League's hands are not part of this app: you add them from the card you own.
+Without an account, cards, profile, record, settings and the match you're in are kept on the phone, and in its Google or iCloud backup if that is on. The National Mah Jongg League's hands are not part of this app: you add them from the card you own.
 
 ## Project layout
 
@@ -80,5 +99,7 @@ Cards, profile, record, settings and the match you're in are kept on the phone, 
 - `game/src/tumble.js` draws the tiles that fall behind the title: on the phone's graphics chip, or by hand where there is none. `game/letters.py` makes the outlines of the letters on them.
 - `game/src/sound.js` makes everything you hear: it clacks the tiles, plays the music and mixes the room around the table. The files are in `game/sound`, and `game/src/sounds.json` says what is in them and what each set of tiles sounds like. `workshop/` holds the score of the music and the recipes for the rest, with all sources.
 - `game/icon/draw.js` draws the icons from the game's own joker.
+- `app/src/github` and `app/src/play` hold what the two Android apps do differently, each in its `Outlet.java`. `app/upload.sh` signs the bundle for Google Play.
+- `game/src/cloud.js` and `sync.js` keep the progress in an account, `line.js` talks to the database between phones, `app.js` decides which way a word takes, and `shop.js` is the shop.
 - `app/sign.sh` signs every APK with the same key, so updates install over each other (see [The signing key](#the-signing-key)).
 - **Actions → Try it out** runs the app on Android emulators and simulated iPhones and plays over the real relays. Pictures and notes end up in branches named `results-…`. The top of `.github/workflows/check.yml` says how to start each part.

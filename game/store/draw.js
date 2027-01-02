@@ -16,7 +16,9 @@ async function game(W, H, dots, prefs = {}, o = {}) {
 async function sheet(W, H, html, css, set = 'classic') {
   const p = await game(W, H, 1, { tiles: set, calm: true }); await p.evaluate(([html, css]) => { for (const e of [...document.body.children]) if (!e.querySelector('#defs') && e.id !== 'defs' && e.tagName !== 'SCRIPT') e.style.display = 'none'; const d = document.createElement('div'); d.id = 'sheet'; d.innerHTML = `<style>#sheet{position:fixed;inset:0;overflow:hidden;z-index:99}${css}</style>${html}`; document.body.append(d); }, [html, css]); await p.evaluate(async () => { for (const i of document.querySelectorAll('#sheet img')) await i.decode(); await document.fonts.ready; }); await wait(250); return p;
 }
-const shot = async (p, name) => { await p.screenshot({ path: `${OUT}/${name}.png` }); await p.context().close(); console.log(name); };
+/* No frame around what a keyboard would be at */
+const plain = async p => { await p.evaluate(() => { const s = document.createElement('style'); s.textContent = '*{outline:0!important}'; (document.querySelector('dialog[open]') || document.body).append(s); }); await wait(60); return p; };
+const shot = async (p, name) => { await plain(p); await p.screenshot({ path: `${OUT}/${name}.png` }); await p.context().close(); console.log(name); };
 /* Shortened pauses, while something has to be played first */
 const quick = p => p.addInitScript(() => { const t = window.setTimeout; window.setTimeout = (f, ms, ...a) => t(f, ms > 90 ? ms * .15 : ms, ...a); });
 const PICS = {
@@ -54,7 +56,7 @@ const SCENES = { // what it shows, the line above it, its background and the col
 };
 for (const [k, [make, line, back, ink]] of Object.entries(SCENES)) {
   PICS['phone-' + k] = async () => {
-    const p = await make([393, 786, 2.4]), png = (await p.screenshot()).toString('base64'); await p.context().close();
+    const p = await plain(await make([393, 786, 2.4])), png = (await p.screenshot()).toString('base64'); await p.context().close();
     await shot(await sheet(1080, 1920, `<h1>${line}</h1><div class="ph"><img src="data:image/png;base64,${png}"></div>`, `#sheet{background:${back}}#sheet h1{position:absolute;left:60px;right:60px;top:0;height:330px;margin:0;display:grid;place-items:center;text-align:center;font:400 ${line.length > 12 ? 82 : 130}px/1.04 Capra,serif;color:${ink};text-wrap:balance}#sheet .ph{position:absolute;left:50%;top:332px;width:790px;height:1550px;margin-left:-395px;border:15px solid #2b1722;border-radius:74px;overflow:hidden;background:#2b1722;box-shadow:0 26px 50px #2b061566}#sheet img{display:block;width:760px;height:1520px;border-radius:58px}`), 'phone-' + k);
   };
 }

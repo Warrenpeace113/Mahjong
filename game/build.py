@@ -40,6 +40,9 @@ for m in re.finditer(r'gradient\((?:[^()]|\([^()]*\))*\)', ''.join(r(f) for f in
 os.makedirs('dist', exist_ok=True)
 for name, h in {'index.html': page('claude', {'APP': 'const App = null; // only the phone app has one'}), 'app.html': page('app', {'APP': r('src/line.js') + r('src/app.js').replace('%%BASE%%', relay)})}.items():
     open('dist/' + name, 'w', encoding='utf8').write(h); print(name, len(h) // 1024, 'KB')
+shutil.rmtree('dist/site', ignore_errors=True)
+if parts['PRIVACY']: # the same words as a page on the web, which the stores ask for
+    os.makedirs('dist/site'); open('dist/site/index.html', 'w', encoding='utf8').write(re.sub(r'%%([A-Z]+)%%', lambda m: parts[m[1]], r('studio/site.html')))
 shutil.rmtree('dist/sound', ignore_errors=True); shutil.copytree('sound', 'dist/sound') # the sounds lie next to the page
 app = '../app/src/main/assets' # in the repository: what both apps carry with them
 if os.path.isdir(app): shutil.copy('dist/app.html', app + '/index.html'); shutil.rmtree(app + '/sound', ignore_errors=True); shutil.copytree('sound', app + '/sound')
