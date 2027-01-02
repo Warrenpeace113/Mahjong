@@ -1,0 +1,106 @@
+WebKit 27.2
+== node -r ./test/webkit.js test/menus.js
+ok  Play: 3351 ms to the main menu
+ok  in and out of all six screens
+ok  impatient fingers
+ok  the same with the phone on its side
+ok  ways, 40 s
+ok  all of it by keyboard
+ok  keys, 1 s
+ok  1 v 3, 1 v 2, and 1 v 1 with each of them
+ok  a card that isn’t there yet leads to adding it
+ok  solo, 13 s
+ok  Settings, Customize and Cards during a match, and back
+ok  back to your match
+ok  the title screen after a break, the table after a moment
+ok  a new match, and quitting it
+ok  match, 16 s
+ok  name and picture, in the menus and at the table #9cc56f
+ok  trophies, and a fresh record
+ok  profile, 3 s
+ok  a win: first, self, clean, three
+ok  trophies, 5 s
+ok  132 screens on 12 sizes
+ok  sizes, 29 s
+ok  less motion
+ok  and so does the switch
+ok  and nothing gets stuck behind another app
+ok  still, 14 s
+no errors
+== node -r ./test/webkit.js test/menus.js ways keys solo
+ok  Play: 1504 ms to the main menu
+ok  in and out of all six screens
+ok  impatient fingers
+ok  the same with the phone on its side
+ok  ways, 36 s
+ok  all of it by keyboard
+ok  keys, 1 s
+ok  1 v 3, 1 v 2, and 1 v 1 with each of them
+ok  a card that isn’t there yet leads to adding it
+ok  solo, 13 s
+no errors
+== node -r ./test/webkit.js test/tumble.js
+webkit 27.2, with a graphics chip
+ok  every letter on the falling tiles has its outline
+ok  letters, 1 s
+ok  chip: they fall behind the title and the main menu, and rest everywhere else
+ok  falls, 12 s
+ok  8 sets, and a set chosen in Customize falls when you come back
+ok  sets, 13 s
+ok  small and large screens, upright and on their side
+ok  sizes, 11 s
+ok  with less motion they hang still
+ok  calm, 3 s
+ok  on a phone that is too slow they hang still, and the menus stay quick
+ok  weak, 11 s
+ok  the chip goes and comes back, and without it they are drawn by hand
+ok  gone, 6 s
+no errors
+== node -r ./test/webkit.js test/menus.js profile
+ok  name and picture, in the menus and at the table #9cc56f
+ok  a photo of 237 KB: 1267 characters for other phones, 33 KB for yours
+ok  trophies, and a fresh record
+ok  profile, 5 s
+no errors
+== node -r ./test/webkit.js test/sets.js
+ok  19 sets, 1596 drawings
+ok  19 pictures
+ok  open and locked sets, and what each trophy opens
+ok  records from before
+ok  won: sets that come with a win
+ok  lost: a set for the 25th hand
+ok  jokers traded for
+ok  a fresh record
+no errors (58 s)
+== node -r ./test/webkit.js test/closed.js
+ok  the tracker and the card, on three sizes
+ok  Noah’s Ark is a closed hand. A call gives it up.
+ok  Call Red?
+no errors
+== node -r ./test/webkit.js test/play.js 393 760 /tmp/s/play 2
+seed 2: hands 1, moves 25 {"Pearl has mahjong":1} {"pass":7,"act":18,"joker":1}  no errors
+== node -r ./test/webkit.js test/onephone.js
+two    {"Ana":56,"Bob":49} {"cover0":5,"open0":5,"vote":1,"window":1025,"tapped a name":70,"cover":100,"openclaim":83,"confirm":83,"took":5,"nevermind":78,"two at once":13,"open":17,"joker":1}
+no errors
+== node -r ./test/webkit.js test/onephone.js
+duel   {"Ana":34,"Bob":34} {"cover":68,"open":1,"openclaim":67,"drew":46,"called":21,"confirm":21,"nevermind":17,"took":4,"joker":4}
+no errors
+== node -r ./test/webkit.js test/onephone.js
+mixed  {"Ana":56,"Bob":66} {"cover":122,"open":28,"window":927,"tapped a name":84,"openclaim":94,"confirm":94,"took":5,"nevermind":89,"two at once":10,"joker":3}
+no errors
+== node -r ./test/webkit.js test/calls.js
+    they said: Take your time, dear.
+fast: a thrown tile stays open about 0.95 s (9 timed), 8 turns
+normal: a thrown tile stays open about 1.65 s (18 timed), 9 turns
+slow: a thrown tile stays open about 3.30 s (5 timed), 2 turns
+quit match: back to the start, and a new match deals fresh
+{"fast-window":15,"tile":49,"menu":17,"pause ok":1,"legal call":3,"took it":2,"cannot use it":13,"nevermind":14,"normal-window":26,"slow-window":8}
+no errors
+== node -r ./test/webkit.js test/mycard.js
+in the account: National, Thursday group, My House card
+reload mid-hand keeps the hand and its card
+National deals from its own 21 hands
+a new device gets the cards back: National, My House card
+sideways scroll false no errors
+== node -r ./test/webkit.js test/themes.js /tmp/s/themes
+no errors
