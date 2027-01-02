@@ -3,7 +3,8 @@
 const { menu, start, click, calm } = require('../test/nav.js'), { exe } = require('../test/bus.js'), { chromium } = require('playwright-core'), fs = require('fs'), path = require('path');
 const OUT = path.resolve(process.argv[2] || 'store/out'), only = process.argv.slice(3), PAGE = 'file://' + path.resolve(__dirname, '../dist/app.html'), KEY = 'american-mahjong-1', wait = ms => new Promise(r => setTimeout(r, ms)); fs.mkdirSync(OUT, { recursive: true });
 const PHONE = () => { window.Phone = { read: k => localStorage.getItem(k) || '', write: (k, v) => localStorage.setItem(k, v), join() {}, say() {}, copy() {}, paste: () => '', share() {}, look() {}, guard() {}, awake() {}, version: () => '1.5', online: () => true, picture() {}, send() {}, store: () => 'play', link: () => 'x', check() {}, shop(what) { if (what === 'goods') setTimeout(() => App.fromShop({ by: 'play', goods: window.__sells ? ['tiles_deco', 'tiles_jade', 'mat_onyx', 'mat_rose', 'mat_damask', 'mat_jade'].map(id => ({ id, price: id[0] === 'm' ? '$0.99' : '$1.99' })) : [], owned: [], id: '', state: '' }), 30); } }; };
-const ALL = Object.fromEntries(['deco', 'jade'].map(k => ['tiles_' + k, { at: 1, by: 'play' }]).concat(['onyx', 'rose', 'damask', 'jade'].map(k => ['mat_' + k, { at: 1, by: 'play' }])));
+// The pictures show what the app has. While it has no shop (the file SHOP in the repository), that's without what is sold
+const SHOP = [path.resolve(__dirname, '../../SHOP'), '../mahjong/SHOP'].some(f => fs.existsSync(f) && fs.readFileSync(f, 'utf8').trim() === 'on'), SOLD = Object.fromEntries(['deco', 'jade'].map(k => ['tiles_' + k, { at: 1, by: 'play' }]).concat(['onyx', 'rose', 'damask', 'jade'].map(k => ['mat_' + k, { at: 1, by: 'play' }]))), ALL = SHOP ? SOLD : {};
 const GOT = ['first', 'self', 'clean', 'quiet', 'many', 'jokers', 'three', 'big', 'duel'], STATS = { hands: 148, wins: 61, streak: 4, longest: 7, best: 75, bestName: 'The Whole Nine Yards', swaps: 31, won: {}, got: Object.fromEntries(GOT.map((k, i) => [k, 1.7e12 + i])) };
 let b;
 /* The game, W wide and H high, with so many dots for each of its own */
@@ -51,7 +52,7 @@ const SCENES = { // what it shows, the line above it, its background and the col
   multi: [async d => screen(await game(...d), 'multi'), 'With friends: on one phone or on a phone each', '#1b55a5', '#fff6df'],
   card: [async d => screen(await game(...d, { calm: true }), 'cards', () => document.querySelector('#p-cards [data-view=house]').click()), '44 hands to make, or bring your own card', '#e39a2d', '#2b1722'],
   looks: [async d => screen(await game(...d, { tiles: 'nature', table: 'match' }), 'looks'), 'Tiles with a table and sounds to match', '#f6927d', '#2b1722'],
-  win: [d => win(...d, { tiles: 'classic', table: 'jade' }), 'Mahjong!', '#c3262f', '#fff6df'],
+  win: [d => win(...d, { tiles: 'classic', table: SHOP ? 'jade' : 'evergreen' }), 'Mahjong!', '#c3262f', '#fff6df'],
   me: [async d => screen(await game(...d, { face: 'fox.2' }), 'me'), 'Win trophies and open new tiles', '#5b3fa0', '#fff6df'],
 };
 for (const [k, [make, line, back, ink]] of Object.entries(SCENES)) {

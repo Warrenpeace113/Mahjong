@@ -25,6 +25,7 @@ The app for Google Play is the same game in a second wrapping (`play` next to `g
 
 - **The file to upload** is `Mahjong.aab`. Push to a branch `check-…` with `[play]` in the message, and it's in the branch `results-bundle`, tried out on an emulator. Google makes the key that phones see. The bundle is signed with an upload key worked out from `SIGNING_KEY`, and `app/upload.pem` is its public half.
 - **What's for sale** is in `GOODS` in `game/src/shop.js`. Every line there needs a product with the same ID in the Play Console, which also sets the price.
+- **Whether there is a shop** is in the file `SHOP`: `on` or `off`. While it says `off`, nothing is for sale and Google's payment library isn't in the app.
 - **The pictures for the store** come out of the game: `node game/store/draw.js <folder>`.
 
 ## Accounts and online play
