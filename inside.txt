@@ -1,0 +1,9 @@
+
+------------------------------------------------------------
+Project ':app'
+------------------------------------------------------------
+
+playReleaseRuntimeClasspath - Resolved configuration for runtime for variant: playRelease
+No dependencies
+
+A web-based, searchable dependency report is available by adding the --scan option.
