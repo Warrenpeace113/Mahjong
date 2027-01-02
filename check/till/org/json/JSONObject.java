@@ -1,0 +1,3 @@
+package org.json;
+import java.util.*;
+public class JSONObject { final Map<String, Object> m = new LinkedHashMap<>(); static String text(Object o) { return o instanceof String ? "\"" + o + "\"" : String.valueOf(o); } public JSONObject put(String k, Object v) throws JSONException { m.put(k, v); return this; } public JSONObject put(String k, long v) throws JSONException { m.put(k, v); return this; } @Override public String toString() { List<String> s = new ArrayList<>(); for (Map.Entry<String, Object> e : m.entrySet()) s.add("\"" + e.getKey() + "\":" + text(e.getValue())); return "{" + String.join(",", s) + "}"; } }

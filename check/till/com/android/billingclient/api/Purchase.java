@@ -1,0 +1,3 @@
+package com.android.billingclient.api;
+import java.util.*;
+public class Purchase { public static class PurchaseState { public static final int UNSPECIFIED_STATE = 0, PURCHASED = 1, PENDING = 2; } public final String id; public int state; public boolean told; public Purchase(String id, int state) { this.id = id; this.state = state; } public List<String> getProducts() { return Collections.singletonList(id); } public int getPurchaseState() { return state; } public boolean isAcknowledged() { return told; } public String getPurchaseToken() { return "t-" + id; } public long getPurchaseTime() { return 5; } }

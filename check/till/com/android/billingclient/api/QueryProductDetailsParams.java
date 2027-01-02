@@ -1,0 +1,3 @@
+package com.android.billingclient.api;
+import java.util.*;
+public class QueryProductDetailsParams { public static class Product { String id; public static class Builder { final Product p = new Product(); public Builder setProductId(String s) { p.id = s; return this; } public Builder setProductType(String t) { return this; } public Product build() { return p; } } public static Builder newBuilder() { return new Builder(); } } List<Product> l; public static class Builder { final QueryProductDetailsParams q = new QueryProductDetailsParams(); public Builder setProductList(List<Product> l) { q.l = l; return this; } public QueryProductDetailsParams build() { return q; } } public static Builder newBuilder() { return new Builder(); } }

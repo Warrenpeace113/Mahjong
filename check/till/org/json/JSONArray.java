@@ -1,0 +1,3 @@
+package org.json;
+import java.util.ArrayList; import java.util.List; import java.util.regex.*;
+public class JSONArray { final List<Object> l = new ArrayList<>(); public JSONArray() { } public JSONArray(String t) throws JSONException { if (!t.startsWith("[")) throw new JSONException(t); Matcher m = Pattern.compile("\"([^\"]*)\"").matcher(t); while (m.find()) l.add(m.group(1)); } public int length() { return l.size(); } public String getString(int i) { return (String) l.get(i); } public JSONArray put(Object o) { l.add(o); return this; } @Override public String toString() { List<String> s = new ArrayList<>(); for (Object o : l) s.add(JSONObject.text(o)); return "[" + String.join(",", s) + "]"; } }

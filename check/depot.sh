@@ -2,7 +2,7 @@
 # The way updates take: app/offer.js puts an app into a release and a package, and Depot.java reads them. Without a word it uses
 # check/depot.js as a stand-in, with "real" it looks at GitHub the way a phone does.
 set -e
-cd "$(dirname "$0")/.."; W=$(mktemp -d); J=app/src/main/java/com/warrenpeace113/mahjong; T="java -cp $W:$W/json.jar com.warrenpeace113.mahjong.DepotTest"
+cd "$(dirname "$0")/.."; W=$(mktemp -d); J=app/src/github/java/com/warrenpeace113/mahjong; T="java -cp $W:$W/json.jar com.warrenpeace113.mahjong.DepotTest"
 curl -fsS -m 60 -o $W/json.jar https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
 javac -d $W -cp $W/json.jar $J/Depot.java check/java/DepotTest.java
 HERE="https://github.com/Warrenpeace113/Mahjong/releases/latest/download" BOX=https://ghcr.io/warrenpeace113/mahjong
