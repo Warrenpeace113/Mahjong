@@ -1,0 +1,8 @@
+signing in as nobody: "message":"INVALID_LOGIN_CREDENTIALS"
+ok  email and password are switched on
+looking at an account without signing in: { "error": { "code": 403, "message": "Missing or insufficient permissions.", "status": "PERMISSION_DENIED" }} 403
+ok  Firestore is there and lets no stranger in
+ok  a word, a sign of life, and a long word
+ok  the rules
+ok  when somebody hangs up, their place is cleared
+all good
