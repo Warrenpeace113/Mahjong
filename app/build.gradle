@@ -2,6 +2,9 @@ plugins {
     id 'com.android.application'
 }
 
+// Whether the app in Google Play sells tiles and mats: on or off, in the file SHOP
+def shop = rootProject.file('SHOP').text.trim() == 'on'
+
 android {
     namespace 'com.warrenpeace113.mahjong'
     compileSdk 36
@@ -42,6 +45,8 @@ android {
         }
     }
 
+    if (!shop) sourceSets.play.java.srcDirs = ['src/closed/java']
+
     buildTypes {
         release {
             minifyEnabled false
@@ -65,6 +70,6 @@ android {
 }
 
 dependencies {
-    playImplementation 'com.android.billingclient:billing:9.2.1'
-    playImplementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22') // what the shop's library brings along comes in different versions otherwise
+    if (shop) playImplementation 'com.android.billingclient:billing:9.2.1'
+    if (shop) playImplementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22') // what the shop's library brings along comes in different versions otherwise
 }
