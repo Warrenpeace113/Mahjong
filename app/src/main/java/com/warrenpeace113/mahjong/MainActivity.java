@@ -149,6 +149,11 @@ public class MainActivity extends Activity {
     }
 
     private void show() {
+        if (Older.is(this)) { // this phone can't show the game before it gets an update
+            frame.removeAllViews();
+            frame.addView(new Older(this));
+            return;
+        }
         WebView old = web;
         web = new WebView(this);
         web.setBackgroundColor(looks.getInt("table", Color.parseColor("#8c2147"))); // no white flash while the game opens
@@ -497,6 +502,7 @@ public class MainActivity extends Activity {
     private final Runnable nap = () -> {
         asleep = true;
         listen(false);
+        if (web == null) return;
         web.onPause();
         web.pauseTimers();
     };
@@ -508,6 +514,7 @@ public class MainActivity extends Activity {
         outlet.back();
         if (!asleep) return;
         asleep = false;
+        if (web == null) return;
         web.onResume();
         web.resumeTimers();
         listen(true);
@@ -526,15 +533,17 @@ public class MainActivity extends Activity {
         listen(false);
         sign(0);
         outlet.close();
-        if (asleep) web.resumeTimers(); // this one is shared by everything in the app
-        web.destroy();
-        web = null;
+        if (web != null) {
+            if (asleep) web.resumeTimers(); // this one is shared by everything in the app
+            web.destroy();
+            web = null;
+        }
         super.onDestroy();
     }
 
     /** The page closes what is on top. If there is nothing to close, the app goes to the background. */
     private void back() {
-        if (web != null) web.evaluateJavascript("window.__back ? __back() : false", done -> {
+        if (web == null) finish(); else web.evaluateJavascript("window.__back ? __back() : false", done -> {
             if (!"true".equals(done)) moveTaskToBack(true);
         });
     }
