@@ -5,11 +5,13 @@ r = lambda f: open(f, encoding='utf8').read()
 b = lambda f: base64.b64encode(open(f, 'rb').read()).decode()
 strip = lambda s: '\n'.join(l for l in s.split('\n') if not l.startswith("if (typeof module !=="))
 parts = {'CAPRA': b('fonts/capra.woff2'), 'JOST': b('fonts/jost.woff2'), 'LOGO': b('studio/logo.webp'), 'STUDIO': r('src/studio.js'), 'CARD': r('src/card.js'), 'ENGINE': strip(r('src/engine.js')), 'CARDS': strip(r('src/cards.js')), 'TABLE': strip(r('src/table.js')), 'STORE': r('src/store.js'), 'LIBRARY': r('src/library.js'), 'SYNC': strip(r('src/sync.js')), 'CLOUD': r('src/cloud.js'), 'SHOP': r('src/shop.js'), 'NET': r('src/net.js'), 'PHOTO': r('src/photo.js'), 'FACES': r('src/faces.js'), 'ART': '\n'.join(r(f) for f in ['src/kit.js', *sorted(glob.glob('src/sets/*.js')), 'src/art.js']), 'TUMBLE': r('src/tumble.js'), 'SOUND': r('src/sound.js'), 'UI': r('src/ui.js'), 'MENUS': r('src/menus.js'), 'PROFILE': r('src/profile.js'), 'MENUCSS': r('src/menus.css'), 'DAY': datetime.date.today().strftime('%-d %B %Y')}
-# Where the apps keep the players' accounts: {"key": ..., "project": ..., "mail": ...}. The first two are from the studio's Firebase project, and mail is where
-# players can write to. Nothing of it is a secret. {} until all that is there. (CLOUD_JSON: something else for a test)
+# Where the apps keep the players' accounts, and how phones in different places reach each other: {"key": ..., "project": ..., "base": ..., "mail": ...}. The first three are
+# from the studio's Firebase project: the web API key, the project ID and the address of its Realtime Database. mail is where players can write to. Nothing of it is a
+# secret. {} until all that is there. (CLOUD_JSON: something else for a test)
 cloud = json.loads(os.environ.get('CLOUD_JSON') or r('cloud.json')); assert not cloud.get('key') or cloud.get('mail'), 'No accounts without a word on privacy, and that needs an address to write to'
-parts['CLOUD'] = parts['CLOUD'].replace('%%CLOUD_JSON%%', json.dumps({k: v for k, v in cloud.items() if k != 'mail'}))
+parts['CLOUD'] = parts['CLOUD'].replace('%%CLOUD_JSON%%', json.dumps({k: v for k, v in cloud.items() if k not in ('mail', 'base')}))
 parts['PRIVACY'] = r('studio/privacy.html').replace('{{mail}}', cloud['mail']) if cloud.get('mail') else ''
+relay = cloud.get('base', ''); assert re.fullmatch(r"|https://[\w-]+(\.firebaseio\.com|\.[\w-]+\.firebasedatabase\.app)/?|http://127\.0\.0\.1:\d+/\?ns=[\w-]+", relay), 'Not the address of a Realtime Database: ' + relay
 # The app runs only this one script, and talks only to the relays, to Firebase and to itself: that's where the sounds are ('self', which an iPhone calls mahjong:)
 rules = "default-src 'none'; script-src 'sha256-%s'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'self' mahjong: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com %s; base-uri 'none'; form-action 'none'"
 # The studio's name and its logo belong to the game. No page is made without them, and a page that loses them doesn't run: what it needs for its
@@ -29,14 +31,14 @@ def page(kind, more):
     h = seal(h.replace('Wi-Fi', 'Wi-\u2060Fi')) # Wi-Fi: never at the end of one line and the start of the next
     if '%%CSP%%' in h:
         script = re.search(r'<script>(.*?)</script>', h, re.S).group(1)
-        h = h.replace('%%CSP%%', '<meta http-equiv="Content-Security-Policy" content="' + rules % (base64.b64encode(hashlib.sha256(script.encode()).digest()).decode(), ' '.join(re.findall(r"wss://[\w.:]+", more['APP']))) + '">')
+        h = h.replace('%%CSP%%', '<meta http-equiv="Content-Security-Policy" content="' + rules % (base64.b64encode(hashlib.sha256(script.encode()).digest()).decode(), ' '.join(re.findall(r"wss://[\w.:]+", more['APP']) if not relay else ['ws://' + relay.split('/')[2]] if relay[:5] == 'http:' else ['wss://*.' + re.search(r'firebaseio\.com|firebasedatabase\.app', relay)[0]])) + '">')
     return h
 # A gradient of four colors or more makes Android's emulators crash while they draw it (a pixel shader reads past its list of colors), so
 # there are none. A drawn picture does the same: Kit.back in src/kit.js
 for m in re.finditer(r'gradient\((?:[^()]|\([^()]*\))*\)', ''.join(r(f) for f in sorted(glob.glob('src/**/*.*', recursive=True)))):
     assert len(re.findall(r'#[0-9a-f]{3,8}\b|var\(', m[0])) < 4, 'too many colors: ' + m[0]
 os.makedirs('dist', exist_ok=True)
-for name, h in {'index.html': page('claude', {'APP': 'const App = null; // only the phone app has one'}), 'app.html': page('app', {'APP': r('src/app.js')})}.items():
+for name, h in {'index.html': page('claude', {'APP': 'const App = null; // only the phone app has one'}), 'app.html': page('app', {'APP': r('src/line.js') + r('src/app.js').replace('%%BASE%%', relay)})}.items():
     open('dist/' + name, 'w', encoding='utf8').write(h); print(name, len(h) // 1024, 'KB')
 shutil.rmtree('dist/sound', ignore_errors=True); shutil.copytree('sound', 'dist/sound') # the sounds lie next to the page
 app = '../app/src/main/assets' # in the repository: what both apps carry with them

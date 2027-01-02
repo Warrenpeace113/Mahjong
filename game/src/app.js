@@ -1,7 +1,8 @@
 /* ---------- The phone app ----------
    How the game reaches other phones, in two ways: phones on the same Wi-Fi talk to each other directly (Lan.java on
-   Android, Lan.swift on an iPhone, and either with the other), and phones in different places go through
-   free public relays on the internet, with everything locked by a code that one player gave the other.
+   Android, Lan.swift on an iPhone, and either with the other), and phones in different places go through a relay
+   on the internet, with everything locked by a code that one player gave the other. That's the studio's own
+   database (BASE, see line.js), or free public relays as long as there is none.
    Both do one simple thing: what one phone says, the others hear. A message always says how things stand now,
    so one that is lost, late or doubled never matters.                                                     */
 const App = (() => {
@@ -9,8 +10,9 @@ const App = (() => {
   const apple = phone && phone.kind || ''; // 'iPhone' or 'iPad', and nothing on Android
   const RELAYS = [['wss://broker.emqx.io:8084/mqtt'], ['wss://public.cloud.shiftr.io:443/', 'public', 'public'], ['wss://broker.hivemq.com:8884/mqtt']]; // free for anyone to use, some with a name and password everyone knows
   const LINKS = 2;                     // of these three, so that any two phones have one in common
+  const BASE = '%%BASE%%';             // the address of the studio's Realtime Database, from cloud.json
   const BEAT = 4000, TWICE = 900, NEAR = 7000, GONE = 10000, KEY = 'american-mahjong-people';
-  const sub = window.crypto && crypto.subtle, bytes = t => new TextEncoder().encode(t), some = n => crypto.getRandomValues(new Uint8Array(n)), hex = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+  const sub = window.crypto && crypto.subtle, bytes = t => new TextEncoder().encode(t), words = b => new TextDecoder().decode(b), b64 = b => btoa(String.fromCharCode(...b)), raw = t => Uint8Array.from(atob(t), c => c.charCodeAt(0)), some = n => crypto.getRandomValues(new Uint8Array(n)), hex = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
   const me = hex(some(8));             // new every time the game is opened
   let changed = () => {}, pictured = () => {}, newer = () => {}, sold = () => {};
   const ask = (what, ...a) => { try { return phone ? phone[what](...a) : undefined; } catch { return undefined; } };
@@ -59,10 +61,10 @@ const App = (() => {
      only gives a sign of life there now and then, so that a friend far away can still find it. */
   function send(beat) {
     clearTimeout(soon); clearTimeout(more); soon = 0; sentAt = Date.now(); const c = mine, over = !c || left(c), text = JSON.stringify({ v: 1, i: me, s: no, c, f: over ? undefined : own });
-    if (phone) phone.say(text);
+    speak(text);
     if (c) room = c.t || c.x === hosted ? own : tables.get(c.j || c.x) || '';
     const needed = over || c.t && !c.t.on || !partners().every(near) || c.j && !partners().length; if (!room || !needed && !(c.t && beat === true)) return;
-    whisper(room, text); const at = no, to = room; if (needed) more = setTimeout(() => { if (echo < at) whisper(to, text); }, TWICE); // no relay has it yet: once more
+    if (BASE) return links[0].write(room, text, no); whisper(room, text); const at = no, to = room; if (needed) more = setTimeout(() => { if (echo < at) whisper(to, text); }, TWICE); // no relay has it yet: once more
   }
   function hear(text, way, code) { // code: the room it was said in
     let e; try { e = JSON.parse(text); } catch { return; }
@@ -74,6 +76,30 @@ const App = (() => {
     if (c && c.t && p.f) { const first = !tables.has(c.t.id); tables.set(c.t.id, p.f); if (first && mine && mine.j === c.t.id) setTimeout(send, 0); }
     learn(); show();
   }
+  /* ---------- Over Wi-Fi ----------
+     What goes from phone to phone is locked, too, so nobody who listens in on the Wi-Fi learns anything. Each phone speaks with a key of its own, its voice,
+     and gives it to every phone it hears, locked with a secret that only these two can work out (an exchange on the curve P-256). A phone that has just come in
+     says hello first, and what it can't open yet comes again with the key for it. */
+  const EC = { name: 'ECDH', namedCurve: 'P-256' }, ears = new Map(); // ears: the phones we hear. id -> { k: their half of the secret, w: our voice, locked for them, from: theirs, locked for us, voice: theirs, open, turn }
+  let self = null, older = 0, dated = false; // self: what this phone needs to speak. older: when we last heard an app from before all this. dated: whether the menu says so
+  const ready = () => self = self || (async () => { const pair = await sub.generateKey(EC, false, ['deriveKey']), voice = some(32); return { pair, k: b64(new Uint8Array(await sub.exportKey('raw', pair.publicKey))), voice, key: await aes(voice) }; })();
+  const aes = b => sub.importKey('raw', b, 'AES-GCM', false, ['encrypt', 'decrypt']), shut = async (key, b) => { const iv = some(12); return b64(Uint8Array.of(...iv, ...new Uint8Array(await sub.encrypt({ name: 'AES-GCM', iv }, key, b)))); };
+  const open = async (key, t) => { const b = raw(t); return new Uint8Array(await sub.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12))); };
+  let spoken = 0, last1 = '';          // spoken: how many times we've begun to speak. last1: what we said last
+  async function speak(text) {
+    if (!phone) return; last1 = text; if (!sub) return void phone.say(text); const n = ++spoken, s = await ready(), w = {}; for (const [id, x] of ears) if (x.w) w[id] = x.w;
+    const o = { v: 2, i: me, k: s.k }; if (text && Object.keys(w).length) { o.w = w; o.b = await shut(s.key, bytes(text)); } if (n === spoken) phone.say(JSON.stringify(o)); // something newer may have come up meanwhile
+  }
+  function listen(text) {
+    let e; try { e = JSON.parse(text); } catch { return; } if (!e || typeof e !== 'object') return; if (!sub) return hear(text, 'wifi');
+    if (e.v === 1) { older = Date.now(); return; } if (e.v !== 2 || typeof e.i !== 'string' || !e.i || e.i.length > 24 || e.i === me || typeof e.k !== 'string') return;
+    let x = ears.get(e.i); if (!x || x.k !== e.k) { if (ears.size > 40) ears.delete(ears.keys().next().value); ears.set(e.i, x = { k: e.k, w: '', from: '', voice: null, turn: Promise.resolve() }); } x.turn = x.turn.then(() => heed(e, x)).catch(() => {}); // one after the other
+  }
+  async function heed(e, x) {
+    if (!x.w) { const s = await ready(), secret = await sub.deriveKey({ name: 'ECDH', public: await sub.importKey('raw', raw(x.k), EC, false, []) }, s.pair.privateKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); x.lock = secret; x.w = await shut(secret, s.voice); speak(last1); }
+    const w = e.w && e.w[me]; if (!w || !e.b) return; if (w !== x.from) { x.voice = await aes(await open(x.lock, w)); x.from = w; } hear(words(await open(x.voice, e.b)), 'wifi');
+  }
+
   /* Whoever sits at the same table is remembered, on both phones */
   function learn() {
     if (!mine || left(mine)) return;
@@ -94,9 +120,9 @@ const App = (() => {
     if (!sub || !links.some(l => l.up)) return; const r = await enter(code), iv = some(12), b = Uint8Array.of(...iv, ...new Uint8Array(await sub.encrypt({ name: 'AES-GCM', iv }, r.key, bytes(text))));
     for (const l of only ? [only] : links) l.publish(r.topic, b);
   }
-  async function overhear(topic, b) {
-    const code = codeOf.get(topic); if (!code || b.length < 29) return; const { key } = await enter(code);
-    try { hear(new TextDecoder().decode(await sub.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12))), 'net', code); } catch { /* not from one of us */ }
+  async function overhear(code, b) {
+    if (!code || b.length < 29) return; const { key } = await enter(code);
+    try { hear(words(await sub.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12))), 'net', code); } catch { /* not from one of us */ }
   }
   const HI = JSON.stringify({ v: 1, i: me, hi: 1 }), rooms = () => sub ? [...new Set([...people.map(p => p.code), ...(mine && mine.t ? [own] : []), ...(room ? [room] : [])])] : [];
 
@@ -136,14 +162,51 @@ const App = (() => {
         if (size > 1e6) return l.stop(true); if (buf.length < at + size) return;
         const type = buf[0] >> 4, b = buf.slice(at, at + size); buf = buf.slice(at + size);
         if (type === 2) { if (b[1] !== 0) return l.stop(true); l.up = true; due = 0; l.join(); settle(); }
-        if (type === 3) { spoke = 0; const k = b[0] * 256 + b[1]; overhear(new TextDecoder().decode(b.slice(2, 2 + k)), b.slice(2 + k)); }
+        if (type === 3) { spoke = 0; const k = b[0] * 256 + b[1]; overhear(codeOf.get(words(b.slice(2, 2 + k))), b.slice(2 + k)); }
       }
     }
     return l;
   }
-  const links = RELAYS.map(relay);
+  /* ---------- The studio's own relay ----------
+     In its database a room has two sides: h for the phone that runs the table, g for its guests, and each looks at the other one. Every phone has one place
+     there, and always leaves the newest word in it, with the time. As long as the word stays the same, only the time is new. When a phone hangs up or has
+     nothing more to say, its place is cleared. So nothing is ever kept. */
+  function base() {
+    const NOW = { '.sv': 'timestamp' }, looks = new Map(), places = new Map(); let ahead = 0, began = 0, fails = 0, rest = 0; // looks: the sides we look at -> { code, said: id -> its word }. places: where our word is -> { no, at }
+    const side = async (code, hers) => `rooms/${(await enter(code)).topic.slice(7)}/${hers ? 'h' : 'g'}`, line = Line(BASE, {
+      up(a) { ahead = a; looks.clear(); places.clear(); l.up = true; l.join(); settle(); }, news,
+      down(failed, was) { l.up = false; if (failed) { rest = Date.now() + Math.min(60000, 2000 * 2 ** fails++); setTimeout(tend, 50); } if (was) settle(); },
+    });
+    const l = {
+      up: false, busy: () => line.busy() && !l.up && Date.now() - began < 5000, idle: () => !line.busy() && Date.now() >= rest, start() { began = Date.now(); line.start(); }, stop() { line.stop(); },
+      check() {
+        if (line.late()) return line.stop(true); if (!l.up) return; const now = Date.now(); if (line.quiet() > 20000) line.ping(8000); if (now - began > 20000) fails = 0;
+        for (const [p, x] of places) if (now - x.at > 12000) { places.delete(p); line.write(p, null); line.stay(p); } // nobody needs it any more
+      },
+      rouse() { rest = 0; fails = 0; if (line.quiet() > 3000) line.ping(4000); },
+      async join() { // look at the right sides, and say a word to whoever is there
+        if (!l.up) return; const now = new Map(); for (const c of rooms()) now.set(await side(c, !(c === own && mine && mine.t)), c); if (!l.up) return; let came = false;
+        for (const p of looks.keys()) if (!now.has(p)) { looks.delete(p); line.leave(p); } for (const [p, code] of now) if (!looks.has(p)) { looks.set(p, { code, said: new Map() }); line.look(p); came = true; } if (came && mine) send(true);
+      },
+      async write(code, text, n) {
+        if (!sub || !l.up) return; const p = `${await side(code, code === own)}/${me}`, was = places.get(p); if (was && was.no >= n) { if (was.no === n) { was.at = Date.now(); if (await line.write(p + '/t', NOW) !== 'ok') places.delete(p); } return; }
+        const iv = some(12), m = b64(Uint8Array.of(...iv, ...new Uint8Array(await sub.encrypt({ name: 'AES-GCM', iv }, (await enter(code)).key, bytes(text))))); if (!l.up || (places.get(p) || { no: 0 }).no > n) return;
+        if (!places.has(p)) line.after(p); places.set(p, { no: n, at: Date.now() }); if (await line.write(p, { m, t: NOW }) !== 'ok') places.delete(p);
+      },
+    };
+    function news(path, d) { // a whole side, what one phone left there, or only its time
+      const [, room, s, who, part] = path.split('/'), look = looks.get(`rooms/${room}/${s}`); if (!look) return;
+      for (const [id, x] of who ? [[who, part ? { [part]: d } : d]] : Object.entries(d || {})) {
+        if (!x) { look.said.delete(id); continue; } if (typeof x.m === 'string') look.said.set(id, x.m); const m = look.said.get(id), now = Date.now(), at = Math.min(now, +x.t - ahead || now), p = peers.get(id); if (id === me || !m || now - at > GONE) continue; // left behind by someone who is gone
+        if (typeof x.m !== 'string' && p && p.c) p.net = Math.max(p.net, at); else overhear(look.code, raw(m));
+      }
+    }
+    return l;
+  }
+  const links = BASE ? [base()] : RELAYS.map(relay); let used = 0; // used: when somebody last might have been looking for a table
+  const looking = () => !document.hidden && !document.querySelector('#home').hidden && !!document.querySelector('#p-main:not([hidden]),#p-multi:not([hidden])');
   function tend() { // as many relays as it takes, with the right rooms on each
-    if (!onUp) return; if (!rooms().length) { for (const l of links) l.stop(); seeking = 0; return; }
+    if (!onUp) return; if (mine || looking()) used = Date.now(); if (!rooms().length || BASE && Date.now() - used > 30000) { for (const l of links) l.stop(); seeking = 0; return; }
     for (const l of links) { l.check(); l.join(); } let k = links.filter(l => l.up || l.busy()).length; for (const l of links) if (k < LINKS && l.idle()) { l.start(); k++; }
     seeking = links.some(l => l.up) ? 0 : seeking || Date.now();
   }
@@ -154,7 +217,7 @@ const App = (() => {
     if (slept > 5000) for (const p of peers.values()) { p.wifi += slept; p.net += slept; } // it was this phone that was gone, not the others
     let left = false; for (const [i, p] of peers) if (now - Math.max(p.wifi, p.net) > GONE) { peers.delete(i); left = true; } if (left) show();
     if (mine && now - sentAt > BEAT - 500) send(true); tend();
-    const was = [online, slow].join(), off = !online; online = phone ? ask('online') !== false : navigator.onLine; slow = !!seeking && now - seeking > 8000; if (was !== [online, slow].join()) settle(); if (off && online) rouse(); // the internet is back: no need to wait for the next try
+    const was = [online, slow].join(), off = !online; online = phone ? ask('online') !== false : navigator.onLine; slow = !!seeking && now - seeking > 8000; if (was !== [online, slow].join()) settle(); if (dated !== now - older < 15000) { dated = !dated; changed(); } if (off && online) rouse(); // the internet is back: no need to wait for the next try
   }, 1000);
   const rouse = () => { if (document.hidden || !onUp) return; for (const l of links) l.rouse(); if (mine) send(true); tend(); };
   document.addEventListener('visibilitychange', rouse); addEventListener('online', rouse);
@@ -164,7 +227,7 @@ const App = (() => {
   return {
     use: async what => what === 'room' ? here : null, listen: f => { changed = f; },
     code: () => pretty(own), people: () => people.map(p => ({ ...p, code: pretty(p.code) })), add, forget: t => forget(clean(t)), renew,
-    ways: () => ({ wifi, barred, net: links.some(l => l.up) || online && !slow }), version: () => ask('version') || '',
+    ways: () => ({ wifi, barred, older: dated, net: links.some(l => l.up) || online && !slow }), version: () => ask('version') || '',
     near: () => ask('near'),           // time to look for phones on the same Wi-Fi: an iPhone asks its owner first whether it may
     kind: () => apple, settings: () => ask('settings'), buzzes: () => !apple || !!phone.buzz, buzz: apple ? ms => ask('buzz', ms) : ms => navigator.vibrate && navigator.vibrate(ms),
     copy: async t => phone ? phone.copy(t) : navigator.clipboard.writeText(t), paste: () => ask('paste') || '', share: t => phone ? phone.share(t) : navigator.share && navigator.share({ text: t }).catch(() => {}),
@@ -175,6 +238,6 @@ const App = (() => {
     updates: !apple && !!(phone && phone.check) && ask('store') !== 'play', check: () => ask('check'), update: () => ask('update'), mayInstall: () => ask('mayInstall') !== false, onNew: f => { newer = f; }, fromStore: x => newer(x),
     shop: (what, x) => phone && phone.shop ? ask('shop', what, x === undefined ? '' : x) : undefined, onShop: f => { sold = f; }, fromShop: x => sold(x), // Google Play or the App Store, see shop.js
     send: () => ask('send'), link: () => ask('link') || '', // this app, for a friend: as a link to where it is, if there is one, or on Android as a file
-    fromWifi: t => hear(t, 'wifi'), onWifi: on => { wifi = !!on; settle(); }, onBarred: on => { barred = !!on; changed(); }, // barred: the iPhone's settings keep the game from finding others nearby
+    fromWifi: listen, onWifi: on => { wifi = !!on; settle(); }, onBarred: on => { barred = !!on; changed(); }, // barred: the iPhone's settings keep the game from finding others nearby
   };
 })();

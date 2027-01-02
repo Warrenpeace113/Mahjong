@@ -9,7 +9,7 @@ name: Try it out
 # [android: signed] tries an update signed with the real key on the newest release, and [keys] whether every Android from 8 on goes along with a change of keys. [key] only
 # tells whether the secret SIGNING_KEY is there and the right one. [play] makes the bundle for Google Play and tries the app that comes out of it, on the
 # newest Android, or on others with [play 26 34 36], and [play ...: some steps] only does these. [accounts] tries signing in with Google's own stand-in for
-# Firebase, and the rules of the studio's database with it. A Mac costs ten times as much as the others, so it only runs when
+# Firebase, the rules of the studio's databases with it, and a match through the one between phones. A Mac costs ten times as much as the others, so it only runs when
 # asked for.
 # Pictures and notes end up in branches named results-…
 on:
@@ -256,7 +256,7 @@ jobs:
   accounts:
     if: contains(github.event.head_commit.message, '[accounts')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -269,7 +269,8 @@ jobs:
       - name: Sign in with Google's stand-in for Firebase
         run: |
           mkdir -p out /tmp/s && (cd game && npm ci --no-audit --no-fund && python3 build.py)
-          cd cloud && (npx --yes firebase-tools@latest emulators:exec --only auth,firestore --project demo-mahjong "cd ../game && REAL=1 node test/fire.js" || echo FAILED) 2>&1 | tee ../out/accounts.txt; cp *.log /tmp/s/*.png ../out/ 2>/dev/null || true; ! grep -q "^FAILED" ../out/accounts.txt
+          (cd game && FAR=https://hacker-news.firebaseio.com LOOK=v0/maxitem timeout 60 node test/line.js || echo FAILED) 2>&1 | tee out/far.txt # a real database, which anyone may read: does it speak the way we think?
+          cd cloud && (npx --yes firebase-tools@latest emulators:exec --only auth,firestore,database --project demo-mahjong ../check/accounts.sh || echo FAILED) 2>&1 | tee ../out/accounts.txt; cp *.log /tmp/s/*.png ../out/ 2>/dev/null || true; ! grep -q "^FAILED" ../out/accounts.txt
       - name: Keep the notes
         if: always()
         env:
