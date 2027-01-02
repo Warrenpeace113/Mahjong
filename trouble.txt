@@ -1,0 +1,383 @@
+01-02 09:28:02.415 I/lowmemorykiller(  228): lmkd data connection established
+01-02 09:28:07.496 I/ActivityManager(  668): Process WebViewLoader-x86_64 (pid 1138) has died: psvc PER 
+01-02 09:28:08.258 W/ContentCapturePerUserService(  668): remote service died: RemoteContentCaptureService[ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiContentCaptureService} 244053818 (unbound)]
+01-02 09:28:08.269 W/ContentCapturePerUserService(  668): remote service died: RemoteContentCaptureService[ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiContentCaptureService} 13103295 (unbound)]
+01-02 09:28:11.144 I/lowmemorykiller(  228): lmkd data connection established
+01-02 09:28:11.145 I/lowmemorykiller(  228): Failed to register android_vendor_kill memevents
+01-02 09:28:11.145 I/lowmemorykiller(  228): update_zoneinfo memevents are not supported
+01-02 09:28:11.145 I/lowmemorykiller(  228): Using memevents for direct reclaim and kswapd detection
+01-02 09:28:11.146 I/lowmemorykiller(  228): lmkd data connection dropped
+01-02 09:28:11.146 I/lowmemorykiller(  228): closing lmkd data connection
+01-02 09:28:33.036 W/DeviceLockControllerConnectorImpl(  668): Binding died: com.android.devicelockcontroller/.DeviceLockControllerService but not bound, ignore.
+01-02 09:28:34.231 W/OverlayManager(  668): service 'idmap' died
+01-02 09:28:35.262 W/AutofillManagerServiceImpl(  668): remote service died: RemoteInlineSuggestionRenderService[ComponentInfo{com.google.android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl} 55139242 (unbound)]
+01-02 09:28:37.087 I/binder  (    0): undelivered transaction 110768, process died.
+01-02 09:28:39.883 I/binder  (    0): undelivered transaction 126580, process died.
+01-02 09:28:57.295 W/OverlayManager(  668): service 'idmap' died
+01-02 09:28:59.516 I/lowmemorykiller(  228): lmkd data connection established
+01-02 09:28:59.552 I/lowmemorykiller(  228): Wakeup counter is reset from 215 to 0
+01-02 09:28:59.552 I/lowmemorykiller(  228): Using psi monitors for memory pressure detection
+01-02 09:28:59.552 I/lowmemorykiller(  228): Properties reinitilized
+01-02 09:28:59.552 I/lowmemorykiller( 4141): lmkd updated properties successfully
+01-02 09:28:59.552 I/lowmemorykiller(  228): lmkd data connection dropped
+01-02 09:28:59.552 I/lowmemorykiller(  228): closing lmkd data connection
+01-02 09:29:04.054 I/lowmemorykiller(  228): lmkd data connection established
+01-02 09:29:04.081 I/lowmemorykiller(  228): Wakeup counter is reset from 22 to 0
+01-02 09:29:04.082 I/lowmemorykiller(  228): Using psi monitors for memory pressure detection
+01-02 09:29:04.082 I/lowmemorykiller(  228): Properties reinitilized
+01-02 09:29:04.082 I/lowmemorykiller( 4265): lmkd updated properties successfully
+01-02 09:29:04.082 I/lowmemorykiller(  228): lmkd data connection dropped
+01-02 09:29:04.082 I/lowmemorykiller(  228): closing lmkd data connection
+01-02 09:29:57.343 I/binder  (    0): undelivered transaction 313227, process died.
+01-02 09:30:04.551 I/ActivityManager(  668): Process com.google.android.googlequicksearchbox:search (pid 1803) has died: cch+5 CEM 
+01-02 09:30:04.555 I/xyq     ( 1731): processToken binder died, :search process likely died
+01-02 09:30:04.556 I/Opa2NgaEvent( 1731): Search process died, resetting state.
+01-02 09:30:04.556 W/OpaStateMachine( 1731): Search process died, entering IDLE
+01-02 09:31:13.926 D/InstallDependencyHelper(  668): No missing dependency for com.oathwardgames.mahjong
+01-02 09:31:13.952 I/ArtService(  668): Adjusting the compiler filter for 'com.oathwardgames.mahjong' from 'speed-profile' to 'verify' because there is no valid profile
+01-02 09:31:13.953 I/artd    ( 5055): GetBestInfo: /data/app/~~wgKp1ft13_fODvJ5Fqw0xg==/com.oathwardgames.mahjong-yNtperEJh6tQkf5V861pZw==/base.apk has no usable artifacts
+01-02 09:31:13.962 I/artd    ( 5055): Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~wgKp1ft13_fODvJ5Fqw0xg==/com
+01-02 09:31:13.962 I/artd    ( 5055): Opened FDs: 7:/data/app/~~wgKp1ft13_fODvJ5Fqw0xg==/com.oathwardgames.mahjong-yNtperEJh6tQkf5V861pZw==/base.apk 8:/data/app/~~wgKp1ft13_fODvJ5Fqw0xg==/com.oathwardgames.mahjong-yNtperEJh6tQkf5V861pZw==/oat/x86_64/base.odex.EUl8Bu.tmp 9:/data/app/~~wgKp1ft13_fODvJ
+01-02 09:31:14.015 W/dex2oat64( 5074): /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~wgKp1ft13_fODvJ5Fqw0xg==/com.oathwardgames.mahjong-yNtperEJh6tQkf5V861pZw==/base.apk --oat-fd=8 --oat-location=/data/app/~~wgKp1ft13_fODvJ5Fqw0xg==/com.oathwardgames.mahjong-yNtperEJh6tQk
+01-02 09:31:14.017 I/dex2oat64( 5074): /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~wgKp1ft13_fODvJ5Fqw0xg==/com.oathwardgames.mahjong-yNtperEJh6tQkf5V861pZw== --compiler-filter=verify --compilation-reason=install --max-image-block-s
+01-02 09:31:14.106 I/ArtService(  668): Dexopt result: [packageName = com.oathwardgames.mahjong] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~wgKp1ft13_fODvJ5Fqw0xg==/com.oathwardgames.mahjong-yNtperEJh6tQkf5V861pZw==/base.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=verify, s
+01-02 09:31:14.136 D/BackupManagerService(  668): [UserID:0] restoreAtInstall pkg=com.oathwardgames.mahjong token=1 restoreSet=0
+01-02 09:31:14.137 I/PackageManager(  668): installation completed for package:com.oathwardgames.mahjong. Final code path: /data/app/~~wgKp1ft13_fODvJ5Fqw0xg==/com.oathwardgames.mahjong-yNtperEJh6tQkf5V861pZw==
+01-02 09:31:14.138 I/AppsFilter(  668): interaction: PackageSetting{278ccb1 com.android.microdroid.empty_payload/10204} -> PackageSetting{db34596 com.oathwardgames.mahjong/10216} BLOCKED
+01-02 09:31:14.141 D/BackgroundInstallControlService(  668): handlePackageAdd: checking com.oathwardgames.mahjong
+01-02 09:31:14.141 D/BackgroundInstallControlService(  668): handlePackageAdd com.oathwardgames.mahjong: installer (null) doesn't have INSTALL_PACKAGES permission, skipping
+01-02 09:31:14.158 I/SdkSandboxManager(  668): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10216, mPackageName='com.oathwardgames.mahjong, mAppProcessToken='null'}
+01-02 09:31:14.163 D/SessionCommitReceiver( 1389): Removing unneeded PromiseIcon for package: com.oathwardgames.mahjong, install reason: 0, alreadyAddedPromiseIcon: false
+01-02 09:31:14.165 D/ShortcutService(  668): adding package: com.oathwardgames.mahjong userId=0
+01-02 09:31:14.166 I/SatelliteAppTracker( 1255): onPackageAdded : com.oathwardgames.mahjong
+01-02 09:31:14.167 D/CarrierSvcBindHelper( 1255): onPackageAdded: com.oathwardgames.mahjong
+01-02 09:31:14.193 D/ImsResolver( 1255): maybeAddedImsService, packageName: com.oathwardgames.mahjong
+01-02 09:31:14.194 V/ImsResolver( 1255): searchForImsServices: package=com.oathwardgames.mahjong, users=[UserHandle{0}]
+01-02 09:31:14.194 V/ImsResolver( 1255): searchForImsServices: package=com.oathwardgames.mahjong, users=[UserHandle{0}]
+01-02 09:31:14.196 D/NativePermissionController(  542): updatePackagesForUid, UidPackageState{uid: 10216, packageNames: [com.oathwardgames.mahjong]}
+01-02 09:31:14.198 W/VvmPkgInstalledRcvr( 1255): carrierVvmPkgAdded: carrier vvm packages doesn't contain com.oathwardgames.mahjong
+01-02 09:31:14.208 I/artd    ( 5055): GetBestInfo: odex next to the dex file (/data/app/~~wgKp1ft13_fODvJ5Fqw0xg==/com.oathwardgames.mahjong-yNtperEJh6tQkf5V861pZw==/oat/x86_64/base.odex) is kOatUpToDate with filter 'verify' executable 'false'
+01-02 09:31:14.221 I/AppsFilter(  668): interaction: PackageSetting{4f81ac3 com.android.microdroid.empty_payload/10204} -> PackageSetting{a033e84 com.oathwardgames.mahjong/10216} BLOCKED
+01-02 09:31:14.221 I/SafetyLabelChangedBroadcastReceiver( 1081): received broadcast packageName: com.oathwardgames.mahjong, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+01-02 09:31:14.222 D/LauncherAppsService(  668): onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=com.oathwardgames.mahjong
+01-02 09:31:14.222 D/LauncherAppsCallbackImpl( 1389): onPackageAdded triggered for packageName=com.oathwardgames.mahjong, user=UserHandle{0}
+01-02 09:31:14.222 D/PackageUpdatedTask( 1389): Package updated: mOp=ADD packages=[com.oathwardgames.mahjong], user=UserHandle{0}
+01-02 09:31:14.222 D/LauncherAppsService(  668): onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=com.oathwardgames.mahjong
+01-02 09:31:14.222 D/LauncherAppsService(  668): onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=com.oathwardgames.mahjong
+01-02 09:31:14.222 D/LauncherAppsService(  668): onPackageAdded: Skipping - package filtered for user=UserHandle{0}, packageName=com.oathwardgames.mahjong
+01-02 09:31:14.228 I/AiAiEcho( 1683): AppFetcherImplV2 updateApps package:[com.oathwardgames.mahjong], userId:[0], reason:[package is added.].
+01-02 09:31:14.243 I/SatelliteAppTracker( 1255): onPackageModified : com.oathwardgames.mahjong
+01-02 09:31:14.247 D/CarrierSvcBindHelper( 1255): onPackageModified: com.oathwardgames.mahjong
+01-02 09:31:14.258 D/ShortcutService(  668): changing package: com.oathwardgames.mahjong userId=0
+01-02 09:31:14.302 I/ActivityTaskManager(  668): START u0 {flg=0x10000000 xflg=0x5 cmp=com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 09:31:14.310 V/WindowManagerShell( 1080): Transition requested (#11): android.os.BinderProxy@b642881 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong/com.
+01-02 09:31:14.319 D/ImsResolver( 1255): maybeAddedImsService, packageName: com.oathwardgames.mahjong
+01-02 09:31:14.324 D/SatelliteController( 1255): packageStateChanged: package:com.oathwardgames.mahjong DefaultSmsPackageName:com.google.android.apps.messaging
+01-02 09:31:14.324 V/ImsResolver( 1255): searchForImsServices: package=com.oathwardgames.mahjong, users=[UserHandle{0}]
+01-02 09:31:14.324 V/ImsResolver( 1255): searchForImsServices: package=com.oathwardgames.mahjong, users=[UserHandle{0}]
+01-02 09:31:14.358 I/AiAiEcho( 1683): AppIndexer Package:[com.oathwardgames.mahjong] UserProfile:[0] Enabled:[true].
+01-02 09:31:14.358 I/AiAiEcho( 1683): AppFetcherImplV2 updateApps package:[com.oathwardgames.mahjong], userId:[0], reason:[package is updated.].
+01-02 09:31:14.365 D/PackageUpdatedTask( 1389): Package updated: mOp=UPDATE packages=[com.oathwardgames.mahjong], user=UserHandle{0}
+01-02 09:31:14.409 I/AppsFilter(  668): interaction: PackageSetting{4f81ac3 com.android.microdroid.empty_payload/10204} -> PackageSetting{c6887 com.oathwardgames.mahjong/10216} BLOCKED
+01-02 09:31:14.497 I/ActivityManager(  668): Start proc 5104:com.oathwardgames.mahjong/u0a216 for next-top-activity {com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity}
+01-02 09:31:14.516 I/AppWidgetServiceImpl(  668): Updating package stopped masked state for uid 10216 package com.oathwardgames.mahjong isStopped false
+01-02 09:31:14.533 V/WindowManager(  668): Sent Transition (#11) createdAt=01-02 09:31:14.261 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong/com.w
+01-02 09:31:14.534 V/WindowManager(  668):         {WCT{RemoteToken{287f7c Task{23bc82c #8 type=standard A=10216:com.oathwardgames.mahjong}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x908d54e sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+01-02 09:31:14.626 D/nativeloader( 5104): Configuring clns-9 for other apk /data/app/~~wgKp1ft13_fODvJ5Fqw0xg==/com.oathwardgames.mahjong-yNtperEJh6tQkf5V861pZw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~wgKp1ft13_fODvJ5Fqw0xg==/com.oathwardgames.mahjong-yNtperEJh6t
+01-02 09:31:14.645 V/GraphicsEnvironment( 5104): com.oathwardgames.mahjong is not listed in per-application setting
+01-02 09:31:14.645 V/GraphicsEnvironment( 5104): com.oathwardgames.mahjong is not listed in ANGLE allowlist or settings, returning default
+01-02 09:31:14.724 I/ProximityAuth( 1405): [RecentAppsMediator] Package added: (user=UserHandle{0}) com.oathwardgames.mahjong
+01-02 09:31:14.782 I/Blockstore( 1624): [DataStoreImpl] Clearing Blockstore Data for package com.oathwardgames.mahjong [CONTEXT service_id=258 ]
+01-02 09:31:15.033 I/cr_VariationsUtils( 5104): Failed reading seed file "/data/user/0/com.oathwardgames.mahjong/app_webview/variations_seed_new"
+01-02 09:31:15.033 I/cr_VariationsUtils( 5104): Failed reading seed file "/data/user/0/com.oathwardgames.mahjong/app_webview/variations_seed"
+01-02 09:31:15.207 I/ActivityManager(  668): Start proc 5164:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.oathwardgames.mahjong/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 09:31:15.243 E/chromium( 5104): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.oathwardgames.mahjong/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 09:31:15.253 E/chromium( 5104): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.oathwardgames.mahjong/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+01-02 09:31:15.358 D/ConnectivityService(  668): requestNetwork for uid/pid:10216/5104 activeRequest: null callbackRequest: 199 [NetworkRequest [ REQUEST id=200, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com
+01-02 09:31:15.361 D/WifiNetworkFactory(  668): got request NetworkRequest [ REQUEST id=200, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.oathwardgames.mahjong UnderlyingNetworks: Null] ]
+01-02 09:31:15.361 V/WifiNetworkFactory(  668): Accepted network request NetworkRequest [ REQUEST id=200, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.oathwardgames.mahjong UnderlyingNetworks: Null] ]
+01-02 09:31:15.361 D/UntrustedWifiNetworkFactory(  668): got request NetworkRequest [ REQUEST id=200, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.oathwardgames.mahjong UnderlyingNetworks: Null] ]
+01-02 09:31:15.361 D/OemPaidWifiNetworkFactory(  668): got request NetworkRequest [ REQUEST id=200, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.oathwardgames.mahjong UnderlyingNetworks: Null] ]
+01-02 09:31:15.364 D/MultiInternetWifiNetworkFactory(  668): got request NetworkRequest [ REQUEST id=200, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.oathwardgames.mahjong UnderlyingNetworks: Null] ]
+01-02 09:31:15.493 D/CoreBackPreview(  668): Window{7d94a8a u0 com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4b1f813, mPriority=-1, mIsAnimationCallback=false, mOverrideBe
+01-02 09:31:15.499 D/CoreBackPreview(  668): Window{7d94a8a u0 com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b0e9a50, mPriority=0, mIsAnimationCallback=false, mOverrideBeh
+01-02 09:31:15.741 I/ActivityTaskManager(  668): Displayed com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity for user 0: +1s487ms
+01-02 09:31:15.806 I/ImeTracker(  668): com.oathwardgames.mahjong:c16aeb3e: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-02 09:31:15.822 I/ImeTracker( 5104): com.oathwardgames.mahjong:c16aeb3e: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-02 09:31:15.849 I/GoogleInputMethodService( 1568): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.oathwardgames.mahjong, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOpti
+01-02 09:31:15.881 W/PackageConfigPersister(  668): App-specific configuration not found for packageName: com.oathwardgames.mahjong and userId: 0
+01-02 09:31:16.910 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong
+01-02 09:31:16.911 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong
+01-02 09:31:23.467 W/OverlayManager(  668): service 'idmap' died
+01-02 09:31:24.820 I/ActivityManager(  668): Force stopping com.oathwardgames.mahjong appid=10216 user=0: from pid 5256
+01-02 09:31:24.823 I/ActivityManager(  668): Killing 5104:com.oathwardgames.mahjong/u0a216 (adj 0): stop com.oathwardgames.mahjong due to from pid 5256
+01-02 09:31:24.825 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong
+01-02 09:31:24.825 E/AppOps  (  668): Operation not started: uid=10216 pkg=com.oathwardgames.mahjong(null) op=CONTROL_AUDIO_PARTIAL
+01-02 09:31:24.826 W/ActivityTaskManager(  668): Force removing ActivityRecord{133883046 u0 com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity t8 f}}: app died, no saved state
+01-02 09:31:24.828 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong
+01-02 09:31:24.828 E/AppOps  (  668): Operation not started: uid=10216 pkg=com.oathwardgames.mahjong(null) op=CONTROL_AUDIO
+01-02 09:31:24.831 V/WindowManagerShell( 1080): Transition requested (#12): android.os.BinderProxy@da17a6e TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong/co
+01-02 09:31:24.834 I/AppsFilter(  668): interaction: PackageSetting{4f81ac3 com.android.microdroid.empty_payload/10204} -> PackageSetting{8005eca com.oathwardgames.mahjong/10216} BLOCKED
+01-02 09:31:24.844 D/CarrierSvcBindHelper( 1255): onHandleForceStop: [com.oathwardgames.mahjong]
+01-02 09:31:24.847 I/AS.AudioService(  668): AudioHardening background playback would be muted for com.oathwardgames.mahjong (10216), level: partial
+01-02 09:31:24.853 I/AppWidgetServiceImpl(  668): Updating package stopped masked state for uid 10216 package com.oathwardgames.mahjong isStopped true
+01-02 09:31:24.874 V/ActivityManager(  668): Got obituary of 5104:com.oathwardgames.mahjong
+01-02 09:31:24.874 I/ImeTracker(  668): com.oathwardgames.mahjong:57522236: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+01-02 09:31:24.874 I/ImeTracker(  668): com.oathwardgames.mahjong:57522236: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 09:31:24.875 I/WindowManager(  668): WIN DEATH: Window{7d94a8a u0 com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity}
+01-02 09:31:24.882 D/ConnectivityService(  668): releasing NetworkRequest [ REQUEST id=200, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.oathwardgames.mahjong UnderlyingNetworks: Null] ] (release request)
+01-02 09:31:24.891 W/ActivityTaskManager(  668): Unable to send transaction to client proc com.oathwardgames.mahjong: no app thread
+01-02 09:31:25.017 V/WindowManager(  668): Sent Transition (#12) createdAt=01-02 09:31:24.826 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong/com
+01-02 09:31:25.018 V/WindowManager(  668):         {WCT{RemoteToken{287f7c Task{23bc82c #8 type=standard A=10216:com.oathwardgames.mahjong}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x908d54e sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+01-02 09:31:25.253 W/ActivityTaskManager(  668): Unable to send transaction to client proc com.oathwardgames.mahjong: no app thread
+01-02 09:31:26.019 W/WindowManager(  668): Exception thrown during dispatchAppVisibility Window{7d94a8a u0 com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity EXITING}
+01-02 09:31:26.374 I/ActivityTaskManager(  668): START u0 {flg=0x10000000 xflg=0x5 cmp=com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 09:31:26.375 V/WindowManagerShell( 1080): Transition requested (#13): android.os.BinderProxy@b1def3d TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong/com.
+01-02 09:31:26.379 I/AppsFilter(  668): interaction: PackageSetting{4f81ac3 com.android.microdroid.empty_payload/10204} -> PackageSetting{7b25100 com.oathwardgames.mahjong/10216} BLOCKED
+01-02 09:31:26.393 I/AppWidgetServiceImpl(  668): Updating package stopped masked state for uid 10216 package com.oathwardgames.mahjong isStopped false
+01-02 09:31:26.396 I/ActivityManager(  668): Start proc 5269:com.oathwardgames.mahjong/u0a216 for next-top-activity {com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity}
+01-02 09:31:26.496 V/WindowManager(  668): Sent Transition (#13) createdAt=01-02 09:31:26.368 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong/com.w
+01-02 09:31:26.496 V/WindowManager(  668):         {WCT{RemoteToken{7fbc53a Task{1fdcf94 #9 type=standard A=10216:com.oathwardgames.mahjong}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0xa7bfa30 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+01-02 09:31:26.505 D/nativeloader( 5269): Configuring clns-9 for other apk /data/app/~~wgKp1ft13_fODvJ5Fqw0xg==/com.oathwardgames.mahjong-yNtperEJh6tQkf5V861pZw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~wgKp1ft13_fODvJ5Fqw0xg==/com.oathwardgames.mahjong-yNtperEJh6t
+01-02 09:31:26.525 V/GraphicsEnvironment( 5269): com.oathwardgames.mahjong is not listed in per-application setting
+01-02 09:31:26.525 V/GraphicsEnvironment( 5269): com.oathwardgames.mahjong is not listed in ANGLE allowlist or settings, returning default
+01-02 09:31:26.739 I/ActivityManager(  668): Start proc 5291:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.oathwardgames.mahjong/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 09:31:26.908 W/ProcessStats(  668): Tracking association SourceState{d15684 com.oathwardgames.mahjong/10216 BTop #5762} whose proc state 2 is better than process ProcessState{83a5102 com.google.android.webview:webview_service/10167 pkg=com.google.android.webview} proc state 14 (36 skipped)
+01-02 09:31:26.931 D/ConnectivityService(  668): requestNetwork for uid/pid:10216/5269 activeRequest: null callbackRequest: 203 [NetworkRequest [ REQUEST id=204, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com
+01-02 09:31:26.933 D/WifiNetworkFactory(  668): got request NetworkRequest [ REQUEST id=204, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.oathwardgames.mahjong UnderlyingNetworks: Null] ]
+01-02 09:31:26.933 V/WifiNetworkFactory(  668): Accepted network request NetworkRequest [ REQUEST id=204, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.oathwardgames.mahjong UnderlyingNetworks: Null] ]
+01-02 09:31:26.933 D/UntrustedWifiNetworkFactory(  668): got request NetworkRequest [ REQUEST id=204, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.oathwardgames.mahjong UnderlyingNetworks: Null] ]
+01-02 09:31:26.933 D/OemPaidWifiNetworkFactory(  668): got request NetworkRequest [ REQUEST id=204, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.oathwardgames.mahjong UnderlyingNetworks: Null] ]
+01-02 09:31:26.933 D/MultiInternetWifiNetworkFactory(  668): got request NetworkRequest [ REQUEST id=204, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.oathwardgames.mahjong UnderlyingNetworks: Null] ]
+01-02 09:31:27.014 D/CoreBackPreview(  668): Window{8b3b11 u0 com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bc94305, mPriority=-1, mIsAnimationCallback=false, mOverrideBeh
+01-02 09:31:27.014 D/CoreBackPreview(  668): Window{8b3b11 u0 com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1fb3f5a, mPriority=0, mIsAnimationCallback=false, mOverrideBeha
+01-02 09:31:27.233 I/ActivityTaskManager(  668): Displayed com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity for user 0: +866ms
+01-02 09:31:27.308 I/ImeTracker(  668): com.oathwardgames.mahjong:c4a113a6: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-02 09:31:27.317 I/ImeTracker( 5269): com.oathwardgames.mahjong:c4a113a6: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-02 09:31:27.325 I/GoogleInputMethodService( 1568): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.oathwardgames.mahjong, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOpti
+01-02 09:31:27.332 W/PackageConfigPersister(  668): App-specific configuration not found for packageName: com.oathwardgames.mahjong and userId: 0
+01-02 09:31:27.503 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong
+01-02 09:31:27.504 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong
+01-02 09:31:34.225 I/ActivityTaskManager(  668): moveTaskToBack: Task{1fdcf94 #9 type=standard A=10216:com.oathwardgames.mahjong}
+01-02 09:31:34.228 V/WindowManagerShell( 1080): Transition requested (#14): android.os.BinderProxy@17f7cdb TransitionRequestInfo { type = TO_BACK, triggerTask = TaskInfo{userId=0 taskId=9 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong/c
+01-02 09:31:34.475 V/WindowManager(  668): Sent Transition (#14) createdAt=01-02 09:31:34.225 via request=TransitionRequestInfo { type = TO_BACK, triggerTask = TaskInfo{userId=0 taskId=9 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong/co
+01-02 09:31:34.475 V/WindowManager(  668):         {WCT{RemoteToken{7fbc53a Task{1fdcf94 #9 type=standard A=10216:com.oathwardgames.mahjong}}} m=TO_BACK f=NONE leash=Surface(name=Task=9)/@0xa7bfa30 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+01-02 09:31:35.827 V/WindowManagerShell( 1080): Transition requested (#15): android.os.BinderProxy@294a99a TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong/com.
+01-02 09:31:35.828 I/ActivityTaskManager(  668): START u0 {flg=0x10000000 xflg=0x5 cmp=com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+01-02 09:31:35.831 D/WindowManagerShell( 1080): onActivityRestartAttempt: topActivity=ComponentInfo{com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity}, wasVisible=false
+01-02 09:31:35.860 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong
+01-02 09:31:35.860 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong
+01-02 09:31:35.891 V/WindowManager(  668): Sent Transition (#15) createdAt=01-02 09:31:35.811 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong/com.w
+01-02 09:31:35.891 V/WindowManager(  668):         {WCT{RemoteToken{7fbc53a Task{1fdcf94 #9 type=standard A=10216:com.oathwardgames.mahjong}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0xa7bfa30 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+01-02 09:31:36.064 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong
+01-02 09:31:36.076 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong
+01-02 09:31:36.289 I/ImeTracker(  668): com.oathwardgames.mahjong:104ee744: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-02 09:31:36.329 I/GoogleInputMethodService( 1568): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.oathwardgames.mahjong, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOpti
+01-02 09:31:36.333 W/PackageConfigPersister(  668): App-specific configuration not found for packageName: com.oathwardgames.mahjong and userId: 0
+01-02 09:31:36.807 I/ImeTracker( 5269): com.oathwardgames.mahjong:104ee744: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-02 09:31:39.137 I/ActivityManager(  668): Force stopping com.oathwardgames.mahjong appid=10216 user=0: from pid 5454
+01-02 09:31:39.138 I/ActivityManager(  668): Killing 5269:com.oathwardgames.mahjong/u0a216 (adj 0): stop com.oathwardgames.mahjong due to from pid 5454
+01-02 09:31:39.139 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong
+01-02 09:31:39.139 E/AppOps  (  668): Operation not started: uid=10216 pkg=com.oathwardgames.mahjong(null) op=CONTROL_AUDIO_PARTIAL
+01-02 09:31:39.139 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong
+01-02 09:31:39.139 E/AppOps  (  668): Operation not started: uid=10216 pkg=com.oathwardgames.mahjong(null) op=CONTROL_AUDIO
+01-02 09:31:39.140 W/ActivityTaskManager(  668): Force removing ActivityRecord{219899879 u0 com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity t9 f}}: app died, no saved state
+01-02 09:31:39.147 V/WindowManagerShell( 1080): Transition requested (#16): android.os.BinderProxy@baaf2b5 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong/co
+01-02 09:31:39.149 I/AS.AudioService(  668): AudioHardening background playback would be muted for com.oathwardgames.mahjong (10216), level: partial
+01-02 09:31:39.150 I/AppsFilter(  668): interaction: PackageSetting{4f81ac3 com.android.microdroid.empty_payload/10204} -> PackageSetting{678dc68 com.oathwardgames.mahjong/10216} BLOCKED
+01-02 09:31:39.158 D/CarrierSvcBindHelper( 1255): onHandleForceStop: [com.oathwardgames.mahjong]
+01-02 09:31:39.161 I/AppWidgetServiceImpl(  668): Updating package stopped masked state for uid 10216 package com.oathwardgames.mahjong isStopped true
+01-02 09:31:39.327 I/binder  (    0): undelivered transaction 350974, process died.
+01-02 09:31:39.197 W/InputDispatcher(  668): channel '8b3b11 com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity' ~ Consumer closed input channel or an error occurred.  events=0x9
+01-02 09:31:39.197 E/InputDispatcher(  668): channel '8b3b11 com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity' ~ Channel is unrecoverably broken and will be disposed!
+01-02 09:31:39.202 I/ImeTracker(  668): com.oathwardgames.mahjong:471f58a5: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+01-02 09:31:39.202 D/ConnectivityService(  668): releasing NetworkRequest [ REQUEST id=204, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.oathwardgames.mahjong UnderlyingNetworks: Null] ] (release request)
+01-02 09:31:39.202 I/ImeTracker(  668): com.oathwardgames.mahjong:471f58a5: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 09:31:39.209 V/ActivityManager(  668): Got obituary of 5269:com.oathwardgames.mahjong
+01-02 09:31:39.210 I/WindowManager(  668): WIN DEATH: Window{8b3b11 u0 com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity}
+01-02 09:31:39.228 W/ActivityTaskManager(  668): Unable to send transaction to client proc com.oathwardgames.mahjong: no app thread
+01-02 09:31:39.280 V/WindowManager(  668): Sent Transition (#16) createdAt=01-02 09:31:39.140 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong/com
+01-02 09:31:39.280 V/WindowManager(  668):         {WCT{RemoteToken{7fbc53a Task{1fdcf94 #9 type=standard A=10216:com.oathwardgames.mahjong}}} m=CLOSE f=NONE leash=Surface(name=Task=9)/@0xa7bfa30 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+01-02 09:31:39.400 D/InstallDependencyHelper(  668): No missing dependency for com.oathwardgames.mahjong.one
+01-02 09:31:39.558 W/ActivityTaskManager(  668): Unable to send transaction to client proc com.oathwardgames.mahjong: no app thread
+01-02 09:31:39.599 D/BackupManagerService(  668): [UserID:0] restoreAtInstall pkg=com.oathwardgames.mahjong.one token=2 restoreSet=0
+01-02 09:31:39.602 I/PackageManager(  668): installation completed for package:com.oathwardgames.mahjong.one. Final code path: /data/app/~~GWf2A-62ss-1r4SftLKpKA==/com.oathwardgames.mahjong.one-JnTrEGuwgU2MHqoxO-RADA==
+01-02 09:31:39.603 I/AppsFilter(  668): interaction: PackageSetting{4f81ac3 com.android.microdroid.empty_payload/10204} -> PackageSetting{587b917 com.oathwardgames.mahjong.one/10217} BLOCKED
+01-02 09:31:39.604 D/BackgroundInstallControlService(  668): handlePackageAdd: checking com.oathwardgames.mahjong.one
+01-02 09:31:39.605 D/BackgroundInstallControlService(  668): handlePackageAdd com.oathwardgames.mahjong.one: installer (null) doesn't have INSTALL_PACKAGES permission, skipping
+01-02 09:31:39.637 I/SatelliteAppTracker( 1255): onPackageAdded : com.oathwardgames.mahjong.one
+01-02 09:31:39.640 D/CarrierSvcBindHelper( 1255): onPackageAdded: com.oathwardgames.mahjong.one
+01-02 09:31:39.640 I/SdkSandboxManager(  668): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10217, mPackageName='com.oathwardgames.mahjong.one, mAppProcessToken='null'}
+01-02 09:31:39.657 D/NativePermissionController(  542): updatePackagesForUid, UidPackageState{uid: 10217, packageNames: [com.oathwardgames.mahjong.one]}
+01-02 09:31:39.714 D/SessionCommitReceiver( 1389): Removing unneeded PromiseIcon for package: com.oathwardgames.mahjong.one, install reason: 0, alreadyAddedPromiseIcon: false
+01-02 09:31:39.721 W/VvmPkgInstalledRcvr( 1255): carrierVvmPkgAdded: carrier vvm packages doesn't contain com.oathwardgames.mahjong.one
+01-02 09:31:39.739 D/ShortcutService(  668): adding package: com.oathwardgames.mahjong.one userId=0
+01-02 09:31:39.754 I/SafetyLabelChangedBroadcastReceiver( 1081): received broadcast packageName: com.oathwardgames.mahjong.one, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+01-02 09:31:39.759 D/ImsResolver( 1255): maybeAddedImsService, packageName: com.oathwardgames.mahjong.one
+01-02 09:31:39.759 V/ImsResolver( 1255): searchForImsServices: package=com.oathwardgames.mahjong.one, users=[UserHandle{0}]
+01-02 09:31:39.759 V/ImsResolver( 1255): searchForImsServices: package=com.oathwardgames.mahjong.one, users=[UserHandle{0}]
+01-02 09:31:39.813 I/AppsFilter(  668): interaction: PackageSetting{3143a7c com.android.microdroid.empty_payload/10204} -> PackageSetting{156df05 com.oathwardgames.mahjong.one/10217} BLOCKED
+01-02 09:31:39.864 I/Blockstore( 1624): [DataStoreImpl] Clearing Blockstore Data for package com.oathwardgames.mahjong.one [CONTEXT service_id=258 ]
+01-02 09:31:39.912 I/SatelliteAppTracker( 1255): onPackageModified : com.oathwardgames.mahjong.one
+01-02 09:31:39.912 D/CarrierSvcBindHelper( 1255): onPackageModified: com.oathwardgames.mahjong.one
+01-02 09:31:39.936 I/ProximityAuth( 1405): [RecentAppsMediator] Package added: (user=UserHandle{0}) com.oathwardgames.mahjong.one
+01-02 09:31:39.965 I/FontLog ( 1405): Package com.oathwardgames.mahjong.one has no metadata [CONTEXT service_id=132 ]
+01-02 09:31:39.983 D/ShortcutService(  668): changing package: com.oathwardgames.mahjong.one userId=0
+01-02 09:31:39.990 D/ImsResolver( 1255): maybeAddedImsService, packageName: com.oathwardgames.mahjong.one
+01-02 09:31:39.990 V/ImsResolver( 1255): searchForImsServices: package=com.oathwardgames.mahjong.one, users=[UserHandle{0}]
+01-02 09:31:39.990 V/ImsResolver( 1255): searchForImsServices: package=com.oathwardgames.mahjong.one, users=[UserHandle{0}]
+01-02 09:31:39.993 D/SatelliteController( 1255): packageStateChanged: package:com.oathwardgames.mahjong.one DefaultSmsPackageName:com.google.android.apps.messaging
+01-02 09:31:40.110 I/ActivityTaskManager(  668): START u0 {flg=0x10000000 xflg=0x5 cmp=com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 09:31:40.111 V/WindowManagerShell( 1080): Transition requested (#17): android.os.BinderProxy@600fcfa TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 effectiveUid=10217 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one
+01-02 09:31:40.234 I/AppsFilter(  668): interaction: PackageSetting{3143a7c com.android.microdroid.empty_payload/10204} -> PackageSetting{1cceece com.oathwardgames.mahjong.one/10217} BLOCKED
+01-02 09:31:40.283 W/WindowManager(  668): Exception thrown during dispatchAppVisibility Window{8b3b11 u0 com.oathwardgames.mahjong/com.warrenpeace113.mahjong.MainActivity EXITING}
+01-02 09:31:40.312 V/WindowManager(  668): Sent Transition (#17) createdAt=01-02 09:31:40.049 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 effectiveUid=10217 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one/
+01-02 09:31:40.312 V/WindowManager(  668):         {WCT{RemoteToken{51be4df Task{426f17b #10 type=standard A=10217:com.oathwardgames.mahjong.one}}} m=OPEN f=NONE leash=Surface(name=Task=10)/@0xf206539 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+01-02 09:31:40.353 I/ActivityManager(  668): Start proc 5501:com.oathwardgames.mahjong.one/u0a217 for next-top-activity {com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}
+01-02 09:31:40.398 I/AppWidgetServiceImpl(  668): Updating package stopped masked state for uid 10217 package com.oathwardgames.mahjong.one isStopped false
+01-02 09:31:40.445 D/LauncherAppsService(  668): onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=com.oathwardgames.mahjong.one
+01-02 09:31:40.470 D/LauncherAppsService(  668): onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=com.oathwardgames.mahjong.one
+01-02 09:31:40.470 D/LauncherAppsService(  668): onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=com.oathwardgames.mahjong.one
+01-02 09:31:40.470 D/LauncherAppsService(  668): onPackageAdded: Skipping - package filtered for user=UserHandle{0}, packageName=com.oathwardgames.mahjong.one
+01-02 09:31:40.472 D/LauncherAppsCallbackImpl( 1389): onPackageAdded triggered for packageName=com.oathwardgames.mahjong.one, user=UserHandle{0}
+01-02 09:31:40.472 D/PackageUpdatedTask( 1389): Package updated: mOp=ADD packages=[com.oathwardgames.mahjong.one], user=UserHandle{0}
+01-02 09:31:40.473 I/AiAiEcho( 1683): AppFetcherImplV2 updateApps package:[com.oathwardgames.mahjong.one], userId:[0], reason:[package is added.].
+01-02 09:31:40.488 I/AiAiEcho( 1683): AppIndexer Package:[com.oathwardgames.mahjong.one] UserProfile:[0] Enabled:[true].
+01-02 09:31:40.496 I/AiAiEcho( 1683): AppFetcherImplV2 updateApps package:[com.oathwardgames.mahjong.one], userId:[0], reason:[package is updated.].
+01-02 09:31:40.599 D/nativeloader( 5501): Configuring clns-9 for other apk /data/app/~~GWf2A-62ss-1r4SftLKpKA==/com.oathwardgames.mahjong.one-JnTrEGuwgU2MHqoxO-RADA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~GWf2A-62ss-1r4SftLKpKA==/com.oathwardgames.mahjong.one-JnT
+01-02 09:31:40.727 V/GraphicsEnvironment( 5501): com.oathwardgames.mahjong.one is not listed in per-application setting
+01-02 09:31:40.732 V/GraphicsEnvironment( 5501): com.oathwardgames.mahjong.one is not listed in ANGLE allowlist or settings, returning default
+01-02 09:31:40.933 D/PackageUpdatedTask( 1389): Package updated: mOp=UPDATE packages=[com.oathwardgames.mahjong.one], user=UserHandle{0}
+01-02 09:31:40.995 I/cr_VariationsUtils( 5501): Failed reading seed file "/data/user/0/com.oathwardgames.mahjong.one/app_webview/variations_seed_new"
+01-02 09:31:40.995 I/cr_VariationsUtils( 5501): Failed reading seed file "/data/user/0/com.oathwardgames.mahjong.one/app_webview/variations_seed"
+01-02 09:31:41.020 I/ActivityManager(  668): Start proc 5532:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {com.oathwardgames.mahjong.one/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 09:31:41.064 E/chromium( 5501): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.oathwardgames.mahjong.one/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+01-02 09:31:41.064 E/chromium( 5501): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.oathwardgames.mahjong.one/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 09:31:41.142 D/ConnectivityService(  668): requestNetwork for uid/pid:10217/5501 activeRequest: null callbackRequest: 212 [NetworkRequest [ REQUEST id=213, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10217 RequestorUid: 10217 RequestorPkg: com
+01-02 09:31:41.143 D/WifiNetworkFactory(  668): got request NetworkRequest [ REQUEST id=213, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10217 RequestorUid: 10217 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:31:41.143 V/WifiNetworkFactory(  668): Accepted network request NetworkRequest [ REQUEST id=213, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10217 RequestorUid: 10217 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:31:41.143 D/UntrustedWifiNetworkFactory(  668): got request NetworkRequest [ REQUEST id=213, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10217 RequestorUid: 10217 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:31:41.143 D/OemPaidWifiNetworkFactory(  668): got request NetworkRequest [ REQUEST id=213, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10217 RequestorUid: 10217 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:31:41.143 D/MultiInternetWifiNetworkFactory(  668): got request NetworkRequest [ REQUEST id=213, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10217 RequestorUid: 10217 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:31:41.250 D/CoreBackPreview(  668): Window{a3d00ba u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4ccd10c, mPriority=-1, mIsAnimationCallback=false, mOverri
+01-02 09:31:41.250 D/CoreBackPreview(  668): Window{a3d00ba u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e2eda55, mPriority=0, mIsAnimationCallback=false, mOverrid
+01-02 09:31:41.491 I/ActivityTaskManager(  668): Displayed com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity for user 0: +1s652ms
+01-02 09:31:41.664 I/ImeTracker(  668): com.oathwardgames.mahjong.one:11ea928b: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-02 09:31:41.739 I/ImeTracker( 5501): com.oathwardgames.mahjong.one:11ea928b: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-02 09:31:41.776 I/GoogleInputMethodService( 1568): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.oathwardgames.mahjong.one, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateIme
+01-02 09:31:41.818 W/PackageConfigPersister(  668): App-specific configuration not found for packageName: com.oathwardgames.mahjong.one and userId: 0
+01-02 09:31:42.320 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong.one
+01-02 09:31:42.320 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong.one
+01-02 09:31:50.038 I/GoogleInputMethodService( 1568): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.oathwardgames.mahjong.one, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, pri
+01-02 09:31:50.041 W/PackageConfigPersister(  668): App-specific configuration not found for packageName: com.oathwardgames.mahjong.one and userId: 0
+01-02 09:32:44.738 I/lowmemorykiller(  228): lmkd data connection established
+01-02 09:32:44.776 I/lowmemorykiller(  228): Wakeup counter is reset from 22 to 0
+01-02 09:32:44.776 I/lowmemorykiller(  228): Using psi monitors for memory pressure detection
+01-02 09:32:44.776 I/lowmemorykiller(  228): Properties reinitilized
+01-02 09:32:44.776 I/lowmemorykiller( 5785): lmkd updated properties successfully
+01-02 09:32:44.776 I/lowmemorykiller(  228): lmkd data connection dropped
+01-02 09:32:44.776 I/lowmemorykiller(  228): closing lmkd data connection
+01-02 09:32:44.965 E/aakf    ( 2876): yke: android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+01-02 09:32:44.965 E/aakf    ( 2876): Caused by: android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+01-02 09:32:49.877 D/CoreBackPreview(  668): startBackNavigation currentTask=Task{426f17b #10 type=standard A=10217:com.oathwardgames.mahjong.one}, topRunningActivity=ActivityRecord{46546625 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity t10}, callbackInfo=OnBackInvokedCall
+01-02 09:32:49.878 I/InputDispatcher(  668): Channel [Gesture Monitor] edge-swipe is stealing input gesture for device -1 from [a3d00ba com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity, [Gesture Monitor] swipe-up]
+01-02 09:33:11.713 I/ActivityManager(  668): Force stopping com.oathwardgames.mahjong.one appid=10217 user=0: from pid 5825
+01-02 09:33:11.716 I/ActivityManager(  668): Killing 5501:com.oathwardgames.mahjong.one/u0a217 (adj 0): stop com.oathwardgames.mahjong.one due to from pid 5825
+01-02 09:33:11.717 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong.one
+01-02 09:33:11.717 E/AppOps  (  668): Operation not started: uid=10217 pkg=com.oathwardgames.mahjong.one(null) op=CONTROL_AUDIO
+01-02 09:33:11.720 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong.one
+01-02 09:33:11.720 E/AppOps  (  668): Operation not started: uid=10217 pkg=com.oathwardgames.mahjong.one(null) op=CONTROL_AUDIO_PARTIAL
+01-02 09:33:11.721 W/ActivityTaskManager(  668): Force removing ActivityRecord{46546625 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity t10 f}}: app died, no saved state
+01-02 09:33:11.721 V/WindowManagerShell( 1080): Transition requested (#18): android.os.BinderProxy@ff6818d TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=10 effectiveUid=10217 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.o
+01-02 09:33:11.722 I/AS.AudioService(  668): AudioHardening background playback would be muted for com.oathwardgames.mahjong.one (10217), level: partial
+01-02 09:33:11.742 I/AppsFilter(  668): interaction: PackageSetting{3143a7c com.android.microdroid.empty_payload/10204} -> PackageSetting{dc6429d com.oathwardgames.mahjong.one/10217} BLOCKED
+01-02 09:33:11.743 W/InputDispatcher(  668): channel 'a3d00ba com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity' ~ Consumer closed input channel or an error occurred.  events=0x9
+01-02 09:33:11.743 E/InputDispatcher(  668): channel 'a3d00ba com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity' ~ Channel is unrecoverably broken and will be disposed!
+01-02 09:33:11.743 I/WindowManager(  668): WINDOW DIED Window{a3d00ba u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}
+01-02 09:33:11.744 I/ImeTracker(  668): com.oathwardgames.mahjong.one:1b4fda05: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+01-02 09:33:11.744 I/WindowManager(  668): WIN DEATH: Window{a3d00ba u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity EXITING}
+01-02 09:33:11.744 I/ImeTracker(  668): com.oathwardgames.mahjong.one:1b4fda05: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 09:33:11.746 V/ActivityManager(  668): Got obituary of 5501:com.oathwardgames.mahjong.one
+01-02 09:33:11.748 D/ConnectivityService(  668): releasing NetworkRequest [ REQUEST id=213, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10217 RequestorUid: 10217 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ] (release reques
+01-02 09:33:11.774 I/AppWidgetServiceImpl(  668): Updating package stopped masked state for uid 10217 package com.oathwardgames.mahjong.one isStopped true
+01-02 09:33:11.775 D/CarrierSvcBindHelper( 1255): onHandleForceStop: [com.oathwardgames.mahjong.one]
+01-02 09:33:11.927 I/binder  (    0): undelivered transaction 380118, process died.
+01-02 09:33:11.790 W/ActivityTaskManager(  668): Unable to send transaction to client proc com.oathwardgames.mahjong.one: no app thread
+01-02 09:33:11.817 I/ActivityTaskManager(  668): Add Task{426f17b #10 type=standard A=10217:com.oathwardgames.mahjong.one} to hidden list because adding Task{97ad272 #11 type=standard A=10217:com.oathwardgames.mahjong.one}
+01-02 09:33:11.817 I/ActivityTaskManager(  668): START u0 {flg=0x10000000 xflg=0x5 cmp=com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 09:33:11.831 I/ActivityManager(  668): Start proc 5839:com.oathwardgames.mahjong.one/u0a217 for next-top-activity {com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}
+01-02 09:33:11.838 I/AppsFilter(  668): interaction: PackageSetting{3143a7c com.android.microdroid.empty_payload/10204} -> PackageSetting{ad0cc1f com.oathwardgames.mahjong.one/10217} BLOCKED
+01-02 09:33:11.853 I/AppWidgetServiceImpl(  668): Updating package stopped masked state for uid 10217 package com.oathwardgames.mahjong.one isStopped false
+01-02 09:33:11.920 W/ActivityTaskManager(  668): Unable to send transaction to client proc com.oathwardgames.mahjong.one: no app thread
+01-02 09:33:11.991 D/nativeloader( 5839): Configuring clns-9 for other apk /data/app/~~GWf2A-62ss-1r4SftLKpKA==/com.oathwardgames.mahjong.one-JnTrEGuwgU2MHqoxO-RADA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~GWf2A-62ss-1r4SftLKpKA==/com.oathwardgames.mahjong.one-JnT
+01-02 09:33:11.999 V/GraphicsEnvironment( 5839): com.oathwardgames.mahjong.one is not listed in per-application setting
+01-02 09:33:11.999 V/GraphicsEnvironment( 5839): com.oathwardgames.mahjong.one is not listed in ANGLE allowlist or settings, returning default
+01-02 09:33:12.017 V/WindowManager(  668): Sent Transition (#18) createdAt=01-02 09:33:11.721 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=10 effectiveUid=10217 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.on
+01-02 09:33:12.017 V/WindowManager(  668):         {WCT{RemoteToken{596a2a3 Task{97ad272 #11 type=standard A=10217:com.oathwardgames.mahjong.one}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=11)/@0xeed3d07 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+01-02 09:33:12.017 V/WindowManager(  668):         {WCT{RemoteToken{51be4df Task{426f17b #10 type=standard A=10217:com.oathwardgames.mahjong.one}}} m=CLOSE f=NONE leash=Surface(name=Task=10)/@0xf206539 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1}
+01-02 09:33:12.198 I/ActivityManager(  668): Start proc 5866:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.oathwardgames.mahjong.one/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 09:33:12.432 D/ConnectivityService(  668): requestNetwork for uid/pid:10217/5839 activeRequest: null callbackRequest: 217 [NetworkRequest [ REQUEST id=218, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10217 RequestorUid: 10217 RequestorPkg: com
+01-02 09:33:12.443 D/WifiNetworkFactory(  668): got request NetworkRequest [ REQUEST id=218, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10217 RequestorUid: 10217 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:33:12.443 V/WifiNetworkFactory(  668): Accepted network request NetworkRequest [ REQUEST id=218, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10217 RequestorUid: 10217 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:33:12.443 D/UntrustedWifiNetworkFactory(  668): got request NetworkRequest [ REQUEST id=218, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10217 RequestorUid: 10217 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:33:12.443 D/OemPaidWifiNetworkFactory(  668): got request NetworkRequest [ REQUEST id=218, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10217 RequestorUid: 10217 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:33:12.444 D/MultiInternetWifiNetworkFactory(  668): got request NetworkRequest [ REQUEST id=218, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10217 RequestorUid: 10217 RequestorPkg: com.oathwardgames.mahjong.one UnderlyingNetworks: Null] ]
+01-02 09:33:12.564 W/WindowManager(  668): Exception thrown during dispatchAppVisibility Window{a3d00ba u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity EXITING}
+01-02 09:33:12.648 D/CoreBackPreview(  668): Window{1ef1fc1 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f97539f, mPriority=-1, mIsAnimationCallback=false, mOverri
+01-02 09:33:12.648 D/CoreBackPreview(  668): Window{1ef1fc1 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ae33cec, mPriority=0, mIsAnimationCallback=false, mOverrid
+01-02 09:33:12.883 I/ActivityTaskManager(  668): Displayed com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity for user 0: +1s71ms
+01-02 09:33:12.970 I/ImeTracker(  668): com.oathwardgames.mahjong.one:1e65094b: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-02 09:33:13.003 I/ImeTracker( 5839): com.oathwardgames.mahjong.one:1e65094b: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-02 09:33:13.016 I/GoogleInputMethodService( 1568): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.oathwardgames.mahjong.one, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateIme
+01-02 09:33:13.034 W/PackageConfigPersister(  668): App-specific configuration not found for packageName: com.oathwardgames.mahjong.one and userId: 0
+01-02 09:33:13.485 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong.one
+01-02 09:33:13.485 E/AppOps  (  668): attributionTag  not declared in manifest of com.oathwardgames.mahjong.one
+01-02 09:33:20.103 I/artd    ( 5960): GetBestInfo: /data/app/~~GWf2A-62ss-1r4SftLKpKA==/com.oathwardgames.mahjong.one-JnTrEGuwgU2MHqoxO-RADA==/base.apk has no usable artifacts
+01-02 09:33:27.854 W/ProcessStats(  668): Tracking association SourceState{eee11ba com.oathwardgames.mahjong.one/10217 BTop #6043} whose proc state 2 is better than process ProcessState{4cfc2bf com.google.android.gms/10146 pkg=com.google.android.gms} proc state 14 (9 skipped)
+01-02 09:33:33.691 D/SharedPreferencesImpl( 5839): Time required to fsync /data/user/0/com.oathwardgames.mahjong.one/shared_prefs/looks.xml: [<1: 0, <2: 0, <4: 0, <8: 0, <16: 1, <32: 2, <64: 0, <128: 0, <256: 0, <512: 1, <1024: 0, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+01-02 09:33:42.870 I/GoogleInputMethodService( 1568): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.oathwardgames.mahjong.one, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, pri
+01-02 09:33:42.908 W/PackageConfigPersister(  668): App-specific configuration not found for packageName: com.oathwardgames.mahjong.one and userId: 0
+01-02 09:33:43.992 V/WindowManagerShell( 1080): Transition requested (#19): android.os.BinderProxy@32146cf TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 effectiveUid=10217 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one
+01-02 09:33:44.378 I/ChooserHelper( 6109): ActivityModel(intent=Intent { act=android.intent.action.CHOOSER flg=0x800000 xflg=0x4 cmp=com.android.intentresolver/.ChooserActivityLauncher (has extras) }, launchedFromUid=10217, launchedFromPackage=com.oathwardgames.mahjong.one, referrer=android-app://co
+01-02 09:33:46.060 V/WindowManager(  668): Sent Transition (#19) createdAt=01-02 09:33:43.981 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 effectiveUid=10217 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one/
+01-02 09:33:55.696 I/ImeTracker(  668): com.oathwardgames.mahjong.one:95be5ded: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-02 09:33:55.733 I/GoogleInputMethodService( 1568): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.oathwardgames.mahjong.one, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, pri
+01-02 09:33:55.772 W/PackageConfigPersister(  668): App-specific configuration not found for packageName: com.oathwardgames.mahjong.one and userId: 0
+01-02 09:33:55.887 I/ImeTracker( 5839): com.oathwardgames.mahjong.one:95be5ded: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-02 09:34:19.339 V/WindowManagerShell( 1080): Transition requested (#21): android.os.BinderProxy@12045f0 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 effectiveUid=10217 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one
+01-02 09:34:19.588 D/PhotopickerFeatureManager( 2391): Beginning feature initialization with config: PhotopickerConfiguration(runtimeEnv=ACTIVITY, action=android.intent.action.GET_CONTENT, callingPackage=com.oathwardgames.mahjong.one, callingPackageUid=10217, callingPackageLabel=Mahjong, callingPack
+01-02 09:34:19.795 W/SQLiteLog( 1674): (28) double-quoted string literal: "com.oathwardgames.mahjong.one"
+01-02 09:34:20.712 V/WindowManager(  668): Sent Transition (#21) createdAt=01-02 09:34:19.327 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 effectiveUid=10217 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one/
+01-02 09:34:24.232 I/ImeTracker(  668): com.oathwardgames.mahjong.one:22832176: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-02 09:34:24.326 I/GoogleInputMethodService( 1568): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.oathwardgames.mahjong.one, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, pri
+01-02 09:34:24.328 W/PackageConfigPersister(  668): App-specific configuration not found for packageName: com.oathwardgames.mahjong.one and userId: 0
+01-02 09:34:24.466 I/ImeTracker( 5839): com.oathwardgames.mahjong.one:22832176: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-02 09:34:29.381 V/WindowManagerShell( 1080): Transition requested (#23): android.os.BinderProxy@7dacd9 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 effectiveUid=10217 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one/
+01-02 09:34:29.472 I/ChooserHelper( 6109): ActivityModel(intent=Intent { act=android.intent.action.CHOOSER flg=0x800000 xflg=0x4 cmp=com.android.intentresolver/.ChooserActivityLauncher (has extras) }, launchedFromUid=10217, launchedFromPackage=com.oathwardgames.mahjong.one, referrer=android-app://co
+01-02 09:34:30.307 V/WindowManager(  668): Sent Transition (#23) createdAt=01-02 09:34:29.350 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 effectiveUid=10217 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.oathwardgames.mahjong.one/
+01-02 09:34:46.168 I/ImeTracker(  668): com.oathwardgames.mahjong.one:33c0fdb0: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-02 09:34:46.180 I/GoogleInputMethodService( 1568): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.oathwardgames.mahjong.one, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, pri
+01-02 09:34:46.181 W/PackageConfigPersister(  668): App-specific configuration not found for packageName: com.oathwardgames.mahjong.one and userId: 0
+01-02 09:34:46.288 I/ImeTracker( 5839): com.oathwardgames.mahjong.one:33c0fdb0: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+01-02 09:34:53.637 I/ImeTracker( 5839): com.oathwardgames.mahjong.one:6f2086fb: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+01-02 09:34:53.641 I/GoogleInputMethodService( 1568): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.oathwardgames.mahjong.one, inputType=8c0a1, inputTypeString=WebEditText[NoSuggestion|CapSentences|AutoCorrect], enableLearning=true, autoCorrection=tr
+01-02 09:34:53.648 W/PackageConfigPersister(  668): App-specific configuration not found for packageName: com.oathwardgames.mahjong.one and userId: 0
+01-02 09:34:53.651 I/GoogleInputMethodService( 1568): GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.oathwardgames.mahjong.one, inputType=8c0a1, inputTypeString=WebEditText[NoSuggestion|CapSentences|AutoCorrect], enableLearning=true, autoCorre
+01-02 09:34:53.656 I/AppsFilter(  668): interaction: PackageSetting{ad0cc1f com.oathwardgames.mahjong.one/10217} -> PackageSetting{5511135 com.google.android.inputmethod.latin/10154} BLOCKED
+01-02 09:34:53.666 D/ContentCapturePerUserService(  668): Notified activity assist data for activity: Token{b9686c3 ActivityRecord{159208317 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity t11}} without a session Id
+01-02 09:34:53.755 I/AndroidIME( 1568): AbstractIme.onActivate():90 LatinIme.onActivate() : EditorInfo = EditorInfo{packageName=com.oathwardgames.mahjong.one, inputType=8c0a1, inputTypeString=WebEditText[NoSuggestion|CapSentences|AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=t
+01-02 09:34:54.044 D/CoreBackPreview(  668): Window{1ef1fc1 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6f9ffe9, mPriority=0, mIsAnimationCallback=true, mOverride
+01-02 09:34:54.858 W/InteractionJankMonitor( 5839): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.oathwardgames.mahjong.one
+01-02 09:34:55.554 I/ImeTracker( 5839): com.oathwardgames.mahjong.one:6f2086fb: onShown
+01-02 09:34:56.941 W/FrameTracker( 5839): Missed SF frame:JANK_COMPOSER, 53610, 5781268, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@0@com.oathwardgames.mahjong.one>
+01-02 09:34:56.941 W/FrameTracker( 5839): Missed SF frame:JANK_COMPOSER, 53639, 4708483, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@0@com.oathwardgames.mahjong.one>
+01-02 09:35:02.396 I/ImeTracker( 5839): com.oathwardgames.mahjong.one:7930f736: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+01-02 09:35:02.397 D/CoreBackPreview(  668): Window{1ef1fc1 u0 com.oathwardgames.mahjong.one/com.warrenpeace113.mahjong.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a2e7bc1, mPriority=0, mIsAnimationCallback=false, mOverrid
+01-02 09:35:02.873 W/FrameTracker( 5839): Missed SF frame:JANK_COMPOSER, 54816, 1124293, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.oathwardgames.mahjong.one>
+01-02 09:35:02.873 W/FrameTracker( 5839): Missed SF frame:JANK_COMPOSER, 54831, 7829793, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.oathwardgames.mahjong.one>
+01-02 09:35:02.873 W/FrameTracker( 5839): Missed App frame:JANK_APPLICATION, 54846, 16737871, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.oathwardgames.mahjong.one>
+01-02 09:35:02.873 W/FrameTracker( 5839): Missed SF frame:JANK_COMPOSER, 54898, 4229149, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.oathwardgames.mahjong.one>
+01-02 09:35:02.873 W/FrameTracker( 5839): Missed SF frame:JANK_COMPOSER, 54913, 2070790, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.oathwardgames.mahjong.one>
+01-02 09:35:02.873 W/FrameTracker( 5839): Missed SF frame:JANK_COMPOSER, 54928, 1444170, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.oathwardgames.mahjong.one>
+01-02 09:35:02.873 W/FrameTracker( 5839): Missed SF frame:JANK_COMPOSER, 54943, 2210948, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.oathwardgames.mahjong.one>
+01-02 09:35:02.873 W/FrameTracker( 5839): Missed SF frame:JANK_COMPOSER, 54965, 1930995, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@0@com.oathwardgames.mahjong.one>
