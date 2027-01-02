@@ -1,0 +1,45 @@
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+npm warn deprecated json-ptr@3.1.1: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+[36m[1mi  emulators:[22m[39m Starting emulators: auth, firestore, database
+[36m[1mi  emulators:[22m[39m Detected demo project ID "demo-mahjong", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+[33m[1m⚠ [22m[39m It appears you are running in a CI environment. You can avoid downloading the Firestore Emulator repeatedly by caching the /home/runner/.cache/firebase/emulators directory.
+[36m[1mi  firestore:[22m[39m downloading cloud-firestore-emulator-v1.23.0.jar...
+
+[36m[1mi  firestore:[22m[39m Firestore Emulator logging to [1mfirestore-debug.log[22m
+[32m[1m✔  firestore:[22m[39m Firestore Emulator was started in standard edition.
+[32m[1m✔  firestore:[22m[39m Firestore Emulator UI websocket is running on 9150.
+[33m[1m⚠ [22m[39m It appears you are running in a CI environment. You can avoid downloading the Database Emulator repeatedly by caching the /home/runner/.cache/firebase/emulators directory.
+[36m[1mi  database:[22m[39m downloading firebase-database-emulator-v4.11.2.jar...
+
+[36m[1mi  database:[22m[39m Database Emulator logging to [1mdatabase-debug.log[22m
+[36m[1mi [22m[39m Running script: [1m../check/accounts.sh[22m
+ok  an account on two phones, and every way not to get in
+ok  the word on privacy, in the settings and before an account is made
+ok  after an hour, and after the app was closed
+ok  without a connection, and when Google has trouble
+[36m[1mi [22m[39m To reset the password for forgot.mye586e4@example.com, follow this link: http://127.0.0.1:9099/emulator/action?mode=resetPassword&lang=en&oobCode=S9d_vIdFjo-2nuVplSNP-s7CNgjGUDRPfkaDIPllVnRT5V47g1TCOH&apiKey=fake-api-key&newPassword=NEW_PASSWORD_HERE
+ok  an email for a new password
+ok  deleting the account, and starting another with the same email
+ok  nobody gets at somebody else’s
+all good
+ok  a word, a sign of life, and a long word
+ok  the rules
+ok  when somebody hangs up, their place is cleared
+all good
+one on one: {"seen":[{"moves":65,"drew early":49,"pressed Call":16,"nevermind":14,"took":2,"joker":4,"hands":1},{"drew early":45,"moves":65,"pressed Call":18,"nevermind":16,"took":2,"hands":1}],"checks":79}
+ok  duel: 404 table cards, nothing hidden in the open, largest 1829 bytes, 79 s
+no errors
+ok  a code once, then both ways
+ok  someone can be removed
+ok  a new code
+ok  codes, 9 s
+no errors
+[32m[1m✔ [22m[39m Script exited successfully (code 0)
+[36m[1mi  emulators:[22m[39m Shutting down emulators.
+[36m[1mi  database:[22m[39m Stopping Database Emulator
+[36m[1mi  firestore:[22m[39m Stopping Firestore Emulator
+[36m[1mi  auth:[22m[39m Stopping Authentication Emulator
+[36m[1mi  hub:[22m[39m Stopping emulator hub
+[36m[1mi  logging:[22m[39m Stopping Logging Emulator
