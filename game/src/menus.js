@@ -469,3 +469,7 @@ ${stats.hands ? '<button class="lnk mid-t" data-wipe>Start my record over</butto
   });
 /*[/app]*/  function toastHome(s) { const t = $('toast2'); t.textContent = s; t.classList.add('on'); clearTimeout(t.t); t.t = setTimeout(() => t.classList.remove('on'), 1700 + s.length * 42); }
   addEventListener('resize', () => { if (at === 'title' && !$('home').hidden && !turning) drawTitle(); });
+  /* The keyboard comes up and the page gets shorter: what somebody is writing in stays in sight, and doesn't end up under the button at the bottom */
+  const inSight = () => { const e = document.activeElement; if (!e || !e.matches('textarea,input:not([type=checkbox],[type=radio],[type=range],[type=file])')) return; let b = e.parentElement; while (b && !/auto|scroll/.test(getComputedStyle(b).overflowY)) b = b.parentElement; if (!b) return;
+    const r = e.getBoundingClientRect(), q = b.getBoundingClientRect(), air = Math.min(28, Math.max(0, (q.height - r.height) / 2)); if (r.height > q.height) return; if (r.bottom > q.bottom - air) b.scrollTop += r.bottom - q.bottom + air; else if (r.top < q.top + air) b.scrollTop -= q.top + air - r.top; };
+  let look2 = 0; const soon = () => { for (const ms of [60, 350, 700]) setTimeout(inSight, ms); }; addEventListener('resize', () => { if (Date.now() - look2 > 50) { look2 = Date.now(); soon(); } }); addEventListener('focusin', soon);
