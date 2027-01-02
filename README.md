@@ -21,7 +21,7 @@ Everyone who plays along on their own phone needs the app too. **Settings → Se
 
 ## Google Play
 
-The app for Google Play is the same game in a second wrapping (`play` next to `github` in `app/build.gradle`). It has an ID of its own, `com.greyhaveninteractive.mahjong`, so on one phone it can sit next to the one from here. It sells tiles and mats through Google Play, and new versions come from there, because Google doesn't let an app update itself.
+The app for Google Play is the same game in a second wrapping (`play` next to `github` in `app/build.gradle`). It has an ID of its own, `com.oathwardgames.mahjong`, so on one phone it can sit next to the one from here. It sells tiles and mats through Google Play, and new versions come from there, because Google doesn't let an app update itself.
 
 - **The file to upload** is `Mahjong.aab`. Push to a branch `check-…` with `[play]` in the message, and it's in the branch `results-bundle`, tried out on an emulator. Google makes the key that phones see. The bundle is signed with an upload key worked out from `SIGNING_KEY`, and `app/upload.pem` is its public half.
 - **What's for sale** is in `GOODS` in `game/src/shop.js`. Every line there needs a product with the same ID in the Play Console, which also sets the price.

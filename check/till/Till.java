@@ -34,7 +34,7 @@ public class Till {
         o.close(); said.clear(); o.shop("goods", goods); o.back(); ok("nothing more once the app is closed", last().isEmpty());
 
         o = open(); g = BillingClient.it; g.opens = 3; o.shop("goods", goods); ok("without Google Play nothing is said", last().isEmpty()); o.shop("restore", ""); ok("only when asked", last().contains("unreached")); o.shop("buy", "tiles_deco"); ok("and nothing can be bought", last().contains("\"state\":\"failed\""));
-        g.opens = 0; g.goods.put("tiles_deco", "$1.99"); said.clear(); o.back(); ok("and it's there as soon as Google Play is", last().contains("$1.99")); ok("a friend gets a link", o.gift().said.equals("https://play.google.com/store/apps/details?id=com.greyhaveninteractive.mahjong"));
+        g.opens = 0; g.goods.put("tiles_deco", "$1.99"); said.clear(); o.back(); ok("and it's there as soon as Google Play is", last().contains("$1.99")); ok("a friend gets a link", o.gift().said.equals("https://play.google.com/store/apps/details?id=com.oathwardgames.mahjong"));
         System.out.println(n + " checks passed");
     }
 }

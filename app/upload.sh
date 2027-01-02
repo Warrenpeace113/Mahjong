@@ -11,7 +11,7 @@ HERE=$(cd "$(dirname "$0")" && pwd); CERT=${CERT:-$HERE/upload.pem}; T=$(mktemp 
 say() { echo "::error::$1" >&2; exit 1; }
 python3 "$HERE/upload-key.py" "$T/key.der" || say "There is no upload key without the secret SIGNING_KEY."
 openssl pkey -inform DER -in "$T/key.der" -out "$T/key.pem"; openssl pkey -in "$T/key.pem" -check -noout > /dev/null
-if [ "${1:-}" = cert ]; then openssl req -x509 -new -key "$T/key.pem" -sha256 -days 18250 -subj "/O=Greyhaven Interactive/CN=Greyhaven Interactive, upload key"; exit 0; fi
+if [ "${1:-}" = cert ]; then openssl req -x509 -new -key "$T/key.pem" -sha256 -days 18250 -subj "/O=Oathward Games/CN=Oathward Games, upload key"; exit 0; fi
 [ "$(openssl pkey -in "$T/key.pem" -pubout)" = "$(openssl x509 -in "$CERT" -noout -pubkey)" ] || say "upload.pem belongs to another key."
 openssl pkcs12 -export -inkey "$T/key.pem" -in "$CERT" -name upload -out "$T/key.p12" -passout pass:for-now
 cp "$1" "$T/app.aab"; zip -qd "$T/app.aab" 'META-INF/MANIFEST.MF' 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.DSA' 'META-INF/*.EC' > /dev/null 2>&1 || true # what gradle signed it with

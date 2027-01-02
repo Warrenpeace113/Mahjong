@@ -4,7 +4,7 @@
 # Google wants an RSA key for what is sent there, and SIGNING_KEY is one of another kind. So an RSA key is worked out from it, in a way that
 # always leads to the same one and that nobody can follow without the secret. That way there is only one secret to keep.
 import hashlib, hmac, os, re, sys
-BITS, NAME = 3072, b'Greyhaven Interactive, upload key for Google Play, number 1'
+BITS, NAME = 3072, b'Oathward Games, upload key for Google Play, number 1'
 t = os.environ.get('SIGNING_KEY', '')
 k = re.search(r'(?<![0-9A-Za-z])[0-9A-Fa-f]{64}(?![0-9A-Za-z])', t) or re.fullmatch('[0-9A-Fa-f]{64}', re.sub(r'\s', '', t))
 if not k: sys.exit("The secret SIGNING_KEY isn't there, or it has no key in it.")

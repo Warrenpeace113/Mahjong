@@ -26,7 +26,7 @@ android {
         // From Google Play: a bundle, with the shop. Its name there can never change once it has been uploaded
         play {
             dimension 'outlet'
-            applicationId 'com.greyhaveninteractive.mahjong'
+            applicationId 'com.oathwardgames.mahjong'
             targetSdk 36
         }
     }
